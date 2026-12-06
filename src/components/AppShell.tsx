@@ -4,18 +4,27 @@ import type { ReactNode } from "react";
 import { APP_NAME } from "@/data/texts";
 import { cn } from "@/lib/utils";
 
+const widths = {
+  /** Reading screens that stay phone-width everywhere (help screen). */
+  narrow: "max-w-[480px]",
+  /** One hero and one conversation. */
+  medium: "max-w-[480px] md:max-w-2xl",
+  /** Screens built around portraits. */
+  wide: "max-w-[960px]",
+} as const;
+
 export function AppShell({
   children,
   header = true,
-  wide = false,
+  size = "narrow",
 }: {
   children: ReactNode;
   header?: boolean;
-  wide?: boolean;
+  size?: keyof typeof widths;
 }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className={cn("mx-auto w-full max-w-[480px] px-4 pb-12 pt-4", wide && "lg:max-w-5xl")}>
+    <div className="min-h-screen text-foreground">
+      <div className={cn("mx-auto w-full px-4 pb-12 pt-4", widths[size])}>
         {header ? (
           <nav className="mb-4" aria-label="Основна навигация">
             <Link
@@ -26,7 +35,7 @@ export function AppShell({
             </Link>
           </nav>
         ) : null}
-        <main>{children}</main>
+        <main className="animate-page-in">{children}</main>
       </div>
     </div>
   );

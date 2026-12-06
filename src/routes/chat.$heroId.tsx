@@ -3,7 +3,7 @@ import { MessageCirclePlus, Share2, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
-import { ChatHeader, QuestionBubble, ReplyBubble, TypingIndicator } from "@/components/chat";
+import { ChatHeader, PhraseBubble, QuestionBubble, ReplyBubble, TypingIndicator } from "@/components/chat";
 import { HelpLine } from "@/components/HelpLine";
 import { QuestionPicker } from "@/components/QuestionPicker";
 import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/states";
@@ -48,7 +48,7 @@ function Chat() {
   }
 
   return (
-    <AppShell>
+    <AppShell size="medium">
       <ChatHeader hero={hero} />
       <div className="mt-5">
         {questions.isPending ? (
@@ -64,8 +64,8 @@ function Chat() {
           />
         ) : (
           <>
-            <p className="mb-3 font-quote text-xl italic">„{hero.phrase}“</p>
-            <h2 className="mb-3 font-display text-4xl">Избери въпрос</h2>
+            <PhraseBubble text={hero.phrase} />
+            <h2 className="mb-3 mt-6 font-display text-4xl">Избери въпрос</h2>
             <QuestionPicker
               questions={questions.data}
               onSelect={(question) =>
@@ -135,13 +135,13 @@ function Conversation({
               </Link>
             </Button>
             <div className="grid grid-cols-2 gap-2">
-              <Button asChild size="touch" variant="outline" className="border-2 bg-card">
+              <Button asChild size="touch" variant="secondary" className="bg-card shadow-soft hover:bg-secondary">
                 <Link to="/heroes" search={{ q: questionId }}>
                   <Users aria-hidden="true" />
                   Питай друг герой
                 </Link>
               </Button>
-              <Button asChild size="touch" variant="outline" className="border-2 bg-card">
+              <Button asChild size="touch" variant="secondary" className="bg-card shadow-soft hover:bg-secondary">
                 <Link to="/chat/$heroId" params={{ heroId: hero.id }} search={{}}>
                   <MessageCirclePlus aria-hidden="true" />
                   Нов въпрос

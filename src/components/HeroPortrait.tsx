@@ -1,46 +1,35 @@
 import type { CSSProperties } from "react";
 
-import type { Character } from "@/data/characters";
+import { PORTRAIT_SIZE, type Character } from "@/data/characters";
 import { cn } from "@/lib/utils";
 
-/** Frame colour comes from the --hero-<id> token; text stays plum on the light frames. */
-export function frameStyle(hero: Character): CSSProperties {
-  return {
-    backgroundColor: `var(--hero-${hero.id})`,
-    color: hero.onFrame === "dark" ? "var(--foreground)" : "var(--on-frame-light)",
-  };
+/** Sets --glow to the hero's accent colour for the shadow-glow utility and accent lines. */
+export function heroGlow(hero: Character): CSSProperties {
+  return { "--glow": `var(--hero-${hero.id})` } as CSSProperties;
 }
 
-const sizes = {
-  sm: "size-12 rounded-xl text-3xl",
-  md: "size-16 rounded-2xl text-4xl",
-  lg: "size-24 rounded-3xl text-6xl",
-} as const;
-
-export function HeroPortrait({
-  hero,
-  size = "md",
-  className,
-}: {
-  hero: Character;
-  size?: keyof typeof sizes;
-  className?: string;
-}) {
+/** Thin line in the hero's colour, the only place the colour sits on top of a portrait. */
+export function AccentLine({ hero, className }: { hero: Character; className?: string }) {
   return (
-    <div
-      className={cn(
-        "grid shrink-0 place-items-center overflow-hidden font-display leading-none",
-        sizes[size],
-        className,
-      )}
-      style={frameStyle(hero)}
+    <span
       aria-hidden="true"
-    >
-      {hero.portrait ? (
-        <img src={hero.portrait} alt="" className="size-full object-cover" />
-      ) : (
-        hero.initial
-      )}
-    </div>
+      className={cn("block h-1 w-10 rounded-full", className)}
+      style={{ backgroundColor: `var(--hero-${hero.id})` }}
+    />
+  );
+}
+
+/** Small round portrait for lists (leaderboard, vote bars); the name always sits next to it. */
+export function HeroPortrait({ hero, className }: { hero: Character; className?: string }) {
+  return (
+    <img
+      src={hero.portrait}
+      alt=""
+      width={PORTRAIT_SIZE}
+      height={PORTRAIT_SIZE}
+      loading="lazy"
+      className={cn("size-12 shrink-0 rounded-full object-cover object-top shadow-glow", className)}
+      style={heroGlow(hero)}
+    />
   );
 }

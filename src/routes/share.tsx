@@ -43,9 +43,7 @@ function Share() {
             quote,
             name: hero.name,
             role: hero.role,
-            initial: hero.initial,
             frameColor: hero.frameColor,
-            onFrame: hero.onFrame,
             portrait: hero.portrait,
           }
         : null,
@@ -68,7 +66,7 @@ function Share() {
 
   const missing = !q || !hero;
   return (
-    <AppShell>
+    <AppShell size="medium">
       <h1 className="font-display text-5xl leading-none">Сподели</h1>
       <div className="mt-4">
         {missing ? (
@@ -87,7 +85,7 @@ function Share() {
             }}
           />
         ) : data ? (
-          <div className="space-y-4">
+          <div className="mx-auto max-w-md space-y-4">
             <ShareCard ref={canvasRef} data={data} onReady={onReady} />
             <div className="grid grid-cols-2 gap-2">
               <Button size="touch" disabled={!ready} onClick={() => void exportImage("share")}>
@@ -96,8 +94,8 @@ function Share() {
               </Button>
               <Button
                 size="touch"
-                variant="outline"
-                className="border-2 bg-card"
+                variant="secondary"
+                className="bg-card shadow-soft hover:bg-secondary"
                 disabled={!ready}
                 onClick={() => void exportImage("download")}
               >

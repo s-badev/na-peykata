@@ -18,18 +18,18 @@ export const Route = createFileRoute("/heroes")({
 function Heroes() {
   const { q } = Route.useSearch();
   return (
-    <AppShell>
-      <h1 className="font-display text-5xl leading-none">Кой да те изслуша?</h1>
-      <p className="mt-1 text-muted-foreground">Избери герой от квартала.</p>
-      <ul className="mt-5 grid grid-cols-2 gap-3">
-        {characters.map((hero) => (
-          <li key={hero.id}>
-            <HeroCard hero={hero} questionId={q} />
+    <AppShell size="wide">
+      <h1 className="font-display text-6xl leading-none md:text-7xl">Кой да те изслуша днес?</h1>
+      <p className="mt-2 text-lg text-muted-foreground">Пейката пред блока е пълна. Избери при кого да седнеш.</p>
+      <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+        {characters.map((hero, index) => (
+          <li key={hero.id} className="animate-rise" style={{ animationDelay: `${index * 60}ms` }}>
+            <HeroCard hero={hero} questionId={q} eager={index < 4} />
           </li>
         ))}
       </ul>
       <Leaderboard />
-      <HelpLine className="mt-8" />
+      <HelpLine className="mt-10" />
     </AppShell>
   );
 }

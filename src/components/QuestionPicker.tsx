@@ -32,15 +32,13 @@ export function QuestionPicker({
 
   const chip = (active: boolean) =>
     cn(
-      "min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors",
-      active
-        ? "border-primary bg-primary text-primary-foreground"
-        : "border-border bg-card text-foreground hover:bg-secondary",
+      "min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors",
+      active ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground hover:bg-card",
     );
 
   return (
     <section aria-label="Избор на въпрос" className="space-y-3">
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Категории">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" role="group" aria-label="Категории">
         <button type="button" className={chip(category === null)} aria-pressed={category === null} onClick={() => setCategory(null)}>
           Всички
         </button>
@@ -69,14 +67,14 @@ export function QuestionPicker({
           placeholder="Търси въпрос"
           aria-label="Търси въпрос"
           autoComplete="off"
-          className="h-12 rounded-2xl border-border bg-card pl-12 text-base md:text-base"
+          className="h-12 rounded-full border-transparent bg-card pl-12 text-base shadow-soft md:text-base"
         />
       </div>
 
       {visible.length === 0 ? (
         <EmptyState title="Няма такъв въпрос">Опитай с друга дума или избери друга категория.</EmptyState>
       ) : (
-        <ul className="space-y-2">
+        <ul className="grid gap-2 md:grid-cols-2">
           {visible.map((q) => (
             <li key={q.id}>
               <button
@@ -84,12 +82,14 @@ export function QuestionPicker({
                 onClick={() => onSelect(q)}
                 aria-pressed={q.id === selectedId}
                 className={cn(
-                  "grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border-2 bg-card px-4 py-3 text-left text-base font-medium shadow-soft transition-colors hover:border-primary/50",
-                  q.id === selectedId ? "border-primary" : "border-transparent",
+                  "grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-4 py-3 text-left text-base font-medium transition-colors",
+                  q.id === selectedId
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-secondary/70 hover:bg-card hover:shadow-soft",
                 )}
               >
                 <span className="min-w-0">{q.text}</span>
-                <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <ChevronRight className="size-5 shrink-0 opacity-60" aria-hidden="true" />
               </button>
             </li>
           ))}

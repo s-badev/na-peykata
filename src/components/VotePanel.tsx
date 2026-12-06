@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check } from "lucide-react";
 import { useState } from "react";
 
-import { characters, type Character } from "@/data/characters";
+import { characters, PORTRAIT_SIZE, type Character } from "@/data/characters";
 import { useVoteTotals } from "@/hooks/use-content";
 import { castVote } from "@/lib/content";
 import { getLocalVote, saveLocalVote } from "@/lib/device";
 import { cn } from "@/lib/utils";
 
+import { HeroPortrait } from "./HeroPortrait";
 import { LoadingSkeleton } from "./states";
 
 export function VotePanel({ questionId, heroes }: { questionId: string; heroes: Character[] }) {
@@ -33,11 +33,12 @@ export function VotePanel({ questionId, heroes }: { questionId: string; heroes: 
   const max = Math.max(1, ...bars.map((h) => counts.get(h.id) ?? 0));
 
   return (
-    <section aria-labelledby="vote-title" className="mt-6 rounded-3xl bg-card p-5 shadow-soft">
+    <section aria-labelledby="vote-title" className="mt-10 rounded-3xl bg-card p-5 shadow-soft sm:p-7">
       <h2 id="vote-title" className="font-display text-4xl">
         Кой отговори най-добре?
       </h2>
-      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+      <p className="mt-1 text-muted-foreground">Докосни портрета на героя, който те убеди.</p>
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
         {heroes.map((hero) => {
           const chosen = choice === hero.id;
           return (
@@ -48,12 +49,28 @@ export function VotePanel({ questionId, heroes }: { questionId: string; heroes: 
               aria-pressed={chosen}
               onClick={() => vote.mutate(hero.id)}
               className={cn(
-                "flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 px-4 text-base font-semibold transition-colors disabled:opacity-60",
-                chosen ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:border-primary/60",
+                "group relative aspect-square overflow-hidden rounded-3xl bg-secondary shadow-soft outline-hidden transition-[transform,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-lift focus-visible:ring-3 focus-visible:ring-ring disabled:opacity-60",
+                chosen && "ring-4 ring-primary",
               )}
             >
-              {chosen ? <Check className="size-4" aria-hidden="true" /> : null}
-              {hero.name}
+              <img
+                src={hero.portrait}
+                alt=""
+                width={PORTRAIT_SIZE}
+                height={PORTRAIT_SIZE}
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+              <span className="absolute inset-x-0 bottom-0 scrim-plum px-2 pb-2 pt-10 font-display text-xl leading-none text-on-photo sm:text-3xl">
+                {hero.name}
+              </span>
+              {chosen ? (
+                <span className="absolute inset-0 grid place-items-center pb-6">
+                  <span className="animate-stamp rounded-md border-2 border-on-photo bg-primary px-2 py-0.5 font-display text-xl uppercase tracking-wider text-on-photo shadow-lift sm:text-3xl">
+                    Гласувах
+                  </span>
+                </span>
+              ) : null}
             </button>
           );
         })}
@@ -85,18 +102,21 @@ export function VotePanel({ questionId, heroes }: { questionId: string; heroes: 
               {bars.map((hero) => {
                 const total = counts.get(hero.id) ?? 0;
                 return (
-                  <li key={hero.id}>
-                    <div className="flex justify-between text-sm">
-                      <span className="font-semibold">{hero.name}</span>
-                      <span className="text-muted-foreground" data-testid={`votes-${hero.id}`}>
-                        {total}
-                      </span>
-                    </div>
-                    <div className="mt-1 h-3 overflow-hidden rounded-full bg-secondary">
-                      <div
-                        className="h-full rounded-full transition-[width]"
-                        style={{ width: `${(total / max) * 100}%`, backgroundColor: `var(--hero-${hero.id})` }}
-                      />
+                  <li key={hero.id} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+                    <HeroPortrait hero={hero} className="size-11" />
+                    <div className="min-w-0">
+                      <div className="flex justify-between text-sm">
+                        <span className="font-semibold">{hero.name}</span>
+                        <span className="text-muted-foreground" data-testid={`votes-${hero.id}`}>
+                          {total}
+                        </span>
+                      </div>
+                      <div className="mt-1 h-3 overflow-hidden rounded-full bg-secondary">
+                        <div
+                          className="h-full rounded-full transition-[width] duration-500"
+                          style={{ width: `${(total / max) * 100}%`, backgroundColor: `var(--hero-${hero.id})` }}
+                        />
+                      </div>
                     </div>
                   </li>
                 );

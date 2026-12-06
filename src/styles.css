@@ -36,6 +36,81 @@
   --color-emerald: var(--emerald);
   --color-navy: var(--navy);
   --color-rose: var(--rose);
+  --color-on-photo: var(--on-photo);
+  --animate-page-in: page-in 250ms ease-out backwards;
+  --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-ken-burns: ken-burns 20s ease-in-out infinite alternate;
+  --animate-bubble-pop: bubble-pop 380ms cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  --animate-bubble-bounce: bubble-bounce 380ms ease-out;
+  --animate-dice-shake: dice-shake 600ms ease-in-out;
+  --animate-stamp: stamp 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes ken-burns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes bubble-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.6);
+    }
+  }
+  @keyframes bubble-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    35% {
+      transform: translateY(-12px);
+    }
+    70% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes dice-shake {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    20% {
+      transform: rotate(-22deg) translateX(-3px);
+    }
+    40% {
+      transform: rotate(160deg) translateX(3px);
+    }
+    60% {
+      transform: rotate(200deg) translateX(-2px);
+    }
+    80% {
+      transform: rotate(345deg) translateX(2px);
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-24deg) scale(2.4);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-12deg) scale(1);
+    }
+  }
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -103,7 +178,7 @@
   --emerald: oklch(0.474 0.087 164.5);
   --navy: oklch(0.372 0.082 258.7);
   --rose: oklch(0.577 0.167 357.5);
-  /* Hero frame colours: portrait tiles, card borders, chat headers, vote bars. */
+  /* Hero accent colours: thin accent lines, the glow behind portraits, vote bars. */
   --hero-baba-gica: oklch(0.434 0.146 8.9);
   --hero-lelya-penka: oklch(0.577 0.167 357.5);
   --hero-bate-zhoro: oklch(0.474 0.087 164.5);
@@ -112,8 +187,20 @@
   --hero-profesora: oklch(0.513 0.163 291.6);
   --hero-mimi: oklch(0.672 0.145 355.1);
   --hero-bay-stoyan: oklch(0.536 0.089 205);
-  --on-frame-light: oklch(0.99 0.008 79.1);
+  /* Text on a photo, always over the plum scrim. */
+  --on-photo: oklch(0.99 0.008 79.1);
   --shadow-soft: 0 8px 24px -12px color-mix(in oklab, var(--foreground) 28%, transparent);
+  --shadow-lift: 0 26px 48px -20px color-mix(in oklab, var(--foreground) 55%, transparent);
+  /* The only two gradients in the app: dark plum under text on photos, cream fade into the page. */
+  --scrim-plum: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--foreground) 94%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 78%, transparent) 45%,
+    transparent 100%
+  );
+  --fade-cream: linear-gradient(to top, var(--background), transparent);
+  /* Faint paper grain, drawn by an inline SVG noise filter. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .1 0 0 0 0 .12 .2 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -172,6 +259,7 @@
 
   body {
     background-color: var(--color-background);
+    background-image: var(--paper-grain);
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
@@ -179,4 +267,35 @@
 
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+/* Soft glow in the hero's colour behind a portrait; set --glow to a --hero-<id> token. */
+@utility shadow-glow {
+  box-shadow:
+    0 22px 44px -24px color-mix(in oklab, var(--glow, var(--foreground)) 85%, transparent),
+    var(--shadow-soft);
+}
+
+@utility scrim-plum {
+  background-image: var(--scrim-plum);
+}
+
+@utility fade-cream {
+  background-image: var(--fade-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

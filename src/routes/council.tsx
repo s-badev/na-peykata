@@ -28,7 +28,7 @@ function Council() {
   const question = questions.data?.find((item) => item.id === q);
 
   return (
-    <AppShell wide>
+    <AppShell size="wide">
       <p className="text-sm font-semibold uppercase tracking-wide text-primary">Съвет на квартала</p>
       {questions.isPending ? (
         <div className="mt-3">
@@ -40,11 +40,11 @@ function Council() {
         </div>
       ) : q && question ? (
         <>
-          <h1 className="font-display text-5xl leading-none">{question.text}</h1>
+          <h1 className="font-display text-5xl leading-none md:text-6xl">{question.text}</h1>
           <CouncilAnswers key={q} questionId={q} />
         </>
       ) : (
-        <div className="lg:max-w-[448px]">
+        <div>
           <h1 className="mb-3 font-display text-5xl leading-none">За какво да се събере кварталът?</h1>
           <QuestionPicker
             questions={questions.data}
@@ -91,11 +91,16 @@ function CouncilAnswers({ questionId }: { questionId: string }) {
 
   return (
     <>
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
-        {heroes.map((hero) => {
+      <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-5">
+        {heroes.map((hero, index) => {
           const answer = answers.data?.find((item) => item.id === picked[hero.id]);
           return (
-            <article key={hero.id} className="space-y-3" data-testid="council-answer">
+            <article
+              key={hero.id}
+              className="animate-rise space-y-4"
+              style={{ animationDelay: `${index * 60}ms` }}
+              data-testid="council-answer"
+            >
               <ChatHeader hero={hero} compact />
               {!ready ? (
                 <TypingIndicator name={hero.name} />

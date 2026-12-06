@@ -9,17 +9,15 @@ export interface ShareCardData {
   quote: string;
   name: string;
   role: string;
-  initial: string;
   frameColor: string;
-  onFrame: "light" | "dark";
-  portrait: string | null;
+  portrait: string;
 }
 
 // Canvas cannot read the CSS tokens, so these mirror src/styles.css.
 const CREAM = "#FFF6E8";
 const WHITE = "#FFFFFF";
 const PLUM = "#2B1A1F";
-const SECONDARY = "#6B5560";
+const PLUM_RGB = "43, 26, 31";
 const GOLD = "#D9A441";
 
 const DISPLAY = '"Sofia Sans Extra Condensed", "Sofia Sans", sans-serif';
@@ -85,89 +83,80 @@ export async function drawShareCard(canvas: HTMLCanvasElement, data: ShareCardDa
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   await loadFonts(`${data.quote} ${data.name} ${data.role} ${data.question} ${SHARE_MARK}`);
-  const portrait = data.portrait ? await loadImage(data.portrait) : null;
+  const portrait = await loadImage(data.portrait);
 
   const W = SHARE_WIDTH;
   const H = SHARE_HEIGHT;
-  const center = W / 2;
-  ctx.textAlign = "center";
+  const left = 110;
+  const textWidth = W - left - 90;
+  ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
 
-  ctx.fillStyle = CREAM;
+  // The portrait fills the card, anchored to the top so the face stays in view.
+  ctx.fillStyle = PLUM;
+  ctx.fillRect(0, 0, W, H);
+  if (portrait) {
+    const scale = Math.max(W / portrait.width, H / portrait.height);
+    const dw = portrait.width * scale;
+    const dh = portrait.height * scale;
+    ctx.drawImage(portrait, (W - dw) / 2, 0, dw, dh);
+  }
+
+  // Dark plum under every line of text
+  const scrim = ctx.createLinearGradient(0, H * 0.26, 0, H);
+  scrim.addColorStop(0, `rgba(${PLUM_RGB}, 0)`);
+  scrim.addColorStop(0.3, `rgba(${PLUM_RGB}, 0.74)`);
+  scrim.addColorStop(0.52, `rgba(${PLUM_RGB}, 0.93)`);
+  scrim.addColorStop(1, `rgba(${PLUM_RGB}, 0.98)`);
+  ctx.fillStyle = scrim;
   ctx.fillRect(0, 0, W, H);
 
-  // Card with the hero's frame colour as border
-  const m = 56;
-  roundedRect(ctx, m, m, W - 2 * m, H - 2 * m, 64);
-  ctx.fillStyle = WHITE;
-  ctx.fill();
-  ctx.lineWidth = 16;
-  ctx.strokeStyle = data.frameColor;
-  ctx.stroke();
-
-  // Portrait tile
-  const size = 250;
-  const px = center - size / 2;
-  const py = 130;
-  roundedRect(ctx, px, py, size, size, 56);
-  ctx.fillStyle = data.frameColor;
-  ctx.fill();
-  if (portrait) {
-    ctx.save();
-    roundedRect(ctx, px + 10, py + 10, size - 20, size - 20, 48);
-    ctx.clip();
-    ctx.drawImage(portrait, px + 10, py + 10, size - 20, size - 20);
-    ctx.restore();
-  } else {
-    ctx.fillStyle = data.onFrame === "dark" ? PLUM : WHITE;
-    ctx.font = `700 180px ${DISPLAY}`;
-    ctx.fillText(data.initial, center, py + size / 2 + 62);
-  }
-
   // Question
-  ctx.fillStyle = SECONDARY;
-  ctx.font = `600 38px ${SANS}`;
-  const questionLines = wrap(ctx, data.question, W - 280).slice(0, 2);
-  let y = py + size + 84;
-  for (const line of questionLines) {
-    ctx.fillText(line, center, y);
-    y += 50;
-  }
-
-  // Decorative gold rule
-  ctx.fillStyle = GOLD;
-  roundedRect(ctx, center - 60, y + 6, 120, 10, 5);
-  ctx.fill();
+  ctx.fillStyle = CREAM;
+  ctx.font = `600 34px ${SANS}`;
+  const question = wrap(ctx, data.question, textWidth)[0] ?? "";
+  ctx.fillText(question, left, 712);
 
   // Quote: shrink until it fits the space above the name
-  const quoteTop = y + 70;
-  const quoteBottom = H - 330;
+  const quoteTop = 750;
+  const quoteBottom = 1040;
   const quoteText = `„${data.quote}“`;
-  let fontSize = 88;
+  let fontSize = 84;
   let lines: string[] = [];
   let lineHeight = 0;
   for (; fontSize >= 40; fontSize -= 4) {
     ctx.font = `italic 600 ${fontSize}px ${QUOTE}`;
-    lines = wrap(ctx, quoteText, W - 260);
-    lineHeight = Math.round(fontSize * 1.28);
+    lines = wrap(ctx, quoteText, textWidth);
+    lineHeight = Math.round(fontSize * 1.24);
     if (lines.length * lineHeight <= quoteBottom - quoteTop) break;
   }
-  ctx.fillStyle = PLUM;
-  let qy = quoteTop + (quoteBottom - quoteTop - lines.length * lineHeight) / 2 + fontSize;
+  const blockHeight = lines.length * lineHeight;
+  const blockTop = quoteTop + (quoteBottom - quoteTop - blockHeight) / 2;
+
+  // Decorative gold bar beside the quote
+  ctx.fillStyle = GOLD;
+  roundedRect(ctx, left - 46, blockTop + 8, 12, blockHeight - 8, 6);
+  ctx.fill();
+
+  ctx.fillStyle = WHITE;
+  let qy = blockTop + fontSize;
   for (const line of lines) {
-    ctx.fillText(line, center, qy);
+    ctx.fillText(line, left, qy);
     qy += lineHeight;
   }
 
-  // Name, role, mark
-  ctx.fillStyle = PLUM;
-  ctx.font = `700 84px ${DISPLAY}`;
-  ctx.fillText(data.name, center, H - 222);
-  ctx.fillStyle = SECONDARY;
-  ctx.font = `400 38px ${SANS}`;
-  ctx.fillText(data.role, center, H - 168);
-  ctx.font = `600 28px ${SANS}`;
-  ctx.fillText(SHARE_MARK, center, H - 104);
+  // Thin line in the hero's colour, then name, role and the mark
+  ctx.fillStyle = data.frameColor;
+  roundedRect(ctx, left, H - 276, 120, 10, 5);
+  ctx.fill();
+  ctx.fillStyle = WHITE;
+  ctx.font = `700 96px ${DISPLAY}`;
+  ctx.fillText(data.name, left, H - 172);
+  ctx.fillStyle = CREAM;
+  ctx.font = `600 32px ${SANS}`;
+  ctx.fillText(data.role.toLocaleUpperCase("bg"), left, H - 122);
+  ctx.font = `600 26px ${SANS}`;
+  ctx.fillText(SHARE_MARK, left, H - 64);
 }
 
 export function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {

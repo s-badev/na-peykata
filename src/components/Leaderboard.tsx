@@ -1,8 +1,8 @@
-import { getCharacter } from "@/data/characters";
+import { BENCH_SCENE, getCharacter } from "@/data/characters";
 import { useLeaderboard } from "@/hooks/use-content";
 
 import { HeroPortrait } from "./HeroPortrait";
-import { EmptyState, ErrorState, LoadingSkeleton } from "./states";
+import { ErrorState, LoadingSkeleton } from "./states";
 
 export function Leaderboard() {
   const board = useLeaderboard();
@@ -10,10 +10,11 @@ export function Leaderboard() {
     const hero = getCharacter(row.heroId);
     return hero && row.total > 0 ? [{ hero, total: row.total }] : [];
   });
+  const max = Math.max(1, ...rows.map((row) => row.total));
 
   return (
-    <section aria-labelledby="leaderboard-title" className="mt-8">
-      <h2 id="leaderboard-title" className="mb-3 font-display text-4xl">
+    <section aria-labelledby="leaderboard-title" className="mt-12">
+      <h2 id="leaderboard-title" className="mb-4 font-display text-5xl leading-none">
         Класация
       </h2>
       {board.isPending ? (
@@ -21,23 +22,41 @@ export function Leaderboard() {
       ) : board.isError ? (
         <ErrorState onRetry={() => void board.refetch()} />
       ) : rows.length === 0 ? (
-        <EmptyState title="Още никой не е гласувал">
-          Отвори „Съвет на квартала“ и дай първия глас.
-        </EmptyState>
+        <div className="relative overflow-hidden rounded-3xl bg-card shadow-soft">
+          <img
+            src={BENCH_SCENE.src}
+            alt=""
+            width={BENCH_SCENE.width}
+            height={BENCH_SCENE.height}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover opacity-20"
+          />
+          <div className="relative px-6 py-12 text-center">
+            <p className="font-display text-4xl leading-none">Още никой не е гласувал. Бъди първият.</p>
+            <p className="mt-2 text-muted-foreground">Отвори „Съвет на квартала“ и дай първия глас.</p>
+          </div>
+        </div>
       ) : (
-        <ol className="space-y-2">
+        <ol className="space-y-4">
           {rows.map(({ hero, total }, index) => (
-            <li
-              key={hero.id}
-              className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-card p-3 shadow-soft"
-            >
+            <li key={hero.id} className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3">
               <span className="w-6 text-center font-display text-3xl text-muted-foreground">{index + 1}</span>
-              <HeroPortrait hero={hero} size="sm" />
-              <span className="min-w-0 truncate font-semibold">{hero.name}</span>
-              <span className="text-sm text-muted-foreground">
-                <span className="text-base font-bold text-foreground">{total}</span>{" "}
-                {total === 1 ? "глас" : "гласа"}
-              </span>
+              <HeroPortrait hero={hero} className="size-14" />
+              <div className="min-w-0">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="min-w-0 truncate font-display text-2xl leading-none">{hero.name}</span>
+                  <span className="shrink-0 text-sm text-muted-foreground">
+                    <span className="text-base font-bold text-foreground">{total}</span>{" "}
+                    {total === 1 ? "глас" : "гласа"}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-secondary">
+                  <div
+                    className="h-full rounded-full transition-[width] duration-500"
+                    style={{ width: `${(total / max) * 100}%`, backgroundColor: `var(--hero-${hero.id})` }}
+                  />
+                </div>
+              </div>
             </li>
           ))}
         </ol>
