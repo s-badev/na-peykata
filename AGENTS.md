@@ -53,3 +53,4 @@ use the editor.
 - User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
 - `HelpLine` is the strip text only on every screen, with no link to `/pomosht`, because the owner removed it; the `/pomosht` route stays and opens by address.
 - Category tiles in `QuestionPicker` are one equal grid (3 / 4 from 640 px / 6 from 1024 px columns) with `chip` and `icon` from `src/data/categories.ts`; `chip` must fit one line at 375 px. The opened question list enters with the single `animate-reveal` on the list, not `rise()`, because the owner asked for a 150-200 ms reveal.
+- Scope Home readability overrides to `.home-visual` and desktop strip styles to a media query; shared components and mobile hero layout must remain unaffected.

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Dices, Pin, Users, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Dices, Pin, Users, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
 import { HelpLine } from "@/components/HelpLine";
@@ -20,7 +20,10 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/home")({
   validateSearch: validateQuestionSearch,
   head: () =>
-    pageHead("Какво те мъчи днес?", "Избери въпрос, хвърли зарчето или виж въпроса на деня и чуй квартала."),
+    pageHead(
+      "Какво те мъчи днес?",
+      "Избери въпрос, хвърли зарчето или виж въпроса на деня и чуй квартала.",
+    ),
   component: Home,
 });
 
@@ -35,26 +38,36 @@ function Home() {
   }, [q, navigate]);
 
   return (
-    <AppShell size="wide">
-      <BrandTitle id="bench-title" title="На Пейката" sub="Дванадесет, които винаги имат какво да кажат." />
-      <PageTitle
-        as="h2"
-        className="mt-12"
-        title="Какво те мъчи днес?"
-        sub="Избери въпрос и реши кой от квартала да ти отговори."
-      />
+    <div className="home-visual">
+      <AppShell size="wide">
+        <BrandTitle
+          id="bench-title"
+          title="На Пейката"
+          sub="Дванадесет, които винаги имат какво да кажат."
+        />
+        <PageTitle
+          as="h2"
+          className="mt-12"
+          title="Какво те мъчи днес?"
+          sub="Избери въпрос и реши кой от квартала да ти отговори."
+        />
 
-      <div className="mt-10">
-        {questions.isPending ? (
-          <LoadingSkeleton rows={6} />
-        ) : questions.isError ? (
-          <ErrorState onRetry={() => void questions.refetch()} />
-        ) : (
-          <HomeContent questions={questions.data} selectedId={selectedId} onSelect={setSelectedId} />
-        )}
-      </div>
-      <HelpLine className="mt-8" />
-    </AppShell>
+        <div className="mt-10">
+          {questions.isPending ? (
+            <LoadingSkeleton rows={6} />
+          ) : questions.isError ? (
+            <ErrorState onRetry={() => void questions.refetch()} />
+          ) : (
+            <HomeContent
+              questions={questions.data}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+            />
+          )}
+        </div>
+        <HelpLine className="home-readable home-footer mt-8" />
+      </AppShell>
+    </div>
   );
 }
 
@@ -65,15 +78,55 @@ function Home() {
 function BenchStrip() {
   // Which card shows its speech bubble after a tap (touch screens only).
   const [openHero, setOpenHero] = useState<string | null>(null);
+  const strip = useRef<HTMLUListElement | null>(null);
+  const scrollCards = (direction: number) => {
+    const list = strip.current;
+    const firstCard = list?.firstElementChild;
+    if (!list || !firstCard) return;
+    const gap = Number.parseFloat(getComputedStyle(list).columnGap) || 0;
+    list.scrollBy({ left: direction * 2 * (firstCard.getBoundingClientRect().width + gap) });
+  };
   return (
-    <section aria-labelledby="bench-title">
-      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:-mx-6 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1 lg:[scrollbar-width:thin]">
+    <section
+      aria-labelledby="bench-title"
+      className="lg:grid lg:grid-cols-[44px_minmax(0,1fr)_44px] lg:items-center lg:gap-3"
+    >
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label="Предишни герои"
+        title="Предишни герои"
+        onClick={() => scrollCards(-1)}
+        className="hidden size-11 rounded-full border-border bg-background text-primary shadow-row hover:bg-cream-deep hover:text-primary lg:inline-flex"
+      >
+        <ChevronLeft aria-hidden="true" />
+      </Button>
+      <ul
+        ref={strip}
+        className="hero-scrollbar grid grid-cols-2 gap-4 sm:grid-cols-3 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1"
+      >
         {activeCharacters.map((hero, index) => (
           <li key={hero.id} {...rise(index, "lg:w-[216px] lg:shrink-0 lg:snap-start")}>
-            <BenchCard hero={hero} open={openHero === hero.id} onOpen={() => setOpenHero(hero.id)} />
+            <BenchCard
+              hero={hero}
+              open={openHero === hero.id}
+              onOpen={() => setOpenHero(hero.id)}
+            />
           </li>
         ))}
       </ul>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label="Следващи герои"
+        title="Следващи герои"
+        onClick={() => scrollCards(1)}
+        className="hidden size-11 rounded-full border-border bg-background text-primary shadow-row hover:bg-cream-deep hover:text-primary lg:inline-flex"
+      >
+        <ChevronRight aria-hidden="true" />
+      </Button>
     </section>
   );
 }
@@ -121,7 +174,9 @@ function HomeContent({
             className={cn(
               "relative block w-full -rotate-1 rounded-md bg-secondary px-6 pb-5 pt-8 text-left shadow-lift transition-transform duration-300 hover:rotate-0 hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring",
               // The card's shadow replaces a ring, so the selected state is a real outline.
-              daily.id === selectedId ? "outline-2 outline-offset-2 outline-primary" : "outline-hidden",
+              daily.id === selectedId
+                ? "outline-2 outline-offset-2 outline-primary"
+                : "outline-hidden",
             )}
             data-testid="daily-question"
           >
@@ -129,9 +184,15 @@ function HomeContent({
               className="absolute left-1/2 top-2 size-6 -translate-x-1/2 rotate-12 fill-primary text-primary"
               aria-hidden="true"
             />
-            <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary">Въпрос на деня</span>
-            <span className="mt-2 block font-quote text-3xl italic leading-tight md:text-4xl">{daily.text}</span>
-            <span className="mt-3 block text-sm text-muted-foreground">Виж какво казват трима от квартала</span>
+            <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Въпрос на деня
+            </span>
+            <span className="mt-2 block font-quote text-3xl italic leading-tight md:text-4xl">
+              {daily.text}
+            </span>
+            <span className="home-readable mt-3 block text-sm text-muted-foreground">
+              Виж какво казват трима от квартала
+            </span>
           </button>
         ) : null}
 
@@ -142,10 +203,15 @@ function HomeContent({
             aria-label="Зарчето: изненадай ме"
             className="mx-auto grid size-24 place-items-center rounded-full bg-accent text-accent-foreground shadow-lift outline-hidden transition-transform duration-300 hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring"
           >
-            <Dices className={rolling ? "size-11 animate-dice-shake" : "size-11"} aria-hidden="true" />
+            <Dices
+              className={rolling ? "size-11 animate-dice-shake" : "size-11"}
+              aria-hidden="true"
+            />
           </button>
           <p className="mt-3 font-display text-2xl leading-none">Зарчето</p>
-          <p className="mt-1 font-quote text-base italic text-muted-foreground">Нека кварталът реши.</p>
+          <p className="mt-1 font-quote text-base italic text-muted-foreground">
+            Нека кварталът реши.
+          </p>
         </div>
       </div>
 
@@ -161,7 +227,10 @@ function HomeContent({
       </div>
 
       {selected ? (
-        <div className="sticky bottom-3 z-10 rounded-3xl bg-card p-4 shadow-lift" data-testid="selected-actions">
+        <div
+          className="sticky bottom-3 z-10 rounded-3xl bg-card p-4 shadow-lift"
+          data-testid="selected-actions"
+        >
           <button
             type="button"
             onClick={() => onSelect(undefined)}
