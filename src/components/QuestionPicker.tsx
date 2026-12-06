@@ -2,20 +2,15 @@ import { ChevronRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Input } from "@/components/ui/input";
-import { categories, categoryDot } from "@/data/categories";
+import { categories, categoryDot, categoryIconColour } from "@/data/categories";
 import type { Question } from "@/lib/content";
-import { rise } from "@/lib/motion";
 import { visibleQuestions } from "@/lib/pick";
 import { cn } from "@/lib/utils";
 
 import { EmptyState } from "./states";
 
-// The last two chips wrap together, so no chip is ever left alone on a line.
-const leadChips = categories.slice(0, -2);
-const lastChips = categories.slice(-2);
-
 /**
- * Closed by default: only the chips and the search box show. A chip opens its category (one at a
+ * Closed by default: only the search box and the grid of category tiles show. A tile opens its category (one at a
  * time, a second tap closes it); text in the search box lists matches from every category.
  * The search text lives only in this component: it filters the loaded list and goes nowhere else.
  */
@@ -34,33 +29,8 @@ export function QuestionPicker({
   const visible = useMemo(() => visibleQuestions(questions, category, search), [questions, category, search]);
   const searching = search.trim() !== "";
 
-  const renderChip = ({ id, chip }: { id: string; chip: string }) => {
-    const active = category === id;
-    return (
-      <button
-        key={id}
-        type="button"
-        aria-pressed={active}
-        onClick={() => setCategory(active ? null : id)}
-        className={cn(
-          "min-h-11 rounded-full border px-4 text-sm font-semibold outline-hidden transition-colors focus-visible:ring-3 focus-visible:ring-ring/40",
-          active
-            ? "border-primary bg-primary text-primary-foreground"
-            : "border-border bg-background text-foreground hover:bg-cream-deep",
-        )}
-      >
-        {chip}
-      </button>
-    );
-  };
-
   return (
     <section aria-label="Избор на въпрос" className="space-y-4">
-      <div role="group" aria-label="Категории" className="flex flex-wrap gap-2">
-        {leadChips.map(renderChip)}
-        <span className="flex gap-2">{lastChips.map(renderChip)}</span>
-      </div>
-
       <div className="relative">
         <Search
           className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
@@ -77,6 +47,35 @@ export function QuestionPicker({
         />
       </div>
 
+      <div role="group" aria-label="Категории" className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+        {categories.map(({ id, chip, icon: Icon, dot }) => {
+          const active = category === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setCategory(active ? null : id)}
+              className={cn(
+                "flex h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 outline-hidden transition-[transform,box-shadow,background-color] duration-200 focus-visible:ring-3 focus-visible:ring-ring/40",
+                active
+                  ? "border-primary bg-primary text-primary-foreground shadow-soft"
+                  : "border-border bg-background text-foreground hover:-translate-y-0.5 hover:bg-cream-deep hover:shadow-row active:-translate-y-0.5 active:bg-cream-deep",
+              )}
+            >
+              <Icon
+                className={cn("size-6 shrink-0", active ? "text-primary-foreground" : categoryIconColour(dot))}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="whitespace-nowrap text-[13px] leading-none font-semibold">
+                {chip}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       {!searching && category === null ? null : visible.length === 0 ? (
         searching ? (
           <EmptyState title="Нищо не намерих.">Опитай с друга дума.</EmptyState>
@@ -84,11 +83,12 @@ export function QuestionPicker({
           <EmptyState title="Тук още няма въпроси.">Опитай с друга категория.</EmptyState>
         )
       ) : (
-        <ul className="grid gap-2 min-[720px]:grid-cols-2">
-          {visible.map((q, index) => {
+        // Keyed so the short entrance replays for each category, but not on every typed letter.
+        <ul key={searching ? "search" : category} className="grid animate-reveal gap-2 min-[720px]:grid-cols-2">
+          {visible.map((q) => {
             const selected = q.id === selectedId;
             return (
-              <li key={q.id} {...rise(index, "min-[720px]:last:odd:col-span-2")}>
+              <li key={q.id} className="min-[720px]:last:odd:col-span-2">
                 <button
                   type="button"
                   onClick={() => onSelect(q)}

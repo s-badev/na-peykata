@@ -32,6 +32,28 @@ describe("Категории", () => {
     expect(categories.map((c): string => c.chip)).not.toContain("Всички");
   });
 
+  it("have a short one-word tile name and an icon each", () => {
+    expect(categories.map((c): string => c.chip)).toEqual([
+      "Работа",
+      "Връзки",
+      "Семейство",
+      "Приятели",
+      "Пари",
+      "Настроение",
+      "Българско",
+      "Чужбина",
+      "Любов",
+      "Бъдеще",
+      "Дом",
+      "Самочувствие",
+    ]);
+    expect(categories.map((c) => c.icon.displayName ?? c.icon.name)).toEqual(
+      ["Briefcase", "HeartCrack", "Users", "Beer", "Wallet", "CloudSun", "Coffee", "Plane", "Heart", "GraduationCap", "House", "Sparkles"],
+    );
+    expect(categories.find((c) => c.id === "bulgarsko")?.label).toBe("Български въпроси");
+    expect(categories.find((c) => c.id === "chuzhbina")?.label).toBe("Далеч от България");
+  });
+
   it("give the four new categories four different dot colours, none like its neighbour", () => {
     const dots = categories.slice(7).map((c) => c.dot);
     expect(new Set(dots.slice(1)).size).toBe(4);

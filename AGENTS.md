@@ -51,4 +51,5 @@ use the editor.
 - Hero lists never scroll sideways below 1024 px (grid: 2 columns, 3 from 640 px); only the Home strip becomes one sideways-scrolling row from 1024 px.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
 - User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
-- Welcome renders `HelpLine` with `link={false}` (strip text only); every other screen keeps the link to `/pomosht`, because the owner wants no help link on the first screen.
+- `HelpLine` is the strip text only on every screen, with no link to `/pomosht`, because the owner removed it; the `/pomosht` route stays and opens by address.
+- Category tiles in `QuestionPicker` are one equal grid (3 / 4 from 640 px / 6 from 1024 px columns) with `chip` and `icon` from `src/data/categories.ts`; `chip` must fit one line at 375 px. The opened question list enters with the single `animate-reveal` on the list, not `rise()`, because the owner asked for a 150-200 ms reveal.

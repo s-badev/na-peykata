@@ -113,7 +113,7 @@ function Welcome() {
         </div>
       </div>
 
-      <HelpLine link={false} className="mt-6" />
+      <HelpLine className="mt-6" />
     </AppShell>
   );
 }
