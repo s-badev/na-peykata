@@ -1,24 +1,22 @@
-# na-peykata
+# На пейката — „Кой да те изслуша?“
 
-Implement exactly the screenshot and nothing else
+Забавно българско приложение: осем измислени квартални герои (Баба Гица, Леля Пенка, Бате Жоро, Бай Митко, Ники, Професора, Мими и Бай Стоян) дават предварително написани съвети по различни теми. Няма изкуствен интелект по време на работа, няма акаунти и не се записва текст от потребителя.
 
-This project was built with [Lovable](https://lovable.dev).
+> Това е развлечение, а не терапия.
 
-## Build with Lovable
+## Технологии
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7e13d659-55a1-4687-b23a-c9eb0c26952f).
+- TanStack Start / Router, React 19, Tailwind 4, bun
+- Supabase (въпроси, отговори, гласуване през RPC функции с RLS)
+- Създадено с Lovable, синхронизирано с GitHub, тестово хостване в Netlify
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Локално стартиране
 
-## Development
+    bun install
+    bun run dev -- --port 8080 --strictPort
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Файлът `.env` съдържа само публичния (publishable) ключ на Supabase. Не слагай тайни ключове в хранилището.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Правило за работа
+
+Lovable и локалният редактор пишат в един и същ клон `main`. Преди работа на едното място първо изтегли промените от другото (`git pull`).
