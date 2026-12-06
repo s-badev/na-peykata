@@ -1,5 +1,5 @@
 export interface Character {
-  /** Matches answers.hero_id in the database for the active heroes. */
+  /** Matches answers.hero_id in the database. */
   id: string;
   name: string;
   role: string;
@@ -10,12 +10,12 @@ export interface Character {
   portrait: string;
   alt: string;
   phrase: string;
-  /** Mini speech bubble on the hero card: a funny caption, or the "скоро" teaser for heroes not on the bench yet. */
+  /** Mini speech bubble on the hero card: a short funny caption. */
   caption: string;
   active: boolean;
   /** Horizontal centre of the face in the portrait (percent), for cards narrower than the square; 50 when absent. */
   focusX?: number;
-  /** Where the hero's head is in the bench scene (percent from the left) and what they call out there. */
+  /** Where the hero's head is in the bench scene (percent from the left) and what they call out there; absent for heroes who are not in that picture. */
   bench?: { x: number; lines: string[] };
 }
 
@@ -104,9 +104,9 @@ export const characters: Character[] = [
     frameColor: "#6B4FBB",
     portrait: "/characters/profesora.webp",
     alt: "Професора, философът от кръчмата, с вдигнат пръст и книга в ръка",
-    phrase: "Приятелю, въпросът е друг.",
-    caption: "Скоро, като приключи със спора в кръчмата.",
-    active: false,
+    phrase: "Хм. Въпросът е друг.",
+    caption: "Решава проблемите на света до третата маса.",
+    active: true,
   },
   {
     id: "mimi",
@@ -117,8 +117,8 @@ export const characters: Character[] = [
     portrait: "/characters/mimi.webp",
     alt: "Мими, инфлуенсърката, с розово яке, телефон и ледено кафе",
     phrase: "Сега без филтър.",
-    caption: "Скоро, след като си оправи нокътя.",
-    active: false,
+    caption: "Има съвет за всичко. И филтър.",
+    active: true,
   },
   {
     id: "bay-stoyan",
@@ -129,8 +129,8 @@ export const characters: Character[] = [
     portrait: "/characters/bay-stoyan.webp",
     alt: "Бай Стоян, комшията-майстор, с гаечен ключ и работен гащеризон",
     phrase: "Дай ми пет минути.",
-    caption: "Скоро, ако бае Кольо му даде ключа.",
-    active: false,
+    caption: "Оправя всичко с една отвертка.",
+    active: true,
   },
 ];
 

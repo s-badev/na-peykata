@@ -30,16 +30,8 @@ export function HeroCard({
           width={PORTRAIT_SIZE}
           height={PORTRAIT_SIZE}
           loading={eager ? "eager" : "lazy"}
-          className={cn(
-            "size-full object-cover object-[center_18%] transition-transform duration-500",
-            hero.active ? "group-hover:scale-[1.04]" : "scale-105 blur-[1.5px] grayscale-[85%]",
-          )}
+          className="size-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.04]"
         />
-        {hero.active ? null : (
-          <span className="absolute -right-11 top-5 w-40 rotate-45 bg-primary py-1 text-center text-xs font-bold tracking-[0.2em] text-primary-foreground">
-            СКОРО
-          </span>
-        )}
       </div>
       <div className="flex flex-1 flex-col px-3 pb-4 pt-4 sm:px-4">
         <AccentLine hero={hero} className="mb-2" />
@@ -47,36 +39,19 @@ export function HeroCard({
         <p className="mt-1 min-h-[2.6em] text-[11px] font-semibold uppercase leading-[1.3] tracking-wider text-muted-foreground">
           {hero.role}
         </p>
-        <p
-          className={cn(
-            "relative mt-4 flex min-h-[60px] w-fit max-w-[88%] items-center rounded-[18px] bg-card px-3.5 py-2.5 font-quote text-sm italic leading-[1.4] text-foreground shadow-row",
-            !hero.active && "opacity-70",
-          )}
-        >
+        <p className="relative mt-4 flex min-h-[60px] w-fit max-w-[88%] items-center rounded-[18px] bg-card px-3.5 py-2.5 font-quote text-sm italic leading-[1.4] text-foreground shadow-row">
           <span aria-hidden="true" className="absolute -top-1 left-4 size-3 rotate-45 rounded-[2px] bg-card" />
           <span className="relative">„{hero.caption}“</span>
         </p>
       </div>
     </>
   );
-  const base = "group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-secondary text-foreground shadow-soft";
-
-  if (!hero.active) {
-    return (
-      <div className={base} aria-disabled="true">
-        {body}
-      </div>
-    );
-  }
   return (
     <Link
       to="/chat/$heroId"
       params={{ heroId: hero.id }}
       search={heroChatSearch(carried)}
-      className={cn(
-        base,
-        "outline-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:ring-3 focus-visible:ring-ring",
-      )}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-secondary text-foreground shadow-soft outline-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:ring-3 focus-visible:ring-ring"
     >
       {body}
     </Link>
