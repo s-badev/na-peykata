@@ -44,7 +44,7 @@ use the editor.
 - Titles go through `PageTitle` / `SectionTitle` in `src/components/SectionTitle.tsx` so sizes and the Lora subline stay the same on every screen.
 - The owner's art is served from `public/characters/` under fixed file names (hero id + `.webp`, `peykata-scene.webp`), because the owner chose that location; per-hero image path, alt text, caption and bench lines live in `src/data/characters.ts`.
 - Animations are `--animate-*` tokens with their keyframes in `src/styles.css`; one global `prefers-reduced-motion` rule there switches all of them off, so never animate with inline styles or JS timers that ignore it.
-- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge; `scrim-plum` and `fade-cream` are the only gradients.
+- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge; gradients are limited to `scrim-plum`, `fade-cream` and the owner's fixed-backdrop vignette to keep sections calm.
 - The page background is the single fixed `app-backdrop` element in `RootShell` (`src/routes/__root.tsx`): blurred bench picture under a cream veil. Never give sections their own picture background, because the owner wants one cheap layer on phones.
 - `font-brand` (Lobster) is only for the independent `BrandTitle` at the top of Home; `BenchStrip` renders below the daily question and dice, so title placement does not move the hero list.
 - Which questions the picker lists is `visibleQuestions()` in `src/lib/pick.ts` (closed by default, one open category, search across all); category chips come only from `src/data/categories.ts`, with no "all" chip.

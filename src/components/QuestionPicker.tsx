@@ -68,7 +68,7 @@ export function QuestionPicker({
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span className="whitespace-nowrap text-[13px] leading-none font-semibold">
+              <span className="px-2 whitespace-nowrap text-[clamp(12px,3.6vw,15px)] leading-none font-semibold">
                 {chip}
               </span>
             </button>

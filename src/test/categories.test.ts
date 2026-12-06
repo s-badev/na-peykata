@@ -27,7 +27,7 @@ describe("Категории", () => {
       ["Любов и срещи", "Любов"],
       ["Учене и бъдеще", "Бъдеще"],
       ["Дом и съседи", "Дом"],
-      ["Самочувствие", "Самочувствие"],
+      ["Увереност", "Увереност"],
     ]);
     expect(categories.map((c): string => c.chip)).not.toContain("Всички");
   });
@@ -45,7 +45,7 @@ describe("Категории", () => {
       "Любов",
       "Бъдеще",
       "Дом",
-      "Самочувствие",
+      "Увереност",
     ]);
     expect(categories.map((c) => c.icon.displayName ?? c.icon.name)).toEqual(
       ["Briefcase", "HeartCrack", "Users", "Beer", "Wallet", "CloudSun", "Coffee", "Plane", "Heart", "GraduationCap", "House", "Sparkles"],

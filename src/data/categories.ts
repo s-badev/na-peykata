@@ -29,7 +29,7 @@ export const categories = [
   { id: "lyubov", label: "Любов и срещи", chip: "Любов", icon: Heart, dot: "bg-rose" },
   { id: "bashte", label: "Учене и бъдеще", chip: "Бъдеще", icon: GraduationCap, dot: "bg-accent" },
   { id: "dom", label: "Дом и съседи", chip: "Дом", icon: Home, dot: "bg-emerald" },
-  { id: "samochuvstvie", label: "Самочувствие", chip: "Самочувствие", icon: Sparkles, dot: "bg-primary" },
+  { id: "samochuvstvie", label: "Увереност", chip: "Увереност", icon: Sparkles, dot: "bg-primary" },
 ] as const;
 
 export function categoryLabel(id: string): string {
