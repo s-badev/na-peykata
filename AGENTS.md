@@ -35,6 +35,7 @@ use the editor.
 - `src/lib/supabase.ts` re-exports the generated client; never create a second client. Votes go only through the `cast_vote`, `vote_totals`, `hero_leaderboard` RPCs. No migrations, server functions or AI calls.
 - The 18+ gate is central: `AgeGuard` in `src/routes/__root.tsx` uses `requiresAgeGate()` from `src/lib/age-gate.ts`. Open a route without the gate only by adding it there.
 - Only question, hero and answer ids go in URL search params (`src/lib/search.ts`); text a visitor types stays in component state.
+- A hero link opens the chat without a question (`heroChatSearch()` in `src/lib/search.ts`); only `/heroes` carries `q`, and only while its "Питаш" note shows (`carriedQuestion`). Home keeps its selection in component state and strips `q` from its address, because the owner wants no answer opened by surprise. The dice is the one exception.
 - Picking rules (question of the day, dice, council heroes, variants) are pure functions in `src/lib/pick.ts` with tests in `src/test/pick.test.ts`.
 - The share image is drawn on a canvas in `src/lib/share-image.ts`; no image library, because new dependencies are not allowed.
 - Hero accent colours are `--hero-<id>` tokens in `src/styles.css`, used only for the thin accent line and vote bars, never for shadows or borders, because the owner wants one calm look; `frameColor` hex in `src/data/characters.ts` mirrors them for the canvas only.

@@ -18,3 +18,20 @@ export function validateShareSearch(search: Record<string, unknown>): {
   if (Number.isInteger(a) && a > 0) result.a = a;
   return result;
 }
+
+/**
+ * The question a hero card may carry into the chat: only the one the visitor explicitly brought
+ * along ("Питай друг герой"), and only when it is still in the list. A hero tap never opens an
+ * answer by surprise, so everything else opens the chat with the question picker.
+ */
+export function carriedQuestion<T extends { id: string }>(
+  q: string | undefined,
+  questions: readonly T[] | undefined,
+): T | undefined {
+  return q ? questions?.find((question) => question.id === q) : undefined;
+}
+
+/** Search params for a link to a hero's chat: empty unless a question is explicitly carried. */
+export function heroChatSearch(carried?: { id: string } | undefined): { q?: string } {
+  return carried ? { q: carried.id } : {};
+}

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { PORTRAIT_SIZE, type Character } from "@/data/characters";
+import { heroChatSearch } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
 import { AccentLine } from "./HeroPortrait";
@@ -8,15 +9,16 @@ import { AccentLine } from "./HeroPortrait";
 /**
  * Hero-select card: the whole portrait on top, then the same text block on every card (accent
  * line, name, role, speech bubble), so names and bubbles line up across a row and no text
- * touches a face.
+ * touches a face. It opens the chat with the question picker; `carried` is set only on /heroes
+ * while the "Питаш: ..." note is on screen.
  */
 export function HeroCard({
   hero,
-  questionId,
+  carried,
   eager = false,
 }: {
   hero: Character;
-  questionId?: string | undefined;
+  carried?: { id: string } | undefined;
   eager?: boolean;
 }) {
   const body = (
@@ -70,7 +72,7 @@ export function HeroCard({
     <Link
       to="/chat/$heroId"
       params={{ heroId: hero.id }}
-      search={questionId ? { q: questionId } : {}}
+      search={heroChatSearch(carried)}
       className={cn(
         base,
         "outline-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:ring-3 focus-visible:ring-ring",
@@ -84,16 +86,15 @@ export function HeroCard({
 /**
  * Card in the Home strip "Кой е на пейката": the face stays clear in the upper part, name and
  * role sit in the bottom third on the plum scrim. The caption bubble shows on hover or keyboard
- * focus; on touch screens the first tap shows it and the second tap opens the chat.
+ * focus; on touch screens the first tap shows it and the second tap opens the chat. It never
+ * carries a question: the chat opens with the question picker.
  */
 export function BenchCard({
   hero,
-  questionId,
   open,
   onOpen,
 }: {
   hero: Character;
-  questionId?: string | undefined;
   open: boolean;
   onOpen: () => void;
 }) {
@@ -101,7 +102,7 @@ export function BenchCard({
     <Link
       to="/chat/$heroId"
       params={{ heroId: hero.id }}
-      search={questionId ? { q: questionId } : {}}
+      search={heroChatSearch()}
       onClick={(event) => {
         if (!open && window.matchMedia("(hover: none)").matches) {
           event.preventDefault();

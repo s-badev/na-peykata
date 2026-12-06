@@ -120,7 +120,17 @@ function Conversation({
 
   return (
     <div className="flex flex-col gap-4">
-      <QuestionBubble text={questionText} />
+      <div className="flex flex-col items-end">
+        <QuestionBubble text={questionText} />
+        <Link
+          to="/chat/$heroId"
+          params={{ heroId: hero.id }}
+          search={{}}
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+        >
+          Смени въпроса
+        </Link>
+      </div>
       {answers.isError ? (
         <ErrorState onRetry={() => void answers.refetch()} />
       ) : typing || answers.isPending ? (

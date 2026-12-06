@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Dices, Pin, Users } from "lucide-react";
-import { useState } from "react";
+import { Dices, Pin, Users, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
 import { HelpLine } from "@/components/HelpLine";
@@ -13,6 +13,7 @@ import { activeCharacters, characters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
 import { rise } from "@/lib/motion";
 import { questionOfTheDay, rollDice } from "@/lib/pick";
+import { cn } from "@/lib/utils";
 import { validateQuestionSearch } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
 
@@ -27,6 +28,11 @@ function Home() {
   const { q } = Route.useSearch();
   const navigate = useNavigate();
   const questions = useQuestions();
+  // The selection lives only in this visit: a question id left in the address is never trusted.
+  const [selectedId, setSelectedId] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (q) void navigate({ to: "/home", search: {}, replace: true, resetScroll: false });
+  }, [q, navigate]);
 
   return (
     <AppShell size="wide">
@@ -38,7 +44,7 @@ function Home() {
         ) : questions.isError ? (
           <ErrorState onRetry={() => void questions.refetch()} />
         ) : (
-          <HomeContent questions={questions.data} selectedId={q} onSelect={(id) => void navigate({ to: "/home", search: { q: id }, resetScroll: false })} />
+          <HomeContent questions={questions.data} selectedId={selectedId} onSelect={setSelectedId} />
         )}
       </div>
       <HelpLine className="mt-8" />
@@ -53,7 +59,7 @@ function HomeContent({
 }: {
   questions: NonNullable<ReturnType<typeof useQuestions>["data"]>;
   selectedId: string | undefined;
-  onSelect: (id: string) => void;
+  onSelect: (id: string | undefined) => void;
 }) {
   const navigate = useNavigate();
   const [rolling, setRolling] = useState(false);
@@ -84,10 +90,15 @@ function HomeContent({
     <div className="space-y-10">
       <div className="grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
         {daily ? (
-          <Link
-            to="/council"
-            search={{ q: daily.id }}
-            className="relative block -rotate-1 rounded-md bg-secondary px-6 pb-5 pt-8 shadow-lift outline-hidden transition-transform duration-300 hover:rotate-0 hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring"
+          <button
+            type="button"
+            onClick={() => onSelect(daily.id)}
+            aria-pressed={daily.id === selectedId}
+            className={cn(
+              "relative block w-full -rotate-1 rounded-md bg-secondary px-6 pb-5 pt-8 text-left shadow-lift transition-transform duration-300 hover:rotate-0 hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring",
+              // The card's shadow replaces a ring, so the selected state is a real outline.
+              daily.id === selectedId ? "outline-2 outline-offset-2 outline-primary" : "outline-hidden",
+            )}
             data-testid="daily-question"
           >
             <Pin
@@ -97,7 +108,7 @@ function HomeContent({
             <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary">Въпрос на деня</span>
             <span className="mt-2 block font-quote text-3xl italic leading-tight md:text-4xl">{daily.text}</span>
             <span className="mt-3 block text-sm text-muted-foreground">Виж какво казват трима от квартала</span>
-          </Link>
+          </button>
         ) : null}
 
         <div className="text-center">
@@ -125,7 +136,6 @@ function HomeContent({
               >
                 <BenchCard
                   hero={hero}
-                  questionId={selectedId}
                   open={openHero === hero.id}
                   onOpen={() => setOpenHero(hero.id)}
                 />
@@ -150,8 +160,17 @@ function HomeContent({
 
       {selected ? (
         <div className="sticky bottom-3 z-10 rounded-3xl bg-card p-4 shadow-lift" data-testid="selected-actions">
+          <button
+            type="button"
+            onClick={() => onSelect(undefined)}
+            aria-label="Откажи"
+            title="Откажи"
+            className="absolute right-2 top-2 grid size-11 place-items-center rounded-full text-muted-foreground outline-hidden transition-colors hover:bg-cream-deep hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
           <p className="text-sm text-muted-foreground">Избрано:</p>
-          <p className="font-quote text-lg italic">{selected.text}</p>
+          <p className="pr-10 font-quote text-lg italic">{selected.text}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             <Button asChild size="touch">
               <Link to="/heroes" search={{ q: selected.id }}>
