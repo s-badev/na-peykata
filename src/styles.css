@@ -30,6 +30,12 @@
  */
 
 @theme inline {
+  --font-sans: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-quote: "Lora", ui-serif, Georgia, serif;
+  --color-emerald: var(--emerald);
+  --color-navy: var(--navy);
+  --color-rose: var(--rose);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +79,41 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.976 0.021 79.1);
+  --foreground: oklch(0.242 0.028 0.2);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.242 0.028 0.2);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.242 0.028 0.2);
+  --primary: oklch(0.434 0.146 8.9);
+  --primary-foreground: oklch(0.99 0.008 79.1);
+  --secondary: oklch(0.939 0.034 80.3);
+  --secondary-foreground: oklch(0.242 0.028 0.2);
+  --muted: oklch(0.939 0.034 80.3);
+  --muted-foreground: oklch(0.476 0.033 346.9);
+  /* Gold is decorative only: never use it as a text colour. */
+  --accent: oklch(0.751 0.13 79.8);
+  --accent-foreground: oklch(0.242 0.028 0.2);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.897 0.035 78.7);
+  --input: oklch(0.897 0.035 78.7);
+  --ring: oklch(0.434 0.146 8.9);
+  --emerald: oklch(0.474 0.087 164.5);
+  --navy: oklch(0.372 0.082 258.7);
+  --rose: oklch(0.577 0.167 357.5);
+  /* Hero frame colours: portrait tiles, card borders, chat headers, vote bars. */
+  --hero-baba-gica: oklch(0.434 0.146 8.9);
+  --hero-lelya-penka: oklch(0.577 0.167 357.5);
+  --hero-bate-zhoro: oklch(0.474 0.087 164.5);
+  --hero-bay-mitko: oklch(0.751 0.13 79.8);
+  --hero-niki: oklch(0.372 0.082 258.7);
+  --hero-profesora: oklch(0.513 0.163 291.6);
+  --hero-mimi: oklch(0.672 0.145 355.1);
+  --hero-bay-stoyan: oklch(0.536 0.089 205);
+  --on-frame-light: oklch(0.99 0.008 79.1);
+  --shadow-soft: 0 8px 24px -12px color-mix(in oklab, var(--foreground) 28%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +173,10 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
 }

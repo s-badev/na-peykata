@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Content reads (`src/lib/content.ts`) run in the browser through `useQuery` hooks in `src/hooks/use-content.ts`, not route loaders: every content screen sits behind the device-only 18+ flag, and needs skeleton, error-with-retry and empty states.
+- `src/lib/supabase.ts` re-exports the generated client; never create a second client. Votes go only through the `cast_vote`, `vote_totals`, `hero_leaderboard` RPCs. No migrations, server functions or AI calls.
+- The 18+ gate is central: `AgeGuard` in `src/routes/__root.tsx` uses `requiresAgeGate()` from `src/lib/age-gate.ts`. Open a route without the gate only by adding it there.
+- Only question, hero and answer ids go in URL search params (`src/lib/search.ts`); text a visitor types stays in component state.
+- Picking rules (question of the day, dice, council heroes, variants) are pure functions in `src/lib/pick.ts` with tests in `src/test/pick.test.ts`.
+- The share image is drawn on a canvas in `src/lib/share-image.ts`; no image library, because new dependencies are not allowed.
+- Hero frame colours are `--hero-<id>` tokens in `src/styles.css`; `frameColor` hex in `src/data/characters.ts` mirrors them for the canvas only.
+- User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.

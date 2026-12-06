@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CouncilRouteImport } from './routes/council'
+import { Route as HeroesRouteImport } from './routes/heroes'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as PomoshtRouteImport } from './routes/pomosht'
+import { Route as ShareRouteImport } from './routes/share'
+import { Route as ChatHeroIdRouteImport } from './routes/chat.$heroId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CouncilRoute = CouncilRouteImport.update({
+  id: '/council',
+  path: '/council',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeroesRoute = HeroesRouteImport.update({
+  id: '/heroes',
+  path: '/heroes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomoshtRoute = PomoshtRouteImport.update({
+  id: '/pomosht',
+  path: '/pomosht',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShareRoute = ShareRouteImport.update({
+  id: '/share',
+  path: '/share',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatHeroIdRoute = ChatHeroIdRouteImport.update({
+  id: '/chat/$heroId',
+  path: '/chat/$heroId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/council': typeof CouncilRoute
+  '/heroes': typeof HeroesRoute
+  '/home': typeof HomeRoute
+  '/pomosht': typeof PomoshtRoute
+  '/share': typeof ShareRoute
+  '/chat/$heroId': typeof ChatHeroIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/council': typeof CouncilRoute
+  '/heroes': typeof HeroesRoute
+  '/home': typeof HomeRoute
+  '/pomosht': typeof PomoshtRoute
+  '/share': typeof ShareRoute
+  '/chat/$heroId': typeof ChatHeroIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/council': typeof CouncilRoute
+  '/heroes': typeof HeroesRoute
+  '/home': typeof HomeRoute
+  '/pomosht': typeof PomoshtRoute
+  '/share': typeof ShareRoute
+  '/chat/$heroId': typeof ChatHeroIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/council'
+    | '/heroes'
+    | '/home'
+    | '/pomosht'
+    | '/share'
+    | '/chat/$heroId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/council'
+    | '/heroes'
+    | '/home'
+    | '/pomosht'
+    | '/share'
+    | '/chat/$heroId'
+  id:
+    | '__root__'
+    | '/'
+    | '/council'
+    | '/heroes'
+    | '/home'
+    | '/pomosht'
+    | '/share'
+    | '/chat/$heroId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CouncilRoute: typeof CouncilRoute
+  HeroesRoute: typeof HeroesRoute
+  HomeRoute: typeof HomeRoute
+  PomoshtRoute: typeof PomoshtRoute
+  ShareRoute: typeof ShareRoute
+  ChatHeroIdRoute: typeof ChatHeroIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/council': {
+      id: '/council'
+      path: '/council'
+      fullPath: '/council'
+      preLoaderRoute: typeof CouncilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heroes': {
+      id: '/heroes'
+      path: '/heroes'
+      fullPath: '/heroes'
+      preLoaderRoute: typeof HeroesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomosht': {
+      id: '/pomosht'
+      path: '/pomosht'
+      fullPath: '/pomosht'
+      preLoaderRoute: typeof PomoshtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share': {
+      id: '/share'
+      path: '/share'
+      fullPath: '/share'
+      preLoaderRoute: typeof ShareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/$heroId': {
+      id: '/chat/$heroId'
+      path: '/chat/$heroId'
+      fullPath: '/chat/$heroId'
+      preLoaderRoute: typeof ChatHeroIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CouncilRoute: CouncilRoute,
+  HeroesRoute: HeroesRoute,
+  HomeRoute: HomeRoute,
+  PomoshtRoute: PomoshtRoute,
+  ShareRoute: ShareRoute,
+  ChatHeroIdRoute: ChatHeroIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
