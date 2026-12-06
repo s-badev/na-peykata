@@ -1,119 +1,110 @@
-# Кой да те изслуша? — plan
+# Кой да те изслуша? — plan (Supabase content, no AI at runtime)
 
-Bulgarian-only, mobile-first (375 px first, then desktop as a centred column, max about 480 px, with the cream background around it). No accounts, no backend in this step.
+Bulgarian-only, mobile-first (375 px first, then desktop as a centred column of about 480 px on the cream background). Nothing is built yet, so this plan covers the whole app with the change request folded in. No accounts, no AI calls, no text typed by visitors is stored or sent anywhere.
 
 ## Screen flow
 
 ```text
-Welcome (18+ checkbox, Continue)
+Welcome (disclaimer, 18+ checkbox, "Разбрах")
    |
    v
-Home ── type a problem or tap a preset topic
-   |            |
-   |            +── "Съвет на квартала" ──> Council chat (3 heroes answer together)
-   v
-Hero select (2-column grid, 5 active, others "скоро")
-   |
-   v
-Chat (portrait + name, "typing…", reply bubble)
-   |── "Сподели"          ──> Share card preview ──> share / download PNG
-   |── "Питай друг герой" ──> Hero select (same problem kept)
-   +── "Нов проблем"      ──> Home (field cleared)
+Home ── "Въпрос на деня" card ─────────────> Council for that question
+   |── Зарчето (random question + hero) ───> Chat with that answer
+   |── Question picker: pick a question
+   |        |── "Съвет на квартала" ───────> Council for that question
+   |        v
+   |   Hero select (5 active, 3 "скоро", Класация below)
+   |        v
+   +──────> Chat (portrait, "typing…" ~1.2 s, reply, quote)
+                |── "Сподели"          ──> Share card ──> share / download PNG
+                |── "Питай друг герой" ──> Hero select (same question kept)
+                +── "Нов въпрос"       ──> question picker on the same chat screen
 
-Any reply with risk ──> Crisis screen (static, replaces the hero, no AI call)
+Every reply screen: help strip ──> /pomosht (crisis screen, open without the 18+ step)
 ```
-
-- Welcome shows only until the 18+ box is ticked and Continue is pressed; after that the app opens on Home. Every other screen sends a visitor who has not confirmed back to Welcome.
-- Continue stays disabled until the box is ticked.
-- Home's field must have text (typed or from a preset) before either button is enabled.
-- The crisis screen offers tap-to-call numbers, a big "Обади се на 112" button and an always visible small link "Върни се към героите" to Home; no hero, no share, no humour.
-- Under every chat reply sits a permanent small line "AI герои за развлечение · Не е терапия · Нужна ти е помощ?"; the last part is a link to the crisis screen as a normal page at /pomosht.
 
 ## Screens
 
-1. **Welcome** — title, bench illustration slot with the 5 portraits in a row and one empty seat at the end, a short disclaimer card above the checkbox ("Това е развлечение, а не терапия. Героите са измислени и отговарят с помощта на изкуствен интелект. Не заместват психолог, лекар или близък човек. Ако си в опасност, звънни на 112."), checkbox "Навършил съм 18 години", button "Разбрах", footer line "AI герои за развлечение · Не е терапия".
-2. **Home** — field "Какво те мъчи днес?", three preset buttons ("Шефът ме тормози", "Скъсах с гаджето", "Днес не съм в настроение"), "Съвет на квартала" button, a primary button to pick a hero, and a small "Изчисти историята" link.
-3. **Hero select** — 2-column portrait cards (name, role, signature phrase, frame-colour border); inactive heroes greyed with a "скоро" badge and not tappable.
-4. **Chat** — large portrait and name on a header in the hero's frame colour, "typing…" state, reply bubble, then "Сподели", "Питай друг герой", "Нов проблем", and the permanent help line below. Council mode stacks three smaller hero headers, each with its own bubble and its own share button.
-5. **Share card** — 1080x1350 card: portrait, quote in large Lora Italic, hero name and role, small "AI герой · Не е терапия" mark. Shown scaled down as a preview, rendered to PNG in the browser, shared through the phone's share sheet with a download fallback.
-6. **Crisis screen** — one static component used in two places: in place of the reply when risk is detected, and as the page /pomosht. Title "Тук спираме с шегите.", your text, five rows (label, name, number): 112, 0800 114 66, 116 111, 0800 1 8676 as tap-to-call, and singlestep.bg as a link. Then the big "Обади се на 112" button and the small "Върни се към героите" link. Text is stored exactly as you wrote it, with the note "TODO: verify every number by phone before launch".
+1. **Welcome** — title, bench row (five initial tiles plus the empty seat, optional slot for one wide bench image), disclaimer card, checkbox "Навършил съм 18 години", button "Разбрах" (disabled until ticked). Every screen except /pomosht sends an unconfirmed visitor here.
+2. **Home** — "Въпрос на деня" card, dice button "Зарчето", question picker, and after a question is chosen two buttons: pick a hero, or "Съвет на квартала".
+3. **Question picker** (Home and Chat) — eight category chips (Работа, Връзки, Семейство, Приятели, Пари, Настроение, Български въпроси, Далеч от България), a search box that filters the already loaded questions on the device only, and a tappable list.
+4. **Hero select** — 2-column cards with name, role, phrase and frame colour; Професора, Мими and Бай Стоян greyed with "скоро" and not tappable. Below: **Класация**, a ranked list with portrait and total votes, or an empty state when nobody has voted.
+5. **Chat** — hero header in the frame colour (plum text on Бай Митко's gold), the question, typing state for about 1.2 s, the pre-written reply with the quote highlighted, then "Сподели", "Питай друг герой", "Нов въпрос", and the help strip. Opened without a question, it shows the picker.
+6. **Council** — three random different heroes answer one question, stacked on phones and side by side on desktop. Under them "Кой отговори най-добре?" with one button per shown hero; after a tap, totals appear as simple bars in the hero frame colours with a thank-you line. Tapping another hero replaces the vote.
+7. **Share card** — 1080x1350: portrait, question text, quote in large Lora Italic, hero name and role, mark "Измислен герой · Не е терапия". Preview scaled down, saved as PNG in the browser, phone share sheet with a download fallback.
+8. **Crisis screen (/pomosht)** — unchanged: your title, text, five rows, the "Обади се на 112" button and the visible "Върни се към героите" link. No hero, share or humour.
 
-## Design system
+States on every screen that loads content: skeleton placeholders, a friendly Bulgarian error with a retry button when the content cannot be reached, and an empty state when no question matches the search.
 
-- Colours: background cream #FFF6E8, surface #FFFFFF, text plum #2B1A1F, secondary text #6B5560, primary burgundy #8E2040, accent gold #D9A441 (decorative only, never text), emerald #1F6B4F, navy #24406B, rose #C2457A.
-- Hero frame colours: Баба Гица burgundy, Леля Пенка rose, Бате Жоро emerald, Бай Митко gold, Ники navy. On Бай Митко's gold header the text is plum, never white or gold.
-- Fonts: Sofia Sans Extra Condensed 700 for headings, Sofia Sans for text, Lora Italic for quotes, all with Cyrillic.
-- Lucide icons only; no emoji, gradients or glass effects. Corners 16-24 px, one soft shadow, touch targets at least 44 px.
-- Three more frame colours for the "скоро" heroes: Професора #6B4FBB, Мими #D96C9A, Бай Стоян #0E7C86.
-- Until portraits arrive, each portrait slot shows a flat frame-colour tile with the hero's initial. The bench row is the five tiles plus the empty seat, with an optional slot for one wide bench image later.
+## Rules for the content
 
-## What is mocked now
+- **Въпрос на деня**: among active questions in their set order, the one at position (days since 2026-01-01) % (number of active questions).
+- **Зарчето**: one random active question and one random active hero.
+- **Several variants** of a hero's answer to a question: one is picked at random.
+- **Votes**: one per device per question; a new choice replaces the old one. The device's last choice per question is remembered on the device so the chosen button stays marked.
+- **Disclaimer**, everywhere it appears, exactly: "Това е развлечение, а не терапия. Героите са измислени, а отговорите са написани предварително с помощта на изкуствен интелект. Не заместват психолог, лекар или близък човек."
+- **Help strip**: "Измислени герои за развлечение · Не е терапия", followed by the link "Нужна ти е помощ?" to /pomosht.
 
-- `talk(heroId, message)` returns `{ reply, quote, risk }` after a short fake delay, using exactly your 15 replies and quotes, unchanged.
-- Preset "Днес не съм в настроение" gives reply 1, "Шефът ме тормози" reply 2, "Скъсах с гаджето" reply 3. Any typed text cycles 1, 2, 3 per hero.
-- `risk` in the mock comes from a small list of Bulgarian risk phrases checked before any reply is picked, so the crisis screen is reachable and testable.
-- "Съвет на квартала" picks three random heroes out of the five active ones, no repeats; if any returns risk, the crisis screen replaces all three.
-- Portraits and the bench image are placeholders until you send them.
-- Професора, Мими and Бай Стоян appear greyed with "скоро" and cannot be tapped.
+## What changes from the earlier plan
+
+- The free-text field, the three preset topic buttons, the mock `talk()` and the 15 replies kept in a file are dropped; all replies come from your Supabase content.
+- With no typed problems there is nothing to scan for risk, so the crisis screen is reached through the help strip and /pomosht only.
+- No conversation history is kept, so the "Изчисти историята" link is dropped. The device keeps only the 18+ confirmation, the device id and its own vote choices.
+- The Welcome footer line uses the new wording "Измислени герои за развлечение · Не е терапия".
+- Design, palette, fonts, hero data, portraits placeholders and the crisis text stay as agreed.
 
 ## Technical details
 
-Pages (each with its own Bulgarian title and description):
+Checked now: the project is still the starter template (only the `/` placeholder route); the Supabase connection added `src/integrations/supabase/client.ts` and `@supabase/supabase-js` is installed; the database holds 12 active questions across all 8 categories, 12 answers per hero (60), 0 votes; `anon` may execute `cast_vote`, `vote_totals`, `hero_leaderboard`; `answers` and `questions` have read-only policies and `votes` has none. First build step: confirm with the publishable key that questions and answers are readable from the app.
+
+Routes:
 
 ```text
-src/routes/index.tsx        Welcome
-src/routes/home.tsx         Home
-src/routes/heroes.tsx       Hero select
-src/routes/chat.$heroId.tsx Chat with one hero
-src/routes/council.tsx      Council chat
-src/routes/share.tsx        Share card preview
-src/routes/pomosht.tsx      Crisis screen as a normal page
+src/routes/index.tsx         Welcome
+src/routes/home.tsx          Home
+src/routes/heroes.tsx        Hero select + Класация
+src/routes/chat.$heroId.tsx  Chat (search: q = question id, optional)
+src/routes/council.tsx       Council (search: q = question id)
+src/routes/share.tsx         Share card (search: q, hero)
+src/routes/pomosht.tsx       Crisis screen, no age gate
 ```
 
-Crisis is one component: Chat and Council render it in place of the reply when risk is found (so it cannot be skipped), and /pomosht renders the same component as a page. /pomosht is reachable without the 18+ confirmation.
+Only question and hero ids travel in the address; search text never leaves the component state and is not logged.
 
 Components (`src/components/`):
 
 ```text
-AppShell          centred mobile column, cream background
-BenchRow          5 portraits + empty seat
-HeroPortrait      portrait or initial fallback, frame colour, sizes
-HeroCard          grid card with "скоро" badge
-AgeGate           checkbox + continue
-ProblemInput      field + preset topic buttons
-ChatHeader        portrait, name, role on frame colour
-ReplyBubble       reply text
-TypingIndicator   "typing…" state
-ReplyActions      Сподели / Питай друг герой / Нов проблем
-HelpLine          permanent line under replies with the /pomosht link
-DisclaimerCard    Welcome disclaimer
-ShareCard         1080x1350 layout
-CrisisScreen      static helplines and message
+AppShell, BenchRow, HeroPortrait, HeroCard, AgeGate, DisclaimerCard
+QuestionPicker (CategoryChips, QuestionSearch, QuestionList)
+QuestionOfTheDay, DiceButton
+ChatHeader, ReplyBubble, TypingIndicator, ReplyActions, HelpLine
+CouncilAnswers, VotePanel (buttons + bars), Leaderboard
+ShareCard, CrisisScreen
+LoadingSkeleton, ErrorState, EmptyState
 ```
 
 Data and logic:
 
 ```text
-src/data/characters.ts     id, name, role, age, frameColor, portrait, phrase, active
-src/data/mock-replies.ts   three replies per hero
-src/data/crisis.ts         helplines and crisis text
-src/lib/talk.ts            talk(heroId, message) -> { reply, quote, risk }; mock behind the final signature
-src/lib/risk.ts            mock risk phrase check
-src/lib/history.ts         conversation history and 18+ flag in localStorage, read only in the browser
-src/lib/share-image.ts     ShareCard -> PNG (html-to-image), Web Share with download fallback
-public/characters/         portraits, added later
+src/data/characters.ts   8 heroes: id, name, role, age, frameColor, portrait, phrase, active
+src/data/categories.ts   8 category ids and Bulgarian labels
+src/data/crisis.ts       crisis text, with "TODO: verify every number by phone before launch"
+src/lib/supabase.ts      the single client: re-exports the generated one, no second instance
+src/lib/content.ts       getQuestions, getAnswers, getAnswer, castVote, getVoteTotals, getLeaderboard (typed)
+src/lib/device.ts        "kvartal_device" id via crypto.randomUUID, try/catch, in-memory fallback
+src/lib/pick.ts          question of the day, dice, three random heroes, random variant
+src/lib/age-gate.ts      18+ flag on the device, read after load
+src/lib/share-image.ts   draws the card on a canvas and exports PNG
+public/characters/       portraits, added later
 ```
 
-- Colours go in `src/styles.css` as tokens (converted to oklch), including one token per hero frame colour; components use tokens only.
-- Fonts load through links in the page head, with Cyrillic subsets; the share image waits for fonts before rendering.
-- The current problem text travels between screens in browser session state, not in the address bar, so it is never sent to a server or kept in links.
-- localStorage is read after the page loads to avoid a mismatch between server and browser output.
-- Tests: the risk check sends risky text to the crisis screen and never to a hero; `talk` returns the agreed shape; each preset maps to its reply number and typed text cycles 1, 2, 3; the council picks three different active heroes; the 18+ gate blocks the other screens.
-- No Lovable Cloud, no AI calls in this step.
+- The share image is drawn directly on a canvas instead of using an image library, because no new dependencies are allowed.
+- Content is read with the existing query layer (cached lists, pending and error states); votes are sent from the browser through the three functions only. No tables are read or written for votes, no schema or policy changes, no migrations, no server functions, no AI.
+- Hero ids match the database: baba-gica, lelya-penka, bate-zhoro, bay-mitko, niki.
+- Colours as oklch tokens in `src/styles.css`, one per hero frame colour; fonts through links in the page head with Cyrillic; Lucide icons only.
+- Tests: question of the day index for a given date and count; dice and council pick only active heroes, three different ones; random variant stays within the hero's answers; device id falls back when storage fails; the 18+ gate blocks every screen except /pomosht.
+- Final report: files changed and how to test opening a question, the dice, voting in the council and the leaderboard.
 
-## Decisions (all questions answered)
+## Optional ideas
 
-- Hero roles, ages and signature phrases: as you supplied, for the five active and three "скоро" heroes.
-- Crisis text, mock replies and quotes: yours, word for word.
-- History is kept quietly on the device only, with the "Изчисти историята" link on Home.
-- Portraits and the bench scene come from you later; nothing is generated in their place.
+- Show the "Нужна ти е помощ?" link next to the search box when the typed search contains worrying words, checked on the device only and never stored.
