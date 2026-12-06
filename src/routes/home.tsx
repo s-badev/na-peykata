@@ -6,7 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { HelpLine } from "@/components/HelpLine";
 import { BenchCard } from "@/components/HeroCard";
 import { QuestionPicker } from "@/components/QuestionPicker";
-import { PageTitle, SectionTitle } from "@/components/SectionTitle";
+import { BrandTitle, PageTitle, SectionTitle } from "@/components/SectionTitle";
 import { ErrorState, LoadingSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { activeCharacters, characters } from "@/data/characters";
@@ -36,7 +36,13 @@ function Home() {
 
   return (
     <AppShell size="wide">
-      <PageTitle title="Какво те мъчи днес?" sub="Избери въпрос и реши кой от квартала да ти отговори." />
+      <BenchStrip />
+      <PageTitle
+        as="h2"
+        className="mt-12"
+        title="Какво те мъчи днес?"
+        sub="Избери въпрос и реши кой от квартала да ти отговори."
+      />
 
       <div className="mt-10">
         {questions.isPending ? (
@@ -52,6 +58,27 @@ function Home() {
   );
 }
 
+/**
+ * The twelve heroes under the big name. Phones and tablets get a grid that scrolls with the page
+ * (2 columns, 3 from 640 px); from 1024 px it is one row that scrolls sideways.
+ */
+function BenchStrip() {
+  // Which card shows its speech bubble after a tap (touch screens only).
+  const [openHero, setOpenHero] = useState<string | null>(null);
+  return (
+    <section aria-labelledby="bench-title">
+      <BrandTitle id="bench-title" title="На Пейката" sub="Дванадесет, които винаги имат какво да кажат." />
+      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:-mx-6 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1 lg:[scrollbar-width:thin]">
+        {activeCharacters.map((hero, index) => (
+          <li key={hero.id} {...rise(index, "lg:w-[216px] lg:shrink-0 lg:snap-start")}>
+            <BenchCard hero={hero} open={openHero === hero.id} onOpen={() => setOpenHero(hero.id)} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function HomeContent({
   questions,
   selectedId,
@@ -63,8 +90,6 @@ function HomeContent({
 }) {
   const navigate = useNavigate();
   const [rolling, setRolling] = useState(false);
-  // Which strip card shows its speech bubble after a tap (touch screens only).
-  const [openHero, setOpenHero] = useState<string | null>(null);
   const daily = questionOfTheDay(questions, new Date());
   const selected = questions.find((question) => question.id === selectedId);
 
@@ -124,30 +149,6 @@ function HomeContent({
           <p className="mt-1 font-quote text-base italic text-muted-foreground">Нека кварталът реши.</p>
         </div>
       </div>
-
-      <section aria-labelledby="bench-title">
-        <SectionTitle id="bench-title" title="Кой е на пейката" sub="Дванадесет, които винаги имат какво да кажат." />
-        <div className="relative -mx-4 md:mx-0">
-          <ul className="flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-6 pt-1 [scrollbar-width:none] md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0">
-            {activeCharacters.map((hero, index) => (
-              <li
-                key={hero.id}
-                {...rise(index, "w-[62vw] max-w-[240px] shrink-0 snap-start last:mr-8 md:w-auto md:max-w-none md:last:mr-0")}
-              >
-                <BenchCard
-                  hero={hero}
-                  open={openHero === hero.id}
-                  onOpen={() => setOpenHero(hero.id)}
-                />
-              </li>
-            ))}
-          </ul>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-12 fade-cream-right md:hidden"
-          />
-        </div>
-      </section>
 
       <div>
         <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />

@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&family=Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Lobster&family=Lora:ital,wght@1,500;1,600&family=Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700&display=swap",
       },
     ],
   }),
@@ -129,6 +129,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* One fixed, blurred picture behind every screen. */}
+        <div aria-hidden="true" className="app-backdrop" />
         {children}
         <Scripts />
       </body>

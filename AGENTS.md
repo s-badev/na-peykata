@@ -44,7 +44,11 @@ use the editor.
 - Titles go through `PageTitle` / `SectionTitle` in `src/components/SectionTitle.tsx` so sizes and the Lora subline stay the same on every screen.
 - The owner's art is served from `public/characters/` under fixed file names (hero id + `.webp`, `peykata-scene.webp`), because the owner chose that location; per-hero image path, alt text, caption and bench lines live in `src/data/characters.ts`.
 - Animations are `--animate-*` tokens with their keyframes in `src/styles.css`; one global `prefers-reduced-motion` rule there switches all of them off, so never animate with inline styles or JS timers that ignore it.
-- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`; `scrim-plum`, `scrim-plum-side`, `fade-cream` and `fade-cream-right` are the only gradients.
+- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge; `scrim-plum` and `fade-cream` are the only gradients.
+- The page background is the single fixed `app-backdrop` element in `RootShell` (`src/routes/__root.tsx`): blurred bench picture under a cream veil. Never give sections their own picture background, because the owner wants one cheap layer on phones.
+- `font-brand` (Lobster) is only for `BrandTitle` on Home, because the owner wants the decorative face in one place.
+- Which questions the picker lists is `visibleQuestions()` in `src/lib/pick.ts` (closed by default, one open category, search across all); category chips come only from `src/data/categories.ts`, with no "all" chip.
+- Hero lists never scroll sideways below 1024 px (grid: 2 columns, 3 from 640 px); only the Home strip becomes one sideways-scrolling row from 1024 px.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
 - User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
 - Welcome renders `HelpLine` with `link={false}` (strip text only); every other screen keeps the link to `/pomosht`, because the owner wants no help link on the first screen.

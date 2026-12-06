@@ -33,6 +33,8 @@
   --font-sans: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Sofia Sans Extra Condensed", "Sofia Sans", ui-sans-serif, sans-serif;
   --font-quote: "Lora", ui-serif, Georgia, serif;
+  /* Decorative, only for the big "На Пейката" name on Home. */
+  --font-brand: "Lobster", "Sofia Sans Extra Condensed", cursive;
   --color-emerald: var(--emerald);
   --color-navy: var(--navy);
   --color-rose: var(--rose);
@@ -201,17 +203,15 @@
   --shadow-soft: 0 10px 28px color-mix(in oklab, var(--foreground) 16%, transparent);
   --shadow-lift: 0 16px 36px color-mix(in oklab, var(--foreground) 24%, transparent);
   --shadow-row: 0 1px 3px color-mix(in oklab, var(--foreground) 7%, transparent);
-  /* The only gradients in the app: dark plum under text on photos (upward, and sideways where a
-     photo meets a plum panel), and the cream fade into the page (upward, and at a scroll edge). */
+  --shadow-brand: 0 3px 8px color-mix(in oklab, var(--foreground) 22%, transparent);
+  /* The only gradients in the app: dark plum under text on photos and the cream fade into the page. */
   --scrim-plum: linear-gradient(
     to top,
     color-mix(in oklab, var(--foreground) 88%, transparent) 0%,
     color-mix(in oklab, var(--foreground) 80%, transparent) 60%,
     transparent 100%
   );
-  --scrim-plum-side: linear-gradient(to right, var(--foreground) 0%, transparent 100%);
   --fade-cream: linear-gradient(to top, var(--background), transparent);
-  --fade-cream-right: linear-gradient(to left, var(--background), transparent);
   /* Faint paper grain, drawn by an inline SVG noise filter. */
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .1 0 0 0 0 .12 .2 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --chart-1: oklch(0.646 0.222 41.116);
@@ -294,16 +294,31 @@
   background-image: var(--scrim-plum);
 }
 
-@utility scrim-plum-side {
-  background-image: var(--scrim-plum-side);
-}
-
 @utility fade-cream {
   background-image: var(--fade-cream);
 }
 
-@utility fade-cream-right {
-  background-image: var(--fade-cream-right);
+@utility brand-shadow {
+  text-shadow: var(--shadow-brand);
+}
+
+/* The bench picture as one fixed, blurred layer behind every screen, under an 88% cream veil.
+   It reaches past the viewport so the blur has no pale edges. */
+@utility app-backdrop {
+  position: fixed;
+  inset: -48px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--background) 88%, transparent),
+      color-mix(in oklab, var(--background) 88%, transparent)
+    ),
+    url("/characters/peykata-scene.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(20px);
 }
 
 @media (prefers-reduced-motion: reduce) {

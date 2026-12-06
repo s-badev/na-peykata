@@ -19,9 +19,8 @@ export const Route = createFileRoute("/heroes")({
 });
 
 // Flex rows instead of a grid, so a last row with fewer cards sits in the centre.
-const row = "flex flex-wrap justify-center gap-4 md:gap-6";
+const row = "flex flex-wrap justify-center gap-4 sm:gap-6";
 const half = "w-[calc((100%-1rem)/2)]";
-const third = "md:w-[calc((100%-3rem)/3)]";
 
 function Heroes() {
   const { q } = Route.useSearch();
@@ -52,7 +51,7 @@ function Heroes() {
         <SectionTitle id="on-bench" title="На пейката" sub="Всички са тук и слушат." />
         <ul className={row}>
           {activeCharacters.map((hero, index) => (
-            <li key={hero.id} {...rise(index, `flex ${half} md:max-[1099px]:w-[calc((100%-3rem)/3)] min-[1100px]:w-[calc((100%-4.5rem)/4)]`)}>
+            <li key={hero.id} {...rise(index, `flex ${half} sm:max-[1099px]:w-[calc((100%-3rem)/3)] min-[1100px]:w-[calc((100%-4.5rem)/4)]`)}>
               <HeroCard hero={hero} carried={carried} eager={index < 4} />
             </li>
           ))}

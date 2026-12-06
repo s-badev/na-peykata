@@ -64,3 +64,18 @@ export function rollDice<Q, H extends { active: boolean }>(
   );
   return question && hero ? { question, hero } : null;
 }
+
+/**
+ * Which questions the picker lists. Nothing until the visitor acts: text in the search box lists
+ * the matches from every category (the open chip is ignored); otherwise only the open category.
+ */
+export function visibleQuestions<T extends { category: string; text: string }>(
+  questions: readonly T[],
+  category: string | null,
+  search: string,
+): T[] {
+  const needle = search.trim().toLocaleLowerCase("bg");
+  if (needle !== "") return questions.filter((q) => q.text.toLocaleLowerCase("bg").includes(needle));
+  if (category === null) return [];
+  return questions.filter((q) => q.category === category);
+}

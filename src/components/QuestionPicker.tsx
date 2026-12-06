@@ -5,16 +5,20 @@ import { Input } from "@/components/ui/input";
 import { categories, categoryDot } from "@/data/categories";
 import type { Question } from "@/lib/content";
 import { rise } from "@/lib/motion";
+import { visibleQuestions } from "@/lib/pick";
 import { cn } from "@/lib/utils";
 
 import { EmptyState } from "./states";
 
-const chips: { id: string | null; chip: string }[] = [{ id: null, chip: "Всички" }, ...categories];
 // The last two chips wrap together, so no chip is ever left alone on a line.
-const leadChips = chips.slice(0, -2);
-const lastChips = chips.slice(-2);
+const leadChips = categories.slice(0, -2);
+const lastChips = categories.slice(-2);
 
-/** The search text lives only in this component: it filters the loaded list and goes nowhere else. */
+/**
+ * Closed by default: only the chips and the search box show. A chip opens its category (one at a
+ * time, a second tap closes it); text in the search box lists matches from every category.
+ * The search text lives only in this component: it filters the loaded list and goes nowhere else.
+ */
 export function QuestionPicker({
   questions,
   selectedId,
@@ -27,25 +31,19 @@ export function QuestionPicker({
   const [category, setCategory] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
-  const visible = useMemo(() => {
-    const needle = search.trim().toLocaleLowerCase("bg");
-    return questions.filter(
-      (q) =>
-        (category === null || q.category === category) &&
-        (needle === "" || q.text.toLocaleLowerCase("bg").includes(needle)),
-    );
-  }, [questions, category, search]);
+  const visible = useMemo(() => visibleQuestions(questions, category, search), [questions, category, search]);
+  const searching = search.trim() !== "";
 
-  const renderChip = ({ id, chip }: { id: string | null; chip: string }) => {
+  const renderChip = ({ id, chip }: { id: string; chip: string }) => {
     const active = category === id;
     return (
       <button
-        key={id ?? "all"}
+        key={id}
         type="button"
         aria-pressed={active}
         onClick={() => setCategory(active ? null : id)}
         className={cn(
-          "min-h-11 shrink-0 snap-start rounded-full border px-4 text-sm font-semibold outline-hidden transition-colors focus-visible:ring-3 focus-visible:ring-ring/40",
+          "min-h-11 rounded-full border px-4 text-sm font-semibold outline-hidden transition-colors focus-visible:ring-3 focus-visible:ring-ring/40",
           active
             ? "border-primary bg-primary text-primary-foreground"
             : "border-border bg-background text-foreground hover:bg-cream-deep",
@@ -58,19 +56,9 @@ export function QuestionPicker({
 
   return (
     <section aria-label="Избор на въпрос" className="space-y-4">
-      <div className="relative -mx-4 md:mx-0">
-        <div
-          role="group"
-          aria-label="Категории"
-          className="flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
-        >
-          {leadChips.map(renderChip)}
-          <span className="flex shrink-0 gap-2 pr-8 md:pr-0">{lastChips.map(renderChip)}</span>
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 fade-cream-right md:hidden"
-        />
+      <div role="group" aria-label="Категории" className="flex flex-wrap gap-2">
+        {leadChips.map(renderChip)}
+        <span className="flex gap-2">{lastChips.map(renderChip)}</span>
       </div>
 
       <div className="relative">
@@ -89,8 +77,12 @@ export function QuestionPicker({
         />
       </div>
 
-      {visible.length === 0 ? (
-        <EmptyState title="Нищо не намерих.">Опитай с друга дума.</EmptyState>
+      {!searching && category === null ? null : visible.length === 0 ? (
+        searching ? (
+          <EmptyState title="Нищо не намерих.">Опитай с друга дума.</EmptyState>
+        ) : (
+          <EmptyState title="Тук още няма въпроси.">Опитай с друга категория.</EmptyState>
+        )
       ) : (
         <ul className="grid gap-2 min-[720px]:grid-cols-2">
           {visible.map((q, index) => {

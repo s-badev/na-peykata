@@ -1,33 +1,37 @@
+import type { CSSProperties } from "react";
+
 import { PORTRAIT_SIZE, type Character } from "@/data/characters";
 import { cn } from "@/lib/utils";
 
 import { AccentLine } from "./HeroPortrait";
 
 /**
- * The hero's banner. The portrait keeps its head and chin: it fills the right side at the
- * banner's height and melts into a plum panel on the left, where the name and role sit.
+ * The hero's banner: the portrait fills the whole card, centred on the face (`focusX`), and the
+ * name and role sit bottom-left on a plum scrim that covers only the bottom edge.
  */
 export function ChatHeader({ hero, compact = false }: { hero: Character; compact?: boolean }) {
   const Title = compact ? "h2" : "h1";
   return (
     <header
       className={cn(
-        "relative h-[200px] overflow-hidden rounded-3xl bg-foreground shadow-soft",
-        !compact && "md:h-[280px]",
+        "relative h-[220px] overflow-hidden rounded-3xl bg-secondary shadow-soft",
+        !compact && "md:h-[320px]",
       )}
     >
-      <div className="absolute inset-y-0 right-0 aspect-[5/4]">
-        <img
-          src={hero.portrait}
-          alt={hero.alt}
-          width={PORTRAIT_SIZE}
-          height={PORTRAIT_SIZE}
-          fetchPriority={compact ? "auto" : "high"}
-          className="size-full object-cover object-[center_20%]"
-        />
-        <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1/4 scrim-plum-side" />
-      </div>
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[35%] scrim-plum" />
+      <img
+        src={hero.portrait}
+        alt={hero.alt}
+        width={PORTRAIT_SIZE}
+        height={PORTRAIT_SIZE}
+        fetchPriority={compact ? "auto" : "high"}
+        className={cn(
+          "absolute inset-0 size-full object-cover object-[var(--focus-x)_18%]",
+          // The wide desktop banner shows less of the portrait's height, so it starts higher.
+          !compact && "md:object-[var(--focus-x)_9%]",
+        )}
+        style={{ "--focus-x": `${hero.focusX ?? 50}%` } as CSSProperties}
+      />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[38%] scrim-plum" />
       <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-on-photo">
         <AccentLine hero={hero} className="mb-2" />
         <Title className="font-display text-[30px] leading-none">{hero.name}</Title>

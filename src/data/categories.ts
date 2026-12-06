@@ -8,6 +8,10 @@ export const categories = [
   { id: "nastroenie", label: "Настроение", chip: "Настроение", dot: "bg-foreground" },
   { id: "bulgarsko", label: "Български въпроси", chip: "Български въпроси", dot: "bg-emerald" },
   { id: "chuzhbina", label: "Далеч от България", chip: "Далеч от дома", dot: "bg-navy" },
+  { id: "lyubov", label: "Любов и срещи", chip: "Любов", dot: "bg-rose" },
+  { id: "bashte", label: "Учене и бъдеще", chip: "Бъдеще", dot: "bg-accent" },
+  { id: "dom", label: "Дом и съседи", chip: "Дом", dot: "bg-emerald" },
+  { id: "samochuvstvie", label: "Самочувствие", chip: "Самочувствие", dot: "bg-primary" },
 ] as const;
 
 export function categoryLabel(id: string): string {
