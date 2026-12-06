@@ -103,8 +103,5 @@ public/characters/       portraits, added later
 - Hero ids match the database: baba-gica, lelya-penka, bate-zhoro, bay-mitko, niki.
 - Colours as oklch tokens in `src/styles.css`, one per hero frame colour; fonts through links in the page head with Cyrillic; Lucide icons only.
 - Tests: question of the day index for a given date and count; dice and council pick only active heroes, three different ones; random variant stays within the hero's answers; device id falls back when storage fails; the 18+ gate blocks every screen except /pomosht.
+- Portraits stay placeholders for now: the hero frame colour with the initial.
 - Final report: files changed and how to test opening a question, the dice, voting in the council and the leaderboard.
-
-## Optional ideas
-
-- Show the "Нужна ти е помощ?" link next to the search box when the typed search contains worrying words, checked on the device only and never stored.
