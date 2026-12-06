@@ -35,7 +35,9 @@ export function ChatHeader({ hero, compact = false }: { hero: Character; compact
       <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-on-photo">
         <AccentLine hero={hero} className="mb-2" />
         <Title className="font-display text-[30px] leading-none">{hero.name}</Title>
-        <p className="mt-1 text-[11px] font-semibold uppercase leading-[1.3] tracking-wider">{hero.role}</p>
+        <p className="mt-1 text-[11px] font-semibold uppercase leading-[1.3] tracking-wider">
+          {hero.role}
+        </p>
       </div>
     </header>
   );
@@ -45,7 +47,10 @@ export function ChatHeader({ hero, compact = false }: { hero: Character; compact
 export function QuestionBubble({ text }: { text: string }) {
   return (
     <p className="relative my-2 ml-auto w-fit max-w-[80%] rounded-3xl bg-secondary px-4 py-2.5 text-sm font-medium">
-      <span aria-hidden="true" className="absolute -bottom-1 right-6 size-3 rotate-45 rounded-[2px] bg-secondary" />
+      <span
+        aria-hidden="true"
+        className="absolute -bottom-1 right-6 size-3 rotate-45 rounded-[2px] bg-secondary"
+      />
       <span className="relative">{text}</span>
     </p>
   );
@@ -53,7 +58,12 @@ export function QuestionBubble({ text }: { text: string }) {
 
 /** Small tail pointing up, toward the hero's face in the banner above. */
 function TailUp() {
-  return <span aria-hidden="true" className="absolute -top-1.5 left-6 size-4 rotate-45 rounded-[3px] bg-card" />;
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute -top-1.5 left-6 size-4 rotate-45 rounded-[3px] bg-card"
+    />
+  );
 }
 
 export function TypingIndicator({ name }: { name: string }) {
@@ -71,12 +81,31 @@ export function TypingIndicator({ name }: { name: string }) {
 }
 
 /** The reply as a speech bubble from the portrait; the short quote is the line the share card uses. */
-export function ReplyBubble({ reply, quote }: { reply: string; quote: string }) {
+export function ReplyBubble({
+  reply,
+  quote,
+  stretch = false,
+}: {
+  reply: string;
+  quote: string;
+  stretch?: boolean;
+}) {
   return (
-    <div className="relative animate-bubble-pop rounded-3xl bg-card p-5 shadow-soft" data-testid="reply">
+    <div
+      className={cn(
+        "relative animate-bubble-pop rounded-3xl bg-card p-5 shadow-soft",
+        stretch && "md:flex md:flex-1 md:flex-col",
+      )}
+      data-testid="reply"
+    >
       <TailUp />
       <p className="relative text-[17px] leading-[1.6]">{reply}</p>
-      <blockquote className="mt-4 border-l-4 border-accent pl-4 font-quote text-xl italic leading-snug">
+      <blockquote
+        className={cn(
+          "mt-4 border-l-4 border-accent pl-4 font-quote text-xl italic leading-snug",
+          stretch && "md:mt-auto md:pt-4",
+        )}
+      >
         „{quote}“
       </blockquote>
     </div>

@@ -17,7 +17,10 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/council")({
   validateSearch: validateQuestionSearch,
   head: () =>
-    pageHead("Съвет на квартала", "Трима герои отговарят на един въпрос. Гласувай кой се справи най-добре."),
+    pageHead(
+      "Съвет на квартала",
+      "Трима герои отговарят на един въпрос. Гласувай кой се справи най-добре.",
+    ),
   component: Council,
 });
 
@@ -29,7 +32,9 @@ function Council() {
 
   return (
     <AppShell size="wide">
-      <p className="text-sm font-semibold uppercase tracking-wide text-primary">Съвет на квартала</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+        Съвет на квартала
+      </p>
       {questions.isPending ? (
         <div className="mt-3">
           <LoadingSkeleton />
@@ -45,7 +50,9 @@ function Council() {
         </>
       ) : (
         <div>
-          <h1 className="mb-4 font-display text-[40px] leading-none md:text-[56px]">За какво да се събере кварталът?</h1>
+          <h1 className="mb-4 font-display text-[40px] leading-none md:text-[56px]">
+            За какво да се събере кварталът?
+          </h1>
           <QuestionPicker
             questions={questions.data}
             onSelect={(item) => void navigate({ to: "/council", search: { q: item.id } })}
@@ -91,13 +98,13 @@ function CouncilAnswers({ questionId }: { questionId: string }) {
 
   return (
     <>
-      <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-5">
+      <div className="mt-6 grid gap-8 md:grid-cols-3 md:items-stretch md:gap-5">
         {heroes.map((hero, index) => {
           const answer = answers.data?.find((item) => item.id === picked[hero.id]);
           return (
             <article
               key={hero.id}
-              className="animate-rise space-y-4"
+              className="animate-rise space-y-4 md:flex md:flex-col md:space-y-0 md:gap-4 md:[&>header]:shrink-0"
               style={{ animationDelay: `${index * 60}ms` }}
               data-testid="council-answer"
             >
@@ -106,11 +113,11 @@ function CouncilAnswers({ questionId }: { questionId: string }) {
                 <TypingIndicator name={hero.name} />
               ) : answer ? (
                 <>
-                  <ReplyBubble reply={answer.reply} quote={answer.quote} />
+                  <ReplyBubble reply={answer.reply} quote={answer.quote} stretch />
                   <Link
                     to="/share"
                     search={{ q: questionId, hero: hero.id, a: answer.id }}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 md:shrink-0"
                   >
                     <Share2 className="size-4" aria-hidden="true" />
                     Сподели отговора на {hero.name}
