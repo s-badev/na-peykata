@@ -191,6 +191,10 @@
   --hero-profesora: oklch(0.513 0.163 291.6);
   --hero-mimi: oklch(0.672 0.145 355.1);
   --hero-bay-stoyan: oklch(0.536 0.089 205);
+  --hero-dyado-radi: oklch(0.557 0.137 41.9);
+  --hero-gospozha-vera: oklch(0.544 0.106 127.7);
+  --hero-bay-kolyo: oklch(0.482 0.032 66.9);
+  --hero-lelya-vili: oklch(0.489 0.177 350);
   /* Text on a photo, always over the plum scrim. */
   --on-photo: oklch(0.99 0.008 79.1);
   /* One warm shadow for every card; "lift" is its hover step, "row" the faint one under list rows. */

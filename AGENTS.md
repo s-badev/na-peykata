@@ -47,3 +47,4 @@ use the editor.
 - Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`; `scrim-plum`, `scrim-plum-side`, `fade-cream` and `fade-cream-right` are the only gradients.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
 - User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
+- Welcome renders `HelpLine` with `link={false}` (strip text only); every other screen keeps the link to `/pomosht`, because the owner wants no help link on the first screen.

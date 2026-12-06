@@ -11,7 +11,7 @@ const widths = {
   medium: "max-w-[480px] md:max-w-2xl",
   /** Screens built around portraits. */
   wide: "max-w-[960px]",
-  /** The hero grid: grows on large screens so five portraits fit in one row. */
+  /** The hero grid: grows on large screens so four portraits fit in one row. */
   xwide: "max-w-[960px] min-[1100px]:max-w-[1180px]",
 } as const;
 

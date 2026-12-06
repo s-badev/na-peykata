@@ -22,7 +22,7 @@ describe("Въпрос на деня", () => {
 });
 
 describe("Съвет на квартала", () => {
-  it("picks three different heroes out of all eight", () => {
+  it("picks three different heroes out of all twelve", () => {
     const seen = new Set<string>();
     for (let run = 0; run < 400; run++) {
       const picked = pickHeroes(characters, 3);
@@ -30,7 +30,7 @@ describe("Съвет на квартала", () => {
       expect(new Set(picked.map((h) => h.id)).size).toBe(3);
       for (const hero of picked) seen.add(hero.id);
     }
-    expect(seen.size).toBe(8);
+    expect(seen.size).toBe(12);
   });
 });
 
@@ -43,9 +43,9 @@ describe("Зарчето", () => {
     }
   });
 
-  it("can land on any of the eight heroes", () => {
-    const heroes = characters.map((_, index) => rollDice(questions, characters, () => index / 8)?.hero.id);
-    expect(new Set(heroes).size).toBe(8);
+  it("can land on any of the twelve heroes", () => {
+    const heroes = characters.map((_, index) => rollDice(questions, characters, () => index / characters.length)?.hero.id);
+    expect(new Set(heroes).size).toBe(12);
   });
 
   it("has nothing to roll without questions", () => {

@@ -126,7 +126,7 @@ function HomeContent({
       </div>
 
       <section aria-labelledby="bench-title">
-        <SectionTitle id="bench-title" title="Кой е на пейката" sub="Осем, които винаги имат какво да кажат." />
+        <SectionTitle id="bench-title" title="Кой е на пейката" sub="Дванадесет, които винаги имат какво да кажат." />
         <div className="relative -mx-4 md:mx-0">
           <ul className="flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-6 pt-1 [scrollbar-width:none] md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0">
             {activeCharacters.map((hero, index) => (
