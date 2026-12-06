@@ -36,7 +36,7 @@ function Home() {
 
   return (
     <AppShell size="wide">
-      <BenchStrip />
+      <BrandTitle id="bench-title" title="На Пейката" sub="Дванадесет, които винаги имат какво да кажат." />
       <PageTitle
         as="h2"
         className="mt-12"
@@ -59,7 +59,7 @@ function Home() {
 }
 
 /**
- * The twelve heroes under the big name. Phones and tablets get a grid that scrolls with the page
+ * The twelve heroes below the daily question and dice. Phones and tablets get a grid that scrolls with the page
  * (2 columns, 3 from 640 px); from 1024 px it is one row that scrolls sideways.
  */
 function BenchStrip() {
@@ -67,7 +67,6 @@ function BenchStrip() {
   const [openHero, setOpenHero] = useState<string | null>(null);
   return (
     <section aria-labelledby="bench-title">
-      <BrandTitle id="bench-title" title="На Пейката" sub="Дванадесет, които винаги имат какво да кажат." />
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:-mx-6 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1 lg:[scrollbar-width:thin]">
         {activeCharacters.map((hero, index) => (
           <li key={hero.id} {...rise(index, "lg:w-[216px] lg:shrink-0 lg:snap-start")}>
@@ -149,6 +148,8 @@ function HomeContent({
           <p className="mt-1 font-quote text-base italic text-muted-foreground">Нека кварталът реши.</p>
         </div>
       </div>
+
+      <BenchStrip />
 
       <div>
         <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
