@@ -11,6 +11,8 @@ const widths = {
   medium: "max-w-[480px] md:max-w-2xl",
   /** Screens built around portraits. */
   wide: "max-w-[960px]",
+  /** The hero grid: grows on large screens so five portraits fit in one row. */
+  xwide: "max-w-[960px] min-[1100px]:max-w-[1180px]",
 } as const;
 
 export function AppShell({
@@ -26,10 +28,10 @@ export function AppShell({
     <div className="min-h-screen text-foreground">
       <div className={cn("mx-auto w-full px-4 pb-12 pt-4", widths[size])}>
         {header ? (
-          <nav className="mb-4" aria-label="Основна навигация">
+          <nav className="mb-6 border-b border-border pb-2" aria-label="Основна навигация">
             <Link
               to="/home"
-              className="inline-flex min-h-11 items-center font-display text-2xl text-primary"
+              className="inline-flex min-h-11 items-center rounded-md font-display text-2xl text-primary outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
             >
               {APP_NAME}
             </Link>

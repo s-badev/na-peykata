@@ -1,12 +1,5 @@
-import type { CSSProperties } from "react";
-
 import { PORTRAIT_SIZE, type Character } from "@/data/characters";
 import { cn } from "@/lib/utils";
-
-/** Sets --glow to the hero's accent colour for the shadow-glow utility and accent lines. */
-export function heroGlow(hero: Character): CSSProperties {
-  return { "--glow": `var(--hero-${hero.id})` } as CSSProperties;
-}
 
 /** Thin line in the hero's colour, the only place the colour sits on top of a portrait. */
 export function AccentLine({ hero, className }: { hero: Character; className?: string }) {
@@ -28,8 +21,7 @@ export function HeroPortrait({ hero, className }: { hero: Character; className?:
       width={PORTRAIT_SIZE}
       height={PORTRAIT_SIZE}
       loading="lazy"
-      className={cn("size-12 shrink-0 rounded-full object-cover object-top shadow-glow", className)}
-      style={heroGlow(hero)}
+      className={cn("size-12 shrink-0 rounded-full object-cover object-top", className)}
     />
   );
 }

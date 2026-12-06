@@ -37,9 +37,12 @@ use the editor.
 - Only question, hero and answer ids go in URL search params (`src/lib/search.ts`); text a visitor types stays in component state.
 - Picking rules (question of the day, dice, council heroes, variants) are pure functions in `src/lib/pick.ts` with tests in `src/test/pick.test.ts`.
 - The share image is drawn on a canvas in `src/lib/share-image.ts`; no image library, because new dependencies are not allowed.
-- Hero accent colours are `--hero-<id>` tokens in `src/styles.css`, used only for accent lines, the `shadow-glow` behind portraits and vote bars; `frameColor` hex in `src/data/characters.ts` mirrors them for the canvas only.
+- Hero accent colours are `--hero-<id>` tokens in `src/styles.css`, used only for the thin accent line and vote bars, never for shadows or borders, because the owner wants one calm look; `frameColor` hex in `src/data/characters.ts` mirrors them for the canvas only.
+- Every card uses the one `shadow-soft` (hover step `shadow-lift`, list rows `shadow-row`); hover on cream surfaces is `bg-cream-deep`, never white.
+- List entrances use `rise(index)` from `src/lib/motion.ts` (60 ms stagger, first 8 items only) on the wrapper element.
+- Titles go through `PageTitle` / `SectionTitle` in `src/components/SectionTitle.tsx` so sizes and the Lora subline stay the same on every screen.
 - The owner's art is served from `public/characters/` under fixed file names (hero id + `.webp`, `peykata-scene.webp`), because the owner chose that location; per-hero image path, alt text, caption and bench lines live in `src/data/characters.ts`.
 - Animations are `--animate-*` tokens with their keyframes in `src/styles.css`; one global `prefers-reduced-motion` rule there switches all of them off, so never animate with inline styles or JS timers that ignore it.
-- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`; `scrim-plum` and `fade-cream` are the only gradients.
+- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`; `scrim-plum`, `scrim-plum-side`, `fade-cream` and `fade-cream-right` are the only gradients.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
 - User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.

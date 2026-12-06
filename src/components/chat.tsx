@@ -1,33 +1,37 @@
 import { PORTRAIT_SIZE, type Character } from "@/data/characters";
 import { cn } from "@/lib/utils";
 
-import { AccentLine, heroGlow } from "./HeroPortrait";
+import { AccentLine } from "./HeroPortrait";
 
-/** The hero's portrait as a large rounded banner, name and role on the plum scrim. */
+/**
+ * The hero's banner. The portrait keeps its head and chin: it fills the right side at the
+ * banner's height and melts into a plum panel on the left, where the name and role sit.
+ */
 export function ChatHeader({ hero, compact = false }: { hero: Character; compact?: boolean }) {
   const Title = compact ? "h2" : "h1";
   return (
     <header
       className={cn(
-        "relative overflow-hidden rounded-3xl bg-secondary shadow-glow",
-        compact ? "h-52" : "h-60 md:h-80",
+        "relative h-[200px] overflow-hidden rounded-3xl bg-foreground shadow-soft",
+        !compact && "md:h-[280px]",
       )}
-      style={heroGlow(hero)}
     >
-      <img
-        src={hero.portrait}
-        alt={hero.alt}
-        width={PORTRAIT_SIZE}
-        height={PORTRAIT_SIZE}
-        fetchPriority={compact ? "auto" : "high"}
-        className="absolute inset-0 size-full object-cover object-[center_20%]"
-      />
-      <div className="absolute inset-x-0 bottom-0 scrim-plum px-5 pb-4 pt-16 text-on-photo">
+      <div className="absolute inset-y-0 right-0 aspect-[5/4]">
+        <img
+          src={hero.portrait}
+          alt={hero.alt}
+          width={PORTRAIT_SIZE}
+          height={PORTRAIT_SIZE}
+          fetchPriority={compact ? "auto" : "high"}
+          className="size-full object-cover object-[center_20%]"
+        />
+        <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1/4 scrim-plum-side" />
+      </div>
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[35%] scrim-plum" />
+      <div className="absolute inset-x-0 bottom-0 px-5 pb-4 text-on-photo">
         <AccentLine hero={hero} className="mb-2" />
-        <Title className={cn("font-display leading-none", compact ? "text-4xl" : "text-5xl md:text-6xl")}>
-          {hero.name}
-        </Title>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-widest">{hero.role}</p>
+        <Title className="font-display text-[30px] leading-none">{hero.name}</Title>
+        <p className="mt-1 text-[11px] font-semibold uppercase leading-[1.3] tracking-wider">{hero.role}</p>
       </div>
     </header>
   );
@@ -36,7 +40,7 @@ export function ChatHeader({ hero, compact = false }: { hero: Character; compact
 /** The visitor's chosen question: the smaller bubble on the right. */
 export function QuestionBubble({ text }: { text: string }) {
   return (
-    <p className="relative ml-auto w-fit max-w-[80%] rounded-3xl bg-secondary px-4 py-2.5 text-sm font-medium">
+    <p className="relative my-2 ml-auto w-fit max-w-[80%] rounded-3xl bg-secondary px-4 py-2.5 text-sm font-medium">
       <span aria-hidden="true" className="absolute -bottom-1 right-6 size-3 rotate-45 rounded-[2px] bg-secondary" />
       <span className="relative">{text}</span>
     </p>
@@ -45,7 +49,7 @@ export function QuestionBubble({ text }: { text: string }) {
 
 /** Small tail pointing up, toward the hero's face in the banner above. */
 function TailUp() {
-  return <span aria-hidden="true" className="absolute -top-1.5 left-9 size-4 rotate-45 rounded-[3px] bg-card" />;
+  return <span aria-hidden="true" className="absolute -top-1.5 left-6 size-4 rotate-45 rounded-[3px] bg-card" />;
 }
 
 export function TypingIndicator({ name }: { name: string }) {
@@ -67,7 +71,7 @@ export function ReplyBubble({ reply, quote }: { reply: string; quote: string }) 
   return (
     <div className="relative animate-bubble-pop rounded-3xl bg-card p-5 shadow-soft" data-testid="reply">
       <TailUp />
-      <p className="relative text-base leading-relaxed">{reply}</p>
+      <p className="relative text-[17px] leading-[1.6]">{reply}</p>
       <blockquote className="mt-4 border-l-4 border-accent pl-4 font-quote text-xl italic leading-snug">
         „{quote}“
       </blockquote>

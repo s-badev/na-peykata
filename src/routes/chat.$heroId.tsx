@@ -6,6 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { ChatHeader, PhraseBubble, QuestionBubble, ReplyBubble, TypingIndicator } from "@/components/chat";
 import { HelpLine } from "@/components/HelpLine";
 import { QuestionPicker } from "@/components/QuestionPicker";
+import { SectionTitle } from "@/components/SectionTitle";
 import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { getCharacter, type Character } from "@/data/characters";
@@ -50,7 +51,7 @@ function Chat() {
   return (
     <AppShell size="medium">
       <ChatHeader hero={hero} />
-      <div className="mt-5">
+      <div className="mt-4">
         {questions.isPending ? (
           <LoadingSkeleton />
         ) : questions.isError ? (
@@ -65,7 +66,7 @@ function Chat() {
         ) : (
           <>
             <PhraseBubble text={hero.phrase} />
-            <h2 className="mb-3 mt-6 font-display text-4xl">Избери въпрос</h2>
+            <SectionTitle className="mt-10" title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
             <QuestionPicker
               questions={questions.data}
               onSelect={(question) =>
@@ -118,7 +119,7 @@ function Conversation({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       <QuestionBubble text={questionText} />
       {answers.isError ? (
         <ErrorState onRetry={() => void answers.refetch()} />
@@ -127,14 +128,14 @@ function Conversation({
       ) : answer ? (
         <>
           <ReplyBubble reply={answer.reply} quote={answer.quote} />
-          <div className="grid gap-2">
+          <div className="mt-2 grid gap-3">
             <Button asChild size="touch">
               <Link to="/share" search={{ q: questionId, hero: hero.id, a: answer.id }}>
                 <Share2 aria-hidden="true" />
                 Сподели
               </Link>
             </Button>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <Button asChild size="touch" variant="secondary" className="bg-card shadow-soft hover:bg-secondary">
                 <Link to="/heroes" search={{ q: questionId }}>
                   <Users aria-hidden="true" />

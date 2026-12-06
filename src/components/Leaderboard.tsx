@@ -2,6 +2,7 @@ import { BENCH_SCENE, getCharacter } from "@/data/characters";
 import { useLeaderboard } from "@/hooks/use-content";
 
 import { HeroPortrait } from "./HeroPortrait";
+import { SectionTitle } from "./SectionTitle";
 import { ErrorState, LoadingSkeleton } from "./states";
 
 export function Leaderboard() {
@@ -13,10 +14,8 @@ export function Leaderboard() {
   const max = Math.max(1, ...rows.map((row) => row.total));
 
   return (
-    <section aria-labelledby="leaderboard-title" className="mt-12">
-      <h2 id="leaderboard-title" className="mb-4 font-display text-5xl leading-none">
-        Класация
-      </h2>
+    <section aria-labelledby="leaderboard-title" className="mt-10">
+      <SectionTitle id="leaderboard-title" title="Класация" sub="Кой събира най-много гласове в квартала." />
       {board.isPending ? (
         <LoadingSkeleton rows={3} />
       ) : board.isError ? (

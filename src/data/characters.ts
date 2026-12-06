@@ -13,6 +13,8 @@ export interface Character {
   /** Mini speech bubble on the hero card: a funny caption, or the "скоро" teaser for heroes not on the bench yet. */
   caption: string;
   active: boolean;
+  /** Horizontal centre of the face in the portrait (percent), for cards narrower than the square; 50 when absent. */
+  focusX?: number;
   /** Where the hero's head is in the bench scene (percent from the left) and what they call out there. */
   bench?: { x: number; lines: string[] };
 }
@@ -38,7 +40,7 @@ export const characters: Character[] = [
     phrase: "Ела седни, чедо.",
     caption: "Знае всичко от петия етаж.",
     active: true,
-    bench: { x: 8, lines: ["Ела седни, чедо.", "Семки има."] },
+    bench: { x: 12, lines: ["Ела седни, чедо.", "Семки има."] },
   },
   {
     id: "lelya-penka",
@@ -51,7 +53,7 @@ export const characters: Character[] = [
     phrase: "Ох, мило, чух, че…",
     caption: "Новините идват при нея първо.",
     active: true,
-    bench: { x: 33, lines: ["Ох, мило, чух, че…", "Ама не си го чул от мен."] },
+    bench: { x: 39, lines: ["Ох, мило, чух, че…", "Ама не си го чул от мен."] },
   },
   {
     id: "bate-zhoro",
@@ -63,8 +65,9 @@ export const characters: Character[] = [
     alt: "Бате Жоро, батката от фитнеса, със скръстени ръце и кърпа на врата",
     phrase: "Слушай сега, брато.",
     caption: "Лекува с клякания.",
+    focusX: 42,
     active: true,
-    bench: { x: 55, lines: ["Слушай сега, брато.", "Двайсет клякания, и после ми говориш."] },
+    bench: { x: 54, lines: ["Слушай сега, брато.", "Двайсет клякания, и после ми говориш."] },
   },
   {
     id: "bay-mitko",
@@ -76,8 +79,9 @@ export const characters: Character[] = [
     alt: "Бай Митко, таксиджията, с каскет и мустак зад волана на таксито",
     phrase: "Знаеш ли кого возих вчера?",
     caption: "Три милиона курса, всеки с история.",
+    focusX: 30,
     active: true,
-    bench: { x: 73, lines: ["Знаеш ли кого возих вчера?", "Съсипаха я тая държава."] },
+    bench: { x: 72, lines: ["Знаеш ли кого возих вчера?", "Съсипаха я тая държава."] },
   },
   {
     id: "niki",
@@ -90,7 +94,7 @@ export const characters: Character[] = [
     phrase: "Айде бе, кажи какво стана.",
     caption: "Винаги има време за една бира.",
     active: true,
-    bench: { x: 91, lines: ["Айде бе, брат.", "Излизаме на по бира."] },
+    bench: { x: 88, lines: ["Айде бе, брат.", "Излизаме на по бира."] },
   },
   {
     id: "profesora",

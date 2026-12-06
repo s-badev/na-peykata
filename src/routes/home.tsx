@@ -4,12 +4,14 @@ import { useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
 import { HelpLine } from "@/components/HelpLine";
-import { HeroCard } from "@/components/HeroCard";
+import { BenchCard } from "@/components/HeroCard";
 import { QuestionPicker } from "@/components/QuestionPicker";
+import { PageTitle, SectionTitle } from "@/components/SectionTitle";
 import { ErrorState, LoadingSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { activeCharacters, characters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
+import { rise } from "@/lib/motion";
 import { questionOfTheDay, rollDice } from "@/lib/pick";
 import { validateQuestionSearch } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
@@ -28,10 +30,9 @@ function Home() {
 
   return (
     <AppShell size="wide">
-      <h1 className="font-display text-6xl leading-none md:text-7xl">Какво те мъчи днес?</h1>
-      <p className="mt-2 text-lg text-muted-foreground">Избери въпрос и реши кой от квартала да ти отговори.</p>
+      <PageTitle title="Какво те мъчи днес?" sub="Избери въпрос и реши кой от квартала да ти отговори." />
 
-      <div className="mt-6">
+      <div className="mt-10">
         {questions.isPending ? (
           <LoadingSkeleton rows={6} />
         ) : questions.isError ? (
@@ -56,6 +57,8 @@ function HomeContent({
 }) {
   const navigate = useNavigate();
   const [rolling, setRolling] = useState(false);
+  // Which strip card shows its speech bubble after a tap (touch screens only).
+  const [openHero, setOpenHero] = useState<string | null>(null);
   const daily = questionOfTheDay(questions, new Date());
   const selected = questions.find((question) => question.id === selectedId);
 
@@ -112,24 +115,32 @@ function HomeContent({
       </div>
 
       <section aria-labelledby="bench-title">
-        <h2 id="bench-title" className="font-display text-5xl leading-none">
-          Кой е на пейката
-        </h2>
-        <ul className="-mx-4 mt-1 flex snap-x gap-3 overflow-x-auto px-4 py-4 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
-          {activeCharacters.map((hero, index) => (
-            <li
-              key={hero.id}
-              className="w-[46%] shrink-0 snap-start animate-rise md:w-auto"
-              style={{ animationDelay: `${index * 60}ms` }}
-            >
-              <HeroCard hero={hero} questionId={selectedId} eager />
-            </li>
-          ))}
-        </ul>
+        <SectionTitle id="bench-title" title="Кой е на пейката" sub="Петима, които винаги имат какво да кажат." />
+        <div className="relative -mx-4 md:mx-0">
+          <ul className="flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-6 pt-1 [scrollbar-width:none] md:grid md:grid-cols-5 md:overflow-visible md:px-0">
+            {activeCharacters.map((hero, index) => (
+              <li
+                key={hero.id}
+                {...rise(index, "w-[62vw] max-w-[240px] shrink-0 snap-start last:mr-8 md:w-auto md:max-w-none md:last:mr-0")}
+              >
+                <BenchCard
+                  hero={hero}
+                  questionId={selectedId}
+                  open={openHero === hero.id}
+                  onOpen={() => setOpenHero(hero.id)}
+                />
+              </li>
+            ))}
+          </ul>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 fade-cream-right md:hidden"
+          />
+        </div>
       </section>
 
       <div>
-        <h2 className="mb-4 font-display text-5xl leading-none">Избери въпрос</h2>
+        <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
         <QuestionPicker
           questions={questions}
           selectedId={selectedId}

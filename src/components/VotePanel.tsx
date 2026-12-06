@@ -34,10 +34,12 @@ export function VotePanel({ questionId, heroes }: { questionId: string; heroes: 
 
   return (
     <section aria-labelledby="vote-title" className="mt-10 rounded-3xl bg-card p-5 shadow-soft sm:p-7">
-      <h2 id="vote-title" className="font-display text-4xl">
+      <h2 id="vote-title" className="font-display text-[32px] leading-none md:text-[40px]">
         Кой отговори най-добре?
       </h2>
-      <p className="mt-1 text-muted-foreground">Докосни портрета на героя, който те убеди.</p>
+      <p className="mt-1 font-quote text-[15px] italic text-muted-foreground">
+        Докосни портрета на героя, който те убеди.
+      </p>
       <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
         {heroes.map((hero) => {
           const chosen = choice === hero.id;

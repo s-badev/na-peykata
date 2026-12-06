@@ -67,7 +67,7 @@ function Share() {
   const missing = !q || !hero;
   return (
     <AppShell size="medium">
-      <h1 className="font-display text-5xl leading-none">Сподели</h1>
+      <h1 className="font-display text-[40px] leading-none md:text-[56px]">Сподели</h1>
       <div className="mt-4">
         {missing ? (
           <EmptyState title="Няма какво да споделим още">
