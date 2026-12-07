@@ -21,12 +21,10 @@ const widths = {
 export function AppShell({
   children,
   header = true,
-  benchNavigation = true,
   size = "narrow",
 }: {
   children: ReactNode;
   header?: boolean;
-  benchNavigation?: boolean;
   size?: keyof typeof widths;
 }) {
   return (
@@ -34,23 +32,16 @@ export function AppShell({
       <div className={cn("mx-auto w-full px-4 pb-12 pt-4", widths[size])}>
         {header ? (
           <nav
-            className={cn(
-              "border-b border-on-photo/35",
-              benchNavigation
-                ? "sticky top-0 z-30 mb-4 flex min-h-12 items-center justify-between gap-2 rounded-b-xl bg-[#302028]/85 px-1 py-0.5 backdrop-blur-md"
-                : "mb-6 pb-2",
-            )}
+            className="sticky top-0 z-30 mb-4 flex min-h-12 items-center justify-between gap-2 rounded-b-xl border-b border-on-photo/35 bg-[#302028]/85 px-1 py-0.5 backdrop-blur-md"
             aria-label="Основна навигация"
           >
-            {benchNavigation ? (
-              <BenchLink
-                aria-label="Обратно към пейката"
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-background px-3 text-sm font-bold text-primary outline-hidden hover:bg-cream-deep focus-visible:ring-3 focus-visible:ring-on-photo"
-              >
-                <ArrowLeft className="size-4" aria-hidden="true" />
-                На пейката
-              </BenchLink>
-            ) : null}
+            <BenchLink
+              aria-label="Обратно към пейката"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-background px-3 text-sm font-bold text-primary outline-hidden hover:bg-cream-deep focus-visible:ring-3 focus-visible:ring-on-photo"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              На пейката
+            </BenchLink>
             <Link
               to="/home"
               className="inline-flex min-h-11 items-center rounded-md font-sans text-base font-bold text-on-backdrop outline-hidden focus-visible:ring-3 focus-visible:ring-on-photo"

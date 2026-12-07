@@ -39,8 +39,8 @@ function Home() {
   }, [q, navigate]);
 
   return (
-    <div className="home-visual">
-      <AppShell size="wide" benchNavigation={false}>
+    <div className="home-visual pt-[env(safe-area-inset-top,0px)]">
+      <AppShell size="wide" header={false}>
         <BrandTitle
           id="bench-title"
           kicker="Кой да те изслуша днес?"
