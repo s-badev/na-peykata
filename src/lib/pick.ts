@@ -29,6 +29,16 @@ export function dutyHeroOfTheDay<T>(activeHeroes: readonly T[], date: Date): T |
   return pickByDate(activeHeroes, date);
 }
 
+/** Uniform among the eligible heroes, skipping the previous one whenever possible. */
+export function pickDutyHero<T extends string>(
+  pool: readonly T[],
+  lastId: string | null,
+  random: Random = Math.random,
+): T | null {
+  const eligible = pool.length > 1 ? pool.filter((id) => id !== lastId) : pool;
+  return pickRandom(eligible, random);
+}
+
 export function pickRandom<T>(items: readonly T[], random: Random = Math.random): T | null {
   if (items.length === 0) return null;
   return items[Math.min(items.length - 1, Math.floor(random() * items.length))] ?? null;
