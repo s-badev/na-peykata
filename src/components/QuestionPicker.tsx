@@ -2,7 +2,7 @@ import { ChevronRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Input } from "@/components/ui/input";
-import { categories, categoryDot, categoryIconColour } from "@/data/categories";
+import { categories, categoryDot, categoryIconColour, categoryLabel } from "@/data/categories";
 import type { Question } from "@/lib/content";
 import { visibleQuestions } from "@/lib/pick";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,7 @@ export function QuestionPicker({
         />
       </div>
 
-      <div role="group" aria-label="Категории" className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+      <div role="group" aria-label="Категории" className="flex flex-wrap justify-center gap-2">
         {categories.map(({ id, chip, icon: Icon, dot }) => {
           const active = category === id;
           return (
@@ -57,7 +57,7 @@ export function QuestionPicker({
               aria-pressed={active}
               onClick={() => setCategory(active ? null : id)}
               className={cn(
-                "flex h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 outline-hidden transition-[transform,box-shadow,background-color] duration-200 focus-visible:ring-3 focus-visible:ring-ring/40",
+                "flex h-[76px] w-[calc((100%-1rem)/3)] min-w-0 shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 outline-hidden transition-[transform,box-shadow,background-color] duration-200 focus-visible:ring-3 focus-visible:ring-ring/40 sm:w-[calc((100%-1.5rem)/4)] lg:w-[calc((100%-2.5rem)/6)]",
                 active
                   ? "border-primary bg-primary text-primary-foreground shadow-soft"
                   : "border-border bg-background text-foreground hover:-translate-y-0.5 hover:bg-cream-deep hover:shadow-row active:-translate-y-0.5 active:bg-cream-deep",
@@ -68,7 +68,7 @@ export function QuestionPicker({
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-              <span className="px-2 whitespace-nowrap text-[clamp(12px,3.6vw,15px)] leading-none font-semibold">
+              <span className="whitespace-nowrap text-[clamp(12px,3.6vw,15px)] leading-none font-semibold">
                 {chip}
               </span>
             </button>
@@ -107,7 +107,17 @@ export function QuestionPicker({
                       selected ? "bg-primary-foreground" : categoryDot(q.category),
                     )}
                   />
-                  <span className="min-w-0">{q.text}</span>
+                  <span className="min-w-0">
+                    <span className="block">{q.text}</span>
+                    <span
+                      className={cn(
+                        "mt-1 block text-xs font-medium",
+                        selected ? "text-primary-foreground" : "text-muted-foreground",
+                      )}
+                    >
+                      {categoryLabel(q.category)}
+                    </span>
+                  </span>
                   <ChevronRight
                     className={cn("size-5 shrink-0", selected ? "opacity-80" : "text-muted-foreground")}
                     aria-hidden="true"

@@ -53,6 +53,6 @@ use the editor.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
 - User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
 - `HelpLine` is the strip text only on every screen, with no link to `/pomosht`, because the owner removed it; the `/pomosht` route stays and opens by address.
-- Category tiles in `QuestionPicker` are one equal grid (3 / 4 from 640 px / 6 from 1024 px columns) with `chip` and `icon` from `src/data/categories.ts`; `chip` must fit one line at 375 px. The opened question list enters with the single `animate-reveal` on the list, not `rise()`, because the owner asked for a 150-200 ms reveal.
+- Category tiles in `QuestionPicker` wrap in equal-width rows (3 / 4 from 640 px / 6 from 1024 px), with incomplete rows centered. Use `chip` and `icon` from `src/data/categories.ts`, and keep `chip` on one line at 375 px. Question rows show the category label and dot. The opened list enters with a single `animate-reveal` on the list, as the owner asked for a 150-200 ms reveal.
 - Scope Home readability overrides to `.home-visual` and desktop strip styles to a media query; shared components and mobile hero layout must remain unaffected.
 - ReplyBubble stretching is opt-in for council columns at the existing three-column breakpoint; default chat and mobile bubbles keep their natural height.

@@ -1,13 +1,17 @@
 import {
+  Annoyed,
   Beer,
   Briefcase,
+  Car,
   CloudSun,
   Coffee,
+  Flame,
   GraduationCap,
   Heart,
   HeartCrack,
   Home,
   Plane,
+  Smartphone,
   Sparkles,
   Users,
   Wallet,
@@ -30,6 +34,10 @@ export const categories = [
   { id: "bashte", label: "Учене и бъдеще", chip: "Бъдеще", icon: GraduationCap, dot: "bg-accent" },
   { id: "dom", label: "Дом и съседи", chip: "Дом", icon: Home, dot: "bg-emerald" },
   { id: "samochuvstvie", label: "Увереност", chip: "Увереност", icon: Sparkles, dot: "bg-primary" },
+  { id: "telefon", label: "Телефон и мрежи", chip: "Телефон", icon: Smartphone, dot: "bg-navy" },
+  { id: "kolata", label: "Колата и пътят", chip: "Колата", icon: Car, dot: "bg-emerald" },
+  { id: "neudobno", label: "Неудобни ситуации", chip: "Неудобно", icon: Annoyed, dot: "bg-rose" },
+  { id: "svalki", label: "Свалки и флирт", chip: "Свалки", icon: Flame, dot: "bg-accent" },
 ] as const;
 
 export function categoryLabel(id: string): string {
