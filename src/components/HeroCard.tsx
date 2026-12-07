@@ -35,7 +35,7 @@ export function HeroCard({
       </div>
       <div className="flex flex-1 flex-col px-3 pb-4 pt-4 sm:px-4">
         <AccentLine hero={hero} className="mb-2" />
-        <h3 className="font-display text-[28px] leading-none">{hero.name}</h3>
+        <h3 className="font-display text-[28px] font-bold leading-none">{hero.name}</h3>
         <p className="mt-1 min-h-[2.6em] text-[11px] font-semibold uppercase leading-[1.3] tracking-wider text-muted-foreground">
           {hero.role}
         </p>
@@ -107,7 +107,7 @@ export function BenchCard({
           <span className="relative">„{hero.caption}“</span>
         </p>
         <AccentLine hero={hero} className="mb-2" />
-        <h3 className="font-display text-[26px] leading-none">{hero.name}</h3>
+        <h3 className="font-display text-[26px] font-bold leading-none">{hero.name}</h3>
         <p className="mt-1 min-h-[2.6em] text-[11px] font-semibold uppercase leading-[1.3] tracking-wider">
           {hero.role}
         </p>

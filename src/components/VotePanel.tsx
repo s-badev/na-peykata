@@ -34,7 +34,7 @@ export function VotePanel({ questionId, heroes }: { questionId: string; heroes: 
 
   return (
     <section aria-labelledby="vote-title" className="mt-10 rounded-3xl bg-card p-5 shadow-soft sm:p-7">
-      <h2 id="vote-title" className="font-display text-[32px] leading-none md:text-[40px]">
+      <h2 id="vote-title" className="font-display text-[32px] font-bold leading-none md:text-[40px]">
         Кой отговори най-добре?
       </h2>
       <p className="mt-1 font-quote text-[15px] italic text-muted-foreground">
@@ -63,12 +63,12 @@ export function VotePanel({ questionId, heroes }: { questionId: string; heroes: 
                 loading="lazy"
                 className="absolute inset-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
               />
-              <span className="absolute inset-x-0 bottom-0 scrim-plum px-2 pb-2 pt-10 font-display text-xl leading-none text-on-photo sm:text-3xl">
+              <span className="absolute inset-x-0 bottom-0 scrim-plum px-2 pb-2 pt-10 font-display text-xl font-bold leading-none text-on-photo sm:text-3xl">
                 {hero.name}
               </span>
               {chosen ? (
                 <span className="absolute inset-0 grid place-items-center pb-6">
-                  <span className="animate-stamp rounded-md border-2 border-on-photo bg-primary px-2 py-0.5 font-display text-xl uppercase tracking-wider text-on-photo shadow-lift sm:text-3xl">
+                  <span className="animate-stamp rounded-md border-2 border-on-photo bg-primary px-2 py-0.5 text-sm font-bold uppercase tracking-wider text-on-photo shadow-lift sm:text-xl">
                     Гласувах
                   </span>
                 </span>

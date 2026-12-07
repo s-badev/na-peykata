@@ -41,7 +41,7 @@ export function DutyHero({ hero, question }: { hero: Character; question: Questi
         </div>
         <div className="flex min-w-0 flex-col justify-center p-5 md:p-8">
           <AccentLine hero={hero} className="mb-2" />
-          <h3 className="font-display text-4xl leading-none text-primary">{hero.name}</h3>
+          <h3 className="font-display text-4xl font-bold leading-none text-primary">{hero.name}</h3>
           <p className="mt-1 text-sm font-semibold text-(color:--home-secondary)">{hero.role}</p>
           <div className="mt-5 text-foreground [&_[role=alert]>p]:text-foreground">
             {!question ? (

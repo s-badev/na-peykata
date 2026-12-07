@@ -45,12 +45,12 @@ function Council() {
         </div>
       ) : q && question ? (
         <>
-          <h1 className="font-display text-[40px] leading-none text-on-backdrop md:text-[56px]">{question.text}</h1>
+          <h1 className="font-display text-[40px] font-extrabold leading-none text-on-backdrop md:text-[56px]">{question.text}</h1>
           <CouncilAnswers key={q} questionId={q} />
         </>
       ) : (
         <div>
-          <h1 className="mb-4 font-display text-[40px] leading-none text-on-backdrop md:text-[56px]">
+          <h1 className="mb-4 font-display text-[40px] font-extrabold leading-none text-on-backdrop md:text-[56px]">
             За какво да се събере кварталът?
           </h1>
           <QuestionPicker

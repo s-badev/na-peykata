@@ -31,10 +31,9 @@
 
 @theme inline {
   --font-sans: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sofia Sans Extra Condensed", "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-display: "Alegreya", "Lora", Georgia, serif;
   --font-quote: "Lora", ui-serif, Georgia, serif;
   /* Decorative, only for the big "На Пейката" name on Home. */
-  --font-brand: "Lobster", "Sofia Sans Extra Condensed", cursive;
   --color-emerald: var(--emerald);
   --color-navy: var(--navy);
   --color-rose: var(--rose);

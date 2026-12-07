@@ -13,7 +13,7 @@ export const Route = createFileRoute("/pomosht")({
 
 function Pomosht() {
   return (
-    <AppShell header={false}>
+    <AppShell>
       <CrisisScreen />
       <HelpLine className="mt-8" />
     </AppShell>

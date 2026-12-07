@@ -20,7 +20,7 @@ const PLUM = "#2B1A1F";
 const PLUM_RGB = "43, 26, 31";
 const GOLD = "#D9A441";
 
-const DISPLAY = '"Sofia Sans Extra Condensed", "Sofia Sans", sans-serif';
+const DISPLAY = '"Alegreya", "Lora", Georgia, serif';
 const SANS = '"Sofia Sans", sans-serif';
 const QUOTE = '"Lora", Georgia, serif';
 
@@ -151,7 +151,7 @@ export async function drawShareCard(canvas: HTMLCanvasElement, data: ShareCardDa
   ctx.fill();
   ctx.fillStyle = WHITE;
   ctx.font = `700 96px ${DISPLAY}`;
-  ctx.fillText(data.name, left, H - 172);
+  ctx.fillText(data.name, left, H - 172, textWidth);
   ctx.fillStyle = CREAM;
   ctx.font = `600 32px ${SANS}`;
   ctx.fillText(data.role.toLocaleUpperCase("bg"), left, H - 122);

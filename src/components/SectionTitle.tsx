@@ -14,7 +14,7 @@ export function PageTitle({
 }) {
   return (
     <div className={cn("text-on-backdrop", className)}>
-      <Heading className="font-display text-[40px] leading-none md:text-[56px]">{title}</Heading>
+      <Heading className="font-display text-[40px] font-extrabold leading-none md:text-[56px]">{title}</Heading>
       {sub ? <p className="mt-2 font-quote text-base italic">{sub}</p> : null}
     </div>
   );
@@ -39,8 +39,8 @@ export function SectionTitle({
       <h2
         id={id}
         className={cn(
-          "text-[32px] md:text-[40px]",
-          brand ? "brand-shadow font-brand font-normal leading-tight" : "font-display leading-none",
+          "font-display text-[32px] font-bold leading-none md:text-[40px]",
+          brand && "brand-shadow",
         )}
       >
         {title}
@@ -51,13 +51,18 @@ export function SectionTitle({
 }
 
 /** The big decorative name at the top of Home. */
-export function BrandTitle({ title, sub, id }: { title: string; sub?: string; id?: string }) {
+export function BrandTitle({ kicker, title, sub, id }: { kicker: string; title: string; sub: string; id: string }) {
   return (
     <div className="mb-6 text-center text-on-backdrop">
-      <h1 id={id} className="font-brand text-[56px] font-normal leading-[1.15] brand-shadow md:text-[88px]">
+      <p className="font-quote text-[clamp(18px,2.2vw,28px)] italic leading-snug">{kicker}</p>
+      <h1
+        id={id}
+        className="brand-shadow mt-1 font-display text-[clamp(56px,9vw,110px)] font-extrabold leading-[1.08]"
+      >
         {title}
       </h1>
-      {sub ? <p className="mt-1 font-quote text-base italic">{sub}</p> : null}
+      <div aria-hidden="true" className="mx-auto mt-3 h-1.5 w-[120px] rounded-full bg-accent" />
+      <p className="mt-4 font-quote text-base italic md:text-lg">{sub}</p>
     </div>
   );
 }

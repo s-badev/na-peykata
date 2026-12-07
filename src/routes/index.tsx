@@ -52,7 +52,7 @@ function Welcome() {
       <BenchScene onPick={pickHero} />
 
       <div className="mt-6 text-center text-on-backdrop">
-        <h1 className="font-display text-[40px] leading-none md:text-[56px]">{APP_NAME}</h1>
+        <h1 className="font-display text-[40px] font-extrabold leading-none md:text-[56px]">{APP_NAME}</h1>
         <p className="mt-2 font-quote text-base italic md:text-lg">
           Пейката пред блока е пълна. Сядай.
         </p>

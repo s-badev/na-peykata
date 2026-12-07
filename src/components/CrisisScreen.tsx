@@ -8,7 +8,7 @@ import { crisis } from "@/data/crisis";
 export function CrisisScreen() {
   return (
     <div className="pt-4">
-      <h1 className="font-display text-5xl leading-none text-on-backdrop">{crisis.title}</h1>
+      <h1 className="font-display text-5xl font-extrabold leading-none text-on-backdrop">{crisis.title}</h1>
       <p className="mt-3 text-lg leading-relaxed text-on-backdrop">{crisis.text}</p>
 
       <ul className="mt-6 space-y-3">

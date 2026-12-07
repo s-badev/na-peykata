@@ -18,7 +18,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="rounded-3xl bg-card p-6 text-center shadow-soft" role="alert">
       <WifiOff className="mx-auto size-8 text-primary" aria-hidden="true" />
-      <h2 className="mt-3 font-display text-3xl">Кварталът нещо не отговаря</h2>
+      <h2 className="mt-3 font-display text-3xl font-bold">Кварталът нещо не отговаря</h2>
       <p className="mt-1 text-muted-foreground">
         Не успяхме да заредим въпросите и отговорите. Провери връзката си и опитай пак.
       </p>

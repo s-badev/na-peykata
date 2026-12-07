@@ -36,7 +36,7 @@ export function Leaderboard() {
             className="absolute inset-0 size-full object-cover opacity-20"
           />
           <div className="relative px-6 py-12 text-center">
-            <p className="font-display text-4xl leading-none">Още никой не е гласувал. Бъди първият.</p>
+            <p className="font-display text-4xl font-bold leading-none">Още никой не е гласувал. Бъди първият.</p>
             <p className="mt-2 text-muted-foreground">Отвори „Съвет на квартала“ и дай първия глас.</p>
           </div>
         </div>
@@ -44,11 +44,11 @@ export function Leaderboard() {
         <ol className="space-y-4 rounded-3xl bg-background p-5 shadow-soft">
           {rows.map(({ hero, total }, index) => (
             <li key={hero.id} className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3">
-              <span className="w-6 text-center font-display text-3xl text-muted-foreground">{index + 1}</span>
+              <span className="w-6 text-center text-2xl font-semibold text-muted-foreground">{index + 1}</span>
               <HeroPortrait hero={hero} className="size-14" />
               <div className="min-w-0">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 truncate font-display text-2xl leading-none">{hero.name}</span>
+                  <span className="min-w-0 truncate font-display text-2xl font-bold leading-none">{hero.name}</span>
                   <span className="shrink-0 text-sm text-muted-foreground">
                     <span className="text-base font-bold text-foreground">{total}</span>{" "}
                     {total === 1 ? "глас" : "гласа"}

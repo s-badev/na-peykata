@@ -40,11 +40,12 @@ function Home() {
 
   return (
     <div className="home-visual">
-      <AppShell size="wide">
+      <AppShell size="wide" benchNavigation={false}>
         <BrandTitle
           id="bench-title"
-          title="На Пейката"
-          sub="Двайсет, които винаги имат какво да кажат"
+          kicker="Кой да те изслуша днес?"
+          title="На пейката"
+          sub="Пейката пред блока е пълна. Избери при кого да седнеш."
         />
         <PageTitle
           as="h2"
@@ -105,6 +106,7 @@ function BenchStrip() {
       </Button>
       <ul
         ref={strip}
+        data-scroll-restoration-id="home-bench-strip"
         className="hero-scrollbar grid grid-cols-2 gap-4 sm:grid-cols-3 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1"
       >
         {activeCharacters.map((hero, index) => (
@@ -218,14 +220,17 @@ function HomeContent({
               aria-hidden="true"
             />
           </button>
-          <p className="mt-3 font-display text-2xl leading-none">Зарчето</p>
+          <p className="mt-3 text-xl font-bold leading-none">Зарчето</p>
           <p className="mt-1 font-quote text-base italic">
             Нека кварталът реши.
           </p>
         </div>
       </div>
 
-      <BenchStrip />
+      <div className="space-y-4">
+        <p className="text-center font-quote text-sm italic text-on-backdrop">Всички са тук и слушат.</p>
+        <BenchStrip />
+      </div>
 
       <div>
         <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
