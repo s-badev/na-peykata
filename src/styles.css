@@ -208,6 +208,12 @@
   --hero-gospozha-vera: oklch(0.544 0.106 127.7);
   --hero-bay-kolyo: oklch(0.482 0.032 66.9);
   --hero-lelya-vili: oklch(0.489 0.177 350);
+  --hero-desi: oklch(0.42638 0.14468 8.31);
+  --hero-krasi: oklch(0.62635 0.12479 70.45);
+  --hero-sestra-tanya: oklch(0.51094 0.08606 186.39);
+  --hero-gosho: oklch(0.37906 0.13776 265.52);
+  --hero-bay-dancho: oklch(0.55439 0.04072 257.42);
+  --hero-dyado-lyubo: oklch(0.46502 0.14703 24.94);
   /* Text on a photo, always over the plum scrim. */
   --on-photo: oklch(0.99 0.008 79.1);
   /* One warm shadow for every card; "lift" is its hover step, "row" the faint one under list rows. */

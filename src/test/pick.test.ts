@@ -22,15 +22,13 @@ describe("Въпрос на деня", () => {
 });
 
 describe("Съвет на квартала", () => {
-  it("picks three different heroes out of all twelve", () => {
-    const seen = new Set<string>();
-    for (let run = 0; run < 400; run++) {
-      const picked = pickHeroes(characters, 3);
+  it("can pick each of the eighteen heroes in a council of three distinct heroes", () => {
+    for (const [index, hero] of activeCharacters.entries()) {
+      const picked = pickHeroes(characters, 3, () => (index + 0.5) / activeCharacters.length);
       expect(picked).toHaveLength(3);
       expect(new Set(picked.map((h) => h.id)).size).toBe(3);
-      for (const hero of picked) seen.add(hero.id);
+      expect(picked[0]).toBe(hero);
     }
-    expect(seen.size).toBe(12);
   });
 });
 
@@ -43,9 +41,11 @@ describe("Зарчето", () => {
     }
   });
 
-  it("can land on any of the twelve heroes", () => {
-    const heroes = characters.map((_, index) => rollDice(questions, characters, () => index / characters.length)?.hero.id);
-    expect(new Set(heroes).size).toBe(12);
+  it("can land on any of the eighteen heroes", () => {
+    for (const [index, hero] of activeCharacters.entries()) {
+      const roll = rollDice(questions, characters, () => (index + 0.5) / activeCharacters.length);
+      expect(roll?.hero).toBe(hero);
+    }
   });
 
   it("has nothing to roll without questions", () => {
@@ -64,6 +64,13 @@ describe("answer variants", () => {
     expect(pickVariant(answers, "niki", () => 0)?.id).toBe(1);
     expect(pickVariant(answers, "niki", () => 0.99)?.id).toBe(2);
     expect(pickVariant(answers, "baba-gica", () => 0.99)?.id).toBe(3);
+  });
+
+  it("finds a matching answer for each of the eighteen heroes", () => {
+    const rosterAnswers = activeCharacters.map(({ id }, index) => ({ id: index + 1, heroId: id }));
+    for (const answer of rosterAnswers) {
+      expect(pickVariant(rosterAnswers, answer.heroId)).toBe(answer);
+    }
   });
 
   it("returns nothing when the hero has no answer", () => {

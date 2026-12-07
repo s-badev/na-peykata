@@ -13,8 +13,8 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("the bench", () => {
-  it("has all twelve heroes, none inactive", () => {
-    expect(characters).toHaveLength(12);
+  it("has all eighteen heroes, none inactive", () => {
+    expect(characters).toHaveLength(18);
     expect(activeCharacters.map((hero) => hero.id)).toEqual([
       "baba-gica",
       "lelya-penka",
@@ -28,6 +28,12 @@ describe("the bench", () => {
       "gospozha-vera",
       "bay-kolyo",
       "lelya-vili",
+      "desi",
+      "krasi",
+      "sestra-tanya",
+      "gosho",
+      "bay-dancho",
+      "dyado-lyubo",
     ]);
   });
 

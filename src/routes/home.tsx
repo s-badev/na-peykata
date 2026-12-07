@@ -43,7 +43,7 @@ function Home() {
         <BrandTitle
           id="bench-title"
           title="На Пейката"
-          sub="Дванадесет, които винаги имат какво да кажат."
+          sub="Осемнайсет, които винаги имат какво да кажат"
         />
         <PageTitle
           as="h2"
@@ -72,7 +72,7 @@ function Home() {
 }
 
 /**
- * The twelve heroes below the daily question and dice. Phones and tablets get a grid that scrolls with the page
+ * The active heroes appear below the daily question and dice. Phones and tablets get a grid that scrolls with the page
  * (2 columns, 3 from 640 px); from 1024 px it is one row that scrolls sideways.
  */
 function BenchStrip() {
