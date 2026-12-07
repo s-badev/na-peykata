@@ -44,10 +44,6 @@ export const categories = [
   { id: "susedi", label: "Съседи и входът", chip: "Съседи", icon: Building2, dot: "bg-navy" },
 ] as const;
 
-export function categoryLabel(id: string): string {
-  return categories.find((c) => c.id === id)?.label ?? id;
-}
-
 export function categoryDot(id: string): string {
   return categories.find((c) => c.id === id)?.dot ?? "bg-muted-foreground";
 }

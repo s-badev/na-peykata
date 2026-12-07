@@ -1,11 +1,10 @@
 import { BENCH_SCENE, getCharacter } from "@/data/characters";
+import { LEADERBOARD_MIN_VOTES } from "@/data/settings";
 import { useLeaderboard } from "@/hooks/use-content";
 
 import { HeroPortrait } from "./HeroPortrait";
 import { SectionTitle } from "./SectionTitle";
 import { ErrorState, LoadingSkeleton } from "./states";
-
-const LEADERBOARD_MIN_VOTES = 20;
 
 export function Leaderboard() {
   const board = useLeaderboard();

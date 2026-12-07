@@ -2,7 +2,8 @@ import { ChevronRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Input } from "@/components/ui/input";
-import { categories, categoryDot, categoryIconColour, categoryLabel } from "@/data/categories";
+import { categories, categoryDot, categoryIconColour } from "@/data/categories";
+import { SHOW_SEARCH } from "@/data/settings";
 import type { Question } from "@/lib/content";
 import { visibleQuestions } from "@/lib/pick";
 import { cn } from "@/lib/utils";
@@ -10,44 +11,49 @@ import { cn } from "@/lib/utils";
 import { EmptyState } from "./states";
 
 /**
- * Closed by default: only the search box and the grid of category tiles show. A tile opens its category (one at a
- * time, a second tap closes it); search matches question text and category names across the list.
+ * The question list opens when a visitor selects a category or searches. A second tap closes a category.
+ * When enabled, search matches question text and category names across the list.
  * The search text lives only in this component: it filters the loaded list and goes nowhere else.
  */
 export function QuestionPicker({
   questions,
   selectedId,
   resultsAboveCategories = false,
+  showSearch = SHOW_SEARCH,
   onSelect,
 }: {
   questions: Question[];
   selectedId?: string | undefined;
   resultsAboveCategories?: boolean;
+  showSearch?: boolean;
   onSelect: (question: Question) => void;
 }) {
   const [category, setCategory] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
-  const visible = useMemo(() => visibleQuestions(questions, category, search), [questions, category, search]);
-  const searching = search.trim() !== "";
+  const searchTerm = showSearch ? search : "";
+  const visible = useMemo(() => visibleQuestions(questions, category, searchTerm), [questions, category, searchTerm]);
+  const searching = searchTerm.trim() !== "";
 
   return (
     <section aria-label="Избор на въпрос" className="flex flex-col gap-4">
-      <div className="relative">
-        <Search
-          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
-          aria-hidden="true"
-        />
-        <Input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Търси въпрос"
-          aria-label="Търси въпрос"
-          autoComplete="off"
-          className="h-[52px] rounded-lg border-border bg-card/85 pl-12 text-base shadow-row focus-visible:ring-3 focus-visible:ring-ring/40 md:text-base"
-        />
-      </div>
+      {showSearch ? (
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <Input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Търси въпрос"
+            aria-label="Търси въпрос"
+            autoComplete="off"
+            className="h-[52px] rounded-lg border-border bg-card/85 pl-12 text-base shadow-row focus-visible:ring-3 focus-visible:ring-ring/40 md:text-base"
+          />
+        </div>
+      ) : null}
 
       <div
         role="group"
@@ -93,7 +99,7 @@ export function QuestionPicker({
         )
       ) : (
         // Keyed so the short entrance replays for each category, but not on every typed letter.
-        <ul key={searching ? "search" : category} className="grid animate-reveal gap-2 min-[720px]:grid-cols-2">
+        <ul key={searching ? "search" : category} className="grid auto-rows-fr animate-reveal gap-2 min-[720px]:grid-cols-2">
           {visible.map((q) => {
             const selected = q.id === selectedId;
             return (
@@ -103,7 +109,7 @@ export function QuestionPicker({
                   onClick={() => onSelect(q)}
                   aria-pressed={selected}
                   className={cn(
-                    "grid h-full min-h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-4 py-2 text-left text-base outline-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-soft focus-visible:ring-3 focus-visible:ring-ring/40",
+                    "grid h-full min-h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-4 py-1.5 text-left text-base leading-snug outline-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-soft focus-visible:ring-3 focus-visible:ring-ring/40",
                     selected
                       ? "border-primary bg-primary text-primary-foreground shadow-soft"
                       : "border-border bg-card/90 text-foreground shadow-row",
@@ -116,17 +122,7 @@ export function QuestionPicker({
                       selected ? "bg-primary-foreground" : categoryDot(q.category),
                     )}
                   />
-                  <span className="min-w-0">
-                    <span className="block">{q.text}</span>
-                    <span
-                      className={cn(
-                        "mt-1 block text-xs font-medium",
-                        selected ? "text-primary-foreground" : "text-muted-foreground",
-                      )}
-                    >
-                      {categoryLabel(q.category)}
-                    </span>
-                  </span>
+                  <span className="min-w-0">{q.text}</span>
                   <ChevronRight
                     className={cn("size-5 shrink-0", selected ? "opacity-80" : "text-muted-foreground")}
                     aria-hidden="true"
