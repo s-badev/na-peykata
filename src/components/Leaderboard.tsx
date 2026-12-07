@@ -5,8 +5,13 @@ import { HeroPortrait } from "./HeroPortrait";
 import { SectionTitle } from "./SectionTitle";
 import { ErrorState, LoadingSkeleton } from "./states";
 
+const LEADERBOARD_MIN_VOTES = 20;
+
 export function Leaderboard() {
   const board = useLeaderboard();
+  const totalVotes = (board.data ?? []).reduce((total, row) => total + row.total, 0);
+  if (totalVotes < LEADERBOARD_MIN_VOTES) return null;
+
   const rows = (board.data ?? []).flatMap((row) => {
     const hero = getCharacter(row.heroId);
     return hero && row.total > 0 ? [{ hero, total: row.total }] : [];

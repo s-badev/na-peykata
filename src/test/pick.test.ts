@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { activeCharacters, characters } from "@/data/characters";
-import { daysSinceStart, pickHeroes, pickVariant, questionOfTheDay, rollDice } from "@/lib/pick";
+import { daysSinceStart, dutyHeroOfTheDay, pickHeroes, pickVariant, questionOfTheDay, rollDice } from "@/lib/pick";
 
 const questions = Array.from({ length: 12 }, (_, i) => `q${i}`);
 
@@ -18,6 +18,25 @@ describe("Въпрос на деня", () => {
 
   it("has no question when none are active", () => {
     expect(questionOfTheDay([], new Date(2026, 5, 1))).toBeNull();
+  });
+});
+
+describe("Дежурният на пейката", () => {
+  it("keeps the same hero throughout the local calendar day", () => {
+    const morning = dutyHeroOfTheDay(activeCharacters, new Date(2026, 11, 31, 0, 1));
+    const evening = dutyHeroOfTheDay(activeCharacters, new Date(2026, 11, 31, 23, 59));
+    expect(morning).not.toBeNull();
+    expect(evening).toBe(morning);
+  });
+
+  it("cycles through the active roster, including across New Year", () => {
+    const roster = [...activeCharacters, { ...activeCharacters[0], id: "next-hero" }];
+    const rotation = Array.from({ length: roster.length }, (_, index) =>
+      dutyHeroOfTheDay(roster, new Date(2026, 11, 25 + index)),
+    );
+    expect(new Set(rotation)).toEqual(new Set(roster));
+    expect(dutyHeroOfTheDay(roster, new Date(2026, 11, 25 + roster.length))).toBe(rotation[0]);
+    expect(dutyHeroOfTheDay([], new Date(2026, 11, 25))).toBeNull();
   });
 });
 

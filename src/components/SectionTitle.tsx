@@ -26,15 +26,23 @@ export function SectionTitle({
   sub,
   id,
   className,
+  brand = false,
 }: {
   title: string;
   sub?: string;
   id?: string;
   className?: string;
+  brand?: boolean;
 }) {
   return (
     <div className={cn("mb-4", className)}>
-      <h2 id={id} className="font-display text-[32px] leading-none md:text-[40px]">
+      <h2
+        id={id}
+        className={cn(
+          "text-[32px] md:text-[40px]",
+          brand ? "brand-shadow font-brand font-normal leading-tight text-primary" : "font-display leading-none",
+        )}
+      >
         {title}
       </h2>
       {sub ? <p className="mt-1 font-quote text-[15px] italic text-muted-foreground">{sub}</p> : null}
@@ -42,7 +50,7 @@ export function SectionTitle({
   );
 }
 
-/** The big decorative name at the top of Home: the only place the Lobster face is used. */
+/** The big decorative name at the top of Home. */
 export function BrandTitle({ title, sub, id }: { title: string; sub?: string; id?: string }) {
   return (
     <div className="mb-6 text-center">

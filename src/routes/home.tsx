@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Dices, Pin, Users, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
+import { DutyHero } from "@/components/DutyHero";
 import { HelpLine } from "@/components/HelpLine";
 import { BenchCard } from "@/components/HeroCard";
 import { QuestionPicker } from "@/components/QuestionPicker";
@@ -12,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { activeCharacters, characters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
 import { rise } from "@/lib/motion";
-import { questionOfTheDay, rollDice } from "@/lib/pick";
+import { dutyHeroOfTheDay, questionOfTheDay, rollDice } from "@/lib/pick";
 import { cn } from "@/lib/utils";
 import { validateQuestionSearch } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
@@ -142,8 +143,17 @@ function HomeContent({
 }) {
   const navigate = useNavigate();
   const [rolling, setRolling] = useState(false);
-  const daily = questionOfTheDay(questions, new Date());
+  const [today, setToday] = useState(() => new Date());
+  const daily = questionOfTheDay(questions, today);
+  const dutyHero = dutyHeroOfTheDay(activeCharacters, today);
   const selected = questions.find((question) => question.id === selectedId);
+
+  useEffect(() => {
+    const tomorrow = new Date(today);
+    tomorrow.setHours(24, 0, 0, 0);
+    const timer = window.setTimeout(() => setToday(new Date()), tomorrow.getTime() - Date.now());
+    return () => window.clearTimeout(timer);
+  }, [today]);
 
   const roll = () => {
     if (rolling) return;
@@ -225,6 +235,8 @@ function HomeContent({
           onSelect={(question) => onSelect(question.id)}
         />
       </div>
+
+      {dutyHero ? <DutyHero hero={dutyHero} question={daily} /> : null}
 
       {selected ? (
         <div
