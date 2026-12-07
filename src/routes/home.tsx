@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Dices, Pin, Users, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Dices, Pin, Users, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
 import { DutyHero } from "@/components/DutyHero";
@@ -74,63 +74,19 @@ function Home() {
   );
 }
 
-/**
- * The active heroes appear below the bench question and dice. Phones and tablets get a grid that scrolls with the page
- * (2 columns, 3 from 640 px); from 1024 px it is one row that scrolls sideways.
- */
-function BenchStrip() {
-  // Which card shows its speech bubble after a tap (touch screens only).
-  const [openHero, setOpenHero] = useState<string | null>(null);
-  const strip = useRef<HTMLUListElement | null>(null);
-  const scrollCards = (direction: number) => {
-    const list = strip.current;
-    const firstCard = list?.firstElementChild;
-    if (!list || !firstCard) return;
-    const gap = Number.parseFloat(getComputedStyle(list).columnGap) || 0;
-    list.scrollBy({ left: direction * 2 * (firstCard.getBoundingClientRect().width + gap) });
-  };
+function BenchGrid() {
   return (
-    <section
-      aria-labelledby="bench-title"
-      className="lg:grid lg:grid-cols-[44px_minmax(0,1fr)_44px] lg:items-center lg:gap-3"
-    >
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        aria-label="Предишни герои"
-        title="Предишни герои"
-        onClick={() => scrollCards(-1)}
-        className="hidden size-11 rounded-full border-border bg-background text-primary shadow-row hover:bg-cream-deep hover:text-primary lg:inline-flex"
-      >
-        <ChevronLeft aria-hidden="true" />
-      </Button>
-      <ul
-        ref={strip}
-        data-scroll-restoration-id="home-bench-strip"
-        className="hero-scrollbar grid grid-cols-2 gap-4 sm:grid-cols-3 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1"
-      >
+    <section aria-labelledby="home-heroes-label" className="space-y-4">
+      <p id="home-heroes-label" className="text-center font-quote text-sm italic text-on-backdrop">
+        Всички са тук и слушат.
+      </p>
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-4 md:gap-4 xl:grid-cols-5">
         {activeCharacters.map((hero, index) => (
-          <li key={hero.id} {...rise(index, "lg:w-[216px] lg:shrink-0 lg:snap-start")}>
-            <BenchCard
-              hero={hero}
-              open={openHero === hero.id}
-              onOpen={() => setOpenHero(hero.id)}
-            />
+          <li key={hero.id} {...rise(index)}>
+            <BenchCard hero={hero} eager={index < 5} />
           </li>
         ))}
       </ul>
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        aria-label="Следващи герои"
-        title="Следващи герои"
-        onClick={() => scrollCards(1)}
-        className="hidden size-11 rounded-full border-border bg-background text-primary shadow-row hover:bg-cream-deep hover:text-primary lg:inline-flex"
-      >
-        <ChevronRight aria-hidden="true" />
-      </Button>
     </section>
   );
 }
@@ -227,10 +183,7 @@ function HomeContent({
         </div>
       </div>
 
-      <div className="space-y-4">
-        <p className="text-center font-quote text-sm italic text-on-backdrop">Всички са тук и слушат.</p>
-        <BenchStrip />
-      </div>
+      <BenchGrid />
 
       <div>
         <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />

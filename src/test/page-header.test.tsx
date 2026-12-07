@@ -9,6 +9,7 @@ import {
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { activeCharacters } from "@/data/characters";
 import { APP_NAME } from "@/data/texts";
 import { Route as ChatRoute } from "@/routes/chat.$heroId";
 import { Route as HomeRoute } from "@/routes/home";
@@ -61,5 +62,31 @@ describe("Page headers", () => {
       "href",
       "/home",
     );
+  });
+});
+
+describe("Home hero grid", () => {
+  it("renders all twenty heroes as ordered chat links without carousel controls or overflow", async () => {
+    await renderPage("/home");
+
+    const section = await screen.findByRole("region", { name: "Всички са тук и слушат." });
+    const grid = within(section).getByRole("list");
+    const links = within(grid).getAllByRole("link");
+    expect(links).toHaveLength(20);
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(
+      activeCharacters.map(({ id }) => `/chat/${id}`),
+    );
+    expect(links.map((link) => within(link).getByRole("heading").textContent)).toEqual(
+      activeCharacters.map(({ name }) => name),
+    );
+    expect(grid).toHaveClass("grid-cols-1", "md:grid-cols-4", "xl:grid-cols-5");
+    expect(within(section).queryByRole("button")).not.toBeInTheDocument();
+    expect(within(section).queryByRole("progressbar")).not.toBeInTheDocument();
+    expect(
+      section.querySelector('[aria-roledescription="carousel"], [class*="overflow-x-"]'),
+    ).toBeNull();
+    expect(grid).not.toHaveAttribute("data-scroll-restoration-id");
+    expect(Array.from(grid.querySelectorAll('img[loading="eager"]'))).toHaveLength(5);
+    expect(Array.from(grid.querySelectorAll('img[loading="lazy"]'))).toHaveLength(15);
   });
 });
