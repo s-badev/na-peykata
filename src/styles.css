@@ -321,6 +321,19 @@
   background-image: var(--scrim-plum);
 }
 
+.chat-banner .scrim-plum {
+  --scrim-plum: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--foreground) 68%, transparent) 36%,
+    color-mix(in oklab, var(--foreground) 90%, transparent) 100%
+  );
+}
+
+.chat-banner .text-on-photo {
+  text-shadow: 0 1px 3px var(--foreground);
+}
+
 @utility fade-cream {
   background-image: var(--fade-cream);
 }
