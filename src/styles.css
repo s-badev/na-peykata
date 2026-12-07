@@ -214,6 +214,8 @@
   --hero-gosho: oklch(0.37906 0.13776 265.52);
   --hero-bay-dancho: oklch(0.55439 0.04072 257.42);
   --hero-dyado-lyubo: oklch(0.46502 0.14703 24.94);
+  --hero-chefo: oklch(0.39703 0.04438 249);
+  --hero-deni: oklch(0.63315 0.10264 184.85);
   /* Text on a photo, always over the plum scrim. */
   --on-photo: oklch(0.99 0.008 79.1);
   /* One warm shadow for every card; "lift" is its hover step, "row" the faint one under list rows. */

@@ -44,7 +44,7 @@ function Home() {
         <BrandTitle
           id="bench-title"
           title="На Пейката"
-          sub="Осемнайсет, които винаги имат какво да кажат"
+          sub="Двайсет, които винаги имат какво да кажат"
         />
         <PageTitle
           as="h2"

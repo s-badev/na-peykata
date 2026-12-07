@@ -41,7 +41,7 @@ describe("Дежурният на пейката", () => {
 });
 
 describe("Съвет на квартала", () => {
-  it("can pick each of the eighteen heroes in a council of three distinct heroes", () => {
+  it("can pick each of the twenty heroes in a council of three distinct heroes", () => {
     for (const [index, hero] of activeCharacters.entries()) {
       const picked = pickHeroes(characters, 3, () => (index + 0.5) / activeCharacters.length);
       expect(picked).toHaveLength(3);
@@ -60,7 +60,7 @@ describe("Зарчето", () => {
     }
   });
 
-  it("can land on any of the eighteen heroes", () => {
+  it("can land on any of the twenty heroes", () => {
     for (const [index, hero] of activeCharacters.entries()) {
       const roll = rollDice(questions, characters, () => (index + 0.5) / activeCharacters.length);
       expect(roll?.hero).toBe(hero);
@@ -85,7 +85,7 @@ describe("answer variants", () => {
     expect(pickVariant(answers, "baba-gica", () => 0.99)?.id).toBe(3);
   });
 
-  it("finds a matching answer for each of the eighteen heroes", () => {
+  it("finds a matching answer for each of the twenty heroes", () => {
     const rosterAnswers = activeCharacters.map(({ id }, index) => ({ id: index + 1, heroId: id }));
     for (const answer of rosterAnswers) {
       expect(pickVariant(rosterAnswers, answer.heroId)).toBe(answer);

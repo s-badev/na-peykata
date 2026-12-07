@@ -260,6 +260,32 @@ export const characters: Character[] = [
     focusX: 47,
     active: true,
   },
+  {
+    id: "chefo",
+    name: "Чефо",
+    role: "Кварталният стратег",
+    age: 35,
+    frameColor: "#34495E",
+    portrait: "/characters/chefo.webp",
+    alt: "Чефо с тъмен пуловер и скръстени ръце, до фотоапарат и снимки",
+    phrase: "Хайде малко логика.",
+    caption: "Първо логика, после емоции.",
+    focusX: 53,
+    active: true,
+  },
+  {
+    id: "deni",
+    name: "Дени",
+    role: "Свободният дух",
+    age: 32,
+    frameColor: "#269E92",
+    portrait: "/characters/deni.webp",
+    alt: "Дени с раница и ключове, пред карта на света и куфар",
+    phrase: "Чакай да направим таблица!",
+    caption: "Всичко ще оправим, после на концерт.",
+    focusX: 47,
+    active: true,
+  },
 ];
 
 export const activeCharacters = characters.filter((c) => c.active);
