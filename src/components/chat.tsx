@@ -51,13 +51,13 @@ export function ChatHeader({ hero, compact = false }: { hero: Character; compact
   );
 }
 
-/** The visitor's chosen question: the smaller bubble on the right. */
+/** The visitor's chosen question in the bubble on the right. */
 export function QuestionBubble({ text }: { text: string }) {
   return (
-    <p className="relative my-2 ml-auto w-fit max-w-[80%] rounded-3xl bg-secondary px-4 py-2.5 text-sm font-medium">
+    <p className="relative my-2 ml-auto w-fit max-w-[85%] rounded-3xl border border-primary/25 bg-secondary px-5 py-3.5 text-[18px] leading-[1.4] font-medium wrap-anywhere md:text-[20px]">
       <span
         aria-hidden="true"
-        className="absolute -bottom-1 right-6 size-3 rotate-45 rounded-[2px] bg-secondary"
+        className="absolute -bottom-1.5 right-6 size-3 rotate-45 rounded-[2px] border-r border-b border-primary/25 bg-secondary"
       />
       <span className="relative">{text}</span>
     </p>
@@ -92,10 +92,12 @@ export function TypingIndicator({ name }: { name: string }) {
 export function ReplyBubble({
   reply,
   quote,
+  replyClassName,
   stretch = false,
 }: {
   reply: string;
   quote: string;
+  replyClassName?: string;
   stretch?: boolean;
 }) {
   return (
@@ -107,7 +109,7 @@ export function ReplyBubble({
       data-testid="reply"
     >
       <TailUp />
-      <p className="relative text-[17px] leading-[1.6]">{reply}</p>
+      <p className={cn("relative text-[17px] leading-[1.6]", replyClassName)}>{reply}</p>
       <blockquote
         className={cn(
           "mt-4 border-l-4 border-accent pl-4 font-quote text-xl italic leading-snug",

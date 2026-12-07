@@ -8,7 +8,7 @@ Bulgarian-only, mobile-first (375 px first, then desktop as a centred column of 
 Welcome (disclaimer, 18+ checkbox, "Разбрах")
    |
    v
-Home ── "Въпрос на деня" card ─────────────> Council for that question
+Home ── "Въпрос от пейката" card ──────────> Choose a hero or the council for that question
    |── Зарчето (random question + hero) ───> Chat with that answer
    |── Question picker: pick a question
    |        |── "Съвет на квартала" ───────> Council for that question
@@ -24,7 +24,7 @@ Home ── "Въпрос на деня" card ───────────�
 ## Screens
 
 1. **Welcome** — title, bench row (five initial tiles plus the empty seat, optional slot for one wide bench image), disclaimer card, checkbox "Навършил съм 18 години", button "Разбрах" (disabled until ticked). Content screens send an unconfirmed visitor here.
-2. **Home** — "Въпрос на деня" card, dice button "Зарчето", question picker, and after a question is chosen two buttons: pick a hero, or "Съвет на квартала".
+2. **Home** — "Въпрос от пейката" card, dice button "Зарчето", question picker, and after a question is chosen two buttons: pick a hero, or "Съвет на квартала".
 3. **Question picker** (Home and Chat) — eight category chips (Работа, Връзки, Семейство, Приятели, Пари, Настроение, Български въпроси, Далеч от България), a search box that filters the already loaded questions on the device only, and a tappable list.
 4. **Hero select** — 2-column cards with name, role, phrase and frame colour; Професора, Мими and Бай Стоян greyed with "скоро" and not tappable. Below: **Класация**, a ranked list with portrait and total votes, or an empty state when nobody has voted.
 5. **Chat** — hero header in the frame colour (plum text on Бай Митко's gold), the question, typing state for about 1.2 s, the pre-written reply with the quote highlighted, then "Сподели", "Питай друг герой", "Нов въпрос", and the footer. Opened without a question, it shows the picker.
@@ -35,7 +35,7 @@ States on every screen that loads content: skeleton placeholders, a friendly Bul
 
 ## Rules for the content
 
-- **Въпрос на деня**: among active questions in their set order, the one at position (days since 2026-01-01) % (number of active questions).
+- **Въпрос от пейката**: a random active question per full page load. The browser remembers its id to skip it on the next load when other questions are available. Client navigation keeps the current choice.
 - **Зарчето**: one random active question and one random active hero.
 - **Several variants** of a hero's answer to a question: one is picked at random.
 - **Votes**: one per device per question; a new choice replaces the old one. The device's last choice per question is remembered on the device so the chosen button stays marked.
@@ -70,7 +70,7 @@ Components (`src/components/`):
 ```text
 AppShell, BenchRow, HeroPortrait, HeroCard, AgeGate, DisclaimerCard
 QuestionPicker (CategoryChips, QuestionSearch, QuestionList)
-QuestionOfTheDay, DiceButton
+Bench question card, DiceButton
 ChatHeader, ReplyBubble, TypingIndicator, ReplyActions, HelpLine
 CouncilAnswers, VotePanel (buttons + bars), Leaderboard
 ShareCard

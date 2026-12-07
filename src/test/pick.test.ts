@@ -1,31 +1,43 @@
 import { describe, expect, it } from "vitest";
 
+import { categories } from "@/data/categories";
 import { activeCharacters, characters } from "@/data/characters";
 import { DUTY_HERO_POOL } from "@/data/settings";
-import {
-  daysSinceStart,
-  pickDutyHero,
-  pickHeroes,
-  pickVariant,
-  questionOfTheDay,
-  rollDice,
-} from "@/lib/pick";
+import { pickBenchQuestion, pickDutyHero, pickHeroes, pickVariant, rollDice } from "@/lib/pick";
 
 const questions = Array.from({ length: 12 }, (_, i) => `q${i}`);
 
-describe("Въпрос на деня", () => {
-  it("is (days since 2026-01-01) % number of active questions", () => {
-    expect(daysSinceStart(new Date(2026, 0, 1))).toBe(0);
-    expect(questionOfTheDay(questions, new Date(2026, 0, 1))).toBe("q0");
-    expect(questionOfTheDay(questions, new Date(2026, 0, 2))).toBe("q1");
-    expect(questionOfTheDay(questions, new Date(2026, 0, 13))).toBe("q0");
-    // 2026-12-06 is day 339; 339 % 12 = 3
-    expect(daysSinceStart(new Date(2026, 11, 6))).toBe(339);
-    expect(questionOfTheDay(questions, new Date(2026, 11, 6, 23, 59))).toBe("q3");
+describe("Въпрос от пейката", () => {
+  const activeQuestions = categories.map(({ id }) => ({ id: `${id}-1`, category: id }));
+
+  it("can pick a question from every category in the active list", () => {
+    for (const [index, question] of activeQuestions.entries()) {
+      expect(
+        pickBenchQuestion(activeQuestions, null, () => (index + 0.5) / activeQuestions.length),
+      ).toBe(question);
+    }
   });
 
-  it("has no question when none are active", () => {
-    expect(questionOfTheDay([], new Date(2026, 5, 1))).toBeNull();
+  it("excludes the previous question and gives all other active questions a slot", () => {
+    const lastId = "kupon-1";
+    const eligible = activeQuestions.filter(({ id }) => id !== lastId);
+    const picked = eligible.map((_, index) =>
+      pickBenchQuestion(activeQuestions, lastId, () => (index + 0.5) / eligible.length),
+    );
+    expect(picked).toEqual(eligible);
+  });
+
+  it("uses the entire active list when the previous id is no longer active", () => {
+    expect(pickBenchQuestion(activeQuestions, "inactive-1", () => 0)).toBe(activeQuestions[0]);
+    expect(pickBenchQuestion(activeQuestions, "inactive-1", () => 0.999)).toBe(
+      activeQuestions.at(-1),
+    );
+  });
+
+  it("handles an empty list and keeps the only active question", () => {
+    const only = { id: "only-question" };
+    expect(pickBenchQuestion([], null)).toBeNull();
+    expect(pickBenchQuestion([only], only.id)).toBe(only);
   });
 });
 

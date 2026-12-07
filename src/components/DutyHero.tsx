@@ -59,7 +59,7 @@ export function DutyHero({ question }: { question: Question | null }) {
             <p className="mt-1 text-sm font-semibold text-(color:--home-secondary)">{hero.role}</p>
             <div className="mt-5 text-foreground [&_[role=alert]>p]:text-foreground">
               {!question ? (
-                <p className="text-sm">Днес няма въпрос на деня.</p>
+                <p className="text-sm">В момента няма въпрос от пейката.</p>
               ) : answers.isPending ? (
                 <LoadingSkeleton rows={1} />
               ) : answers.isError ? (
@@ -69,7 +69,7 @@ export function DutyHero({ question }: { question: Question | null }) {
                   „{quote}“
                 </blockquote>
               ) : (
-                <p className="text-sm">За въпроса на деня няма цитат от този герой.</p>
+                <p className="text-sm">За този въпрос няма цитат от героя.</p>
               )}
             </div>
             <Button asChild size="touch" className="mt-5 md:self-start">

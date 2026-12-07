@@ -125,14 +125,15 @@ function Conversation({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-end">
         <QuestionBubble text={questionText} />
-        <Link
-          to="/chat/$heroId"
-          params={{ heroId: hero.id }}
-          search={{}}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-on-backdrop underline underline-offset-4"
+        <Button
+          asChild
+          variant="ghost"
+          className="min-h-11 rounded-full border border-primary/30 bg-background/90 text-[15px] font-semibold text-primary hover:bg-cream-deep hover:text-primary"
         >
-          Смени въпроса
-        </Link>
+          <Link to="/chat/$heroId" params={{ heroId: hero.id }} search={{}}>
+            Смени въпроса
+          </Link>
+        </Button>
       </div>
       {answers.isError ? (
         <ErrorState onRetry={() => void answers.refetch()} />
@@ -140,7 +141,11 @@ function Conversation({
         <TypingIndicator name={hero.name} />
       ) : answer ? (
         <>
-          <ReplyBubble reply={answer.reply} quote={answer.quote} />
+          <ReplyBubble
+            reply={answer.reply}
+            quote={answer.quote}
+            replyClassName="leading-[1.55] wrap-anywhere md:text-[18px]"
+          />
           <div className="mt-2 grid gap-3">
             <Button asChild size="touch">
               <Link to="/share" search={{ q: questionId, hero: hero.id, a: answer.id }}>
