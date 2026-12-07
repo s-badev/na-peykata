@@ -67,7 +67,7 @@ function Share() {
   const missing = !q || !hero;
   return (
     <AppShell size="medium">
-      <h1 className="font-display text-[40px] leading-none md:text-[56px]">Сподели</h1>
+      <h1 className="font-display text-[40px] font-extrabold leading-none text-on-backdrop md:text-[56px]">Сподели</h1>
       <div className="mt-4">
         {missing ? (
           <EmptyState title="Няма какво да споделим още">
@@ -104,7 +104,7 @@ function Share() {
               </Button>
             </div>
             {failed ? (
-              <p role="alert" className="text-sm font-semibold text-destructive">
+              <p role="alert" className="rounded-md bg-card px-3 py-2 text-sm font-semibold text-destructive">
                 Картичката не се запази. Опитай пак.
               </p>
             ) : null}
@@ -112,7 +112,7 @@ function Share() {
               to="/chat/$heroId"
               params={{ heroId: hero.id }}
               search={{ q }}
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-on-backdrop underline underline-offset-4"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               Назад към отговора

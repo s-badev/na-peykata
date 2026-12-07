@@ -4,11 +4,18 @@ import { categories } from "@/data/categories";
 import { visibleQuestions } from "@/lib/pick";
 
 const questions = categories.flatMap((category) =>
-  [1, 2, 3, 4].map((n) => ({ id: `${category.id}-${n}`, category: category.id, text: `${category.label} въпрос ${n}` })),
+  Array.from({ length: 6 }, (_, index) => {
+    const n = index + 1;
+    return {
+      id: `${category.id}-${n}`,
+      category: category.id,
+      text: `${category.label} въпрос ${n}`,
+    };
+  }),
 );
 
 describe("Категории", () => {
-  it("are twelve, with the four new ones after chuzhbina and no „Всички“", () => {
+  it("are eighteen, in the intended order and without a „Всички“ tile", () => {
     expect(categories.map((c) => c.id)).toEqual([
       "rabota",
       "vrazki",
@@ -22,17 +29,29 @@ describe("Категории", () => {
       "bashte",
       "dom",
       "samochuvstvie",
+      "kupon",
+      "kolata",
+      "neudobno",
+      "svalki",
+      "prazdnici",
+      "susedi",
     ]);
     expect(categories.slice(8).map((c) => [c.label, c.chip])).toEqual([
       ["Любов и срещи", "Любов"],
       ["Учене и бъдеще", "Бъдеще"],
       ["Дом и съседи", "Дом"],
       ["Увереност", "Увереност"],
+      ["Купон и забавления", "Купон"],
+      ["Колата и пътят", "Колата"],
+      ["Неудобни ситуации", "Неудобно"],
+      ["Свалки и флирт", "Свалки"],
+      ["Празници и роднини", "Празници"],
+      ["Съседи и входът", "Съседи"],
     ]);
     expect(categories.map((c): string => c.chip)).not.toContain("Всички");
   });
 
-  it("have a short one-word tile name and an icon each", () => {
+  it("have a short one-word tile name and a distinct icon each", () => {
     expect(categories.map((c): string => c.chip)).toEqual([
       "Работа",
       "Връзки",
@@ -46,18 +65,62 @@ describe("Категории", () => {
       "Бъдеще",
       "Дом",
       "Увереност",
+      "Купон",
+      "Колата",
+      "Неудобно",
+      "Свалки",
+      "Празници",
+      "Съседи",
     ]);
-    expect(categories.map((c) => c.icon.displayName ?? c.icon.name)).toEqual(
-      ["Briefcase", "HeartCrack", "Users", "Beer", "Wallet", "CloudSun", "Coffee", "Plane", "Heart", "GraduationCap", "House", "Sparkles"],
-    );
+    expect(categories.map((c) => c.icon.displayName ?? c.icon.name)).toEqual([
+      "Briefcase",
+      "HeartCrack",
+      "Users",
+      "Beer",
+      "Wallet",
+      "CloudSun",
+      "Coffee",
+      "Plane",
+      "Heart",
+      "GraduationCap",
+      "House",
+      "Sparkles",
+      "Music",
+      "Car",
+      "Annoyed",
+      "Flame",
+      "PartyPopper",
+      "Building2",
+    ]);
+    expect(new Set(categories.map((c) => c.icon)).size).toBe(categories.length);
     expect(categories.find((c) => c.id === "bulgarsko")?.label).toBe("Български въпроси");
     expect(categories.find((c) => c.id === "chuzhbina")?.label).toBe("Далеч от България");
   });
 
-  it("give the four new categories four different dot colours, none like its neighbour", () => {
-    const dots = categories.slice(7).map((c) => c.dot);
-    expect(new Set(dots.slice(1)).size).toBe(4);
-    dots.slice(1).forEach((dot, i) => expect(dot).not.toBe(dots[i]));
+  it("use different dot colours for neighbouring categories", () => {
+    expect(categories.map((c) => c.dot)).toEqual([
+      "bg-navy",
+      "bg-rose",
+      "bg-emerald",
+      "bg-accent",
+      "bg-primary",
+      "bg-foreground",
+      "bg-emerald",
+      "bg-navy",
+      "bg-rose",
+      "bg-accent",
+      "bg-emerald",
+      "bg-primary",
+      "bg-navy",
+      "bg-emerald",
+      "bg-rose",
+      "bg-accent",
+      "bg-primary",
+      "bg-navy",
+    ]);
+    categories.slice(1).forEach((category, index) => {
+      expect(category.dot, category.id).not.toBe(categories[index]?.dot);
+    });
   });
 });
 
@@ -67,14 +130,28 @@ describe("Избор на въпрос", () => {
     expect(visibleQuestions(questions, null, "   ")).toEqual([]);
   });
 
-  it("lists only the four questions of the open category", () => {
-    const shown = visibleQuestions(questions, "dom", "");
-    expect(shown.map((q) => q.id)).toEqual(["dom-1", "dom-2", "dom-3", "dom-4"]);
+  it("lists only the six questions of the open category", () => {
+    const shown = visibleQuestions(questions, "kupon", "");
+    expect(shown.map((q) => q.id)).toEqual([
+      "kupon-1",
+      "kupon-2",
+      "kupon-3",
+      "kupon-4",
+      "kupon-5",
+      "kupon-6",
+    ]);
   });
 
   it("searches every category, whichever chip is open", () => {
     const shown = visibleQuestions(questions, "dom", "ВЪПРОС 2");
-    expect(shown).toHaveLength(12);
-    expect(visibleQuestions(questions, "dom", "любов").map((q) => q.category)).toEqual(Array(4).fill("lyubov"));
+    expect(shown.map((q) => q.category)).toEqual(categories.map((c) => c.id));
+    expect(visibleQuestions(questions, "dom", "съседи и входът").map((q) => q.category)).toEqual(
+      Array(6).fill("susedi"),
+    );
+  });
+
+  it("finds questions in a category by its singular search term", () => {
+    const sample = [{ id: "prazdnici-1", category: "prazdnici", text: "На Коледа пак питат кога ще се оженя" }];
+    expect(visibleQuestions(sample, null, " ПРАЗНИК ")).toEqual(sample);
   });
 });

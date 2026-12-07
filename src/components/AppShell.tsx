@@ -1,8 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { APP_NAME } from "@/data/texts";
 import { cn } from "@/lib/utils";
+
+import { BenchLink } from "./BenchLink";
 
 const widths = {
   /** Reading screens that stay phone-width everywhere (help screen). */
@@ -28,10 +31,20 @@ export function AppShell({
     <div className="min-h-screen text-foreground">
       <div className={cn("mx-auto w-full px-4 pb-12 pt-4", widths[size])}>
         {header ? (
-          <nav className="mb-6 border-b border-border pb-2" aria-label="Основна навигация">
+          <nav
+            className="sticky top-0 z-30 mb-4 flex min-h-12 items-center justify-between gap-2 rounded-b-xl border-b border-on-photo/35 bg-[#302028]/85 px-1 py-0.5 backdrop-blur-md"
+            aria-label="Основна навигация"
+          >
+            <BenchLink
+              aria-label="Обратно към пейката"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-background px-3 text-sm font-bold text-primary outline-hidden hover:bg-cream-deep focus-visible:ring-3 focus-visible:ring-on-photo"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              На пейката
+            </BenchLink>
             <Link
               to="/home"
-              className="inline-flex min-h-11 items-center rounded-md font-display text-2xl text-primary outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+              className="inline-flex min-h-11 items-center rounded-md font-sans text-base font-bold text-on-backdrop outline-hidden focus-visible:ring-3 focus-visible:ring-on-photo"
             >
               {APP_NAME}
             </Link>

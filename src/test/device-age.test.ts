@@ -34,13 +34,11 @@ describe("device id", () => {
 });
 
 describe("18+ gate", () => {
-  it("covers every screen except Welcome and /pomosht", () => {
+  it("covers the content routes and leaves Welcome open", () => {
     for (const path of ["/home", "/heroes", "/chat/niki", "/council", "/share", "/home/"]) {
       expect(requiresAgeGate(path)).toBe(true);
     }
     expect(requiresAgeGate("/")).toBe(false);
-    expect(requiresAgeGate("/pomosht")).toBe(false);
-    expect(requiresAgeGate("/pomosht/")).toBe(false);
   });
 
   it("is not confirmed until the visitor confirms", async () => {

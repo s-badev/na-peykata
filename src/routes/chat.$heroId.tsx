@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { MessageCirclePlus, Share2, Users } from "lucide-react";
+import { ArrowLeft, MessageCirclePlus, Share2, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
+import { BenchLink } from "@/components/BenchLink";
 import { ChatHeader, PhraseBubble, QuestionBubble, ReplyBubble, TypingIndicator } from "@/components/chat";
 import { HelpLine } from "@/components/HelpLine";
 import { QuestionPicker } from "@/components/QuestionPicker";
@@ -44,6 +45,7 @@ function Chat() {
             Избери друг герой
           </Link>
         </EmptyState>
+        <HelpLine className="mt-8" />
       </AppShell>
     );
   }
@@ -66,9 +68,10 @@ function Chat() {
         ) : (
           <>
             <PhraseBubble text={hero.phrase} />
-            <SectionTitle className="mt-10" title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
+            <SectionTitle className="mt-10 lg:mt-5" title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
             <QuestionPicker
               questions={questions.data}
+              resultsAboveCategories
               onSelect={(question) =>
                 void navigate({ to: "/chat/$heroId", params: { heroId: hero.id }, search: { q: question.id } })
               }
@@ -122,14 +125,15 @@ function Conversation({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-end">
         <QuestionBubble text={questionText} />
-        <Link
-          to="/chat/$heroId"
-          params={{ heroId: hero.id }}
-          search={{}}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+        <Button
+          asChild
+          variant="ghost"
+          className="min-h-11 rounded-full border border-primary/30 bg-background/90 text-[15px] font-semibold text-primary hover:bg-cream-deep hover:text-primary"
         >
-          Смени въпроса
-        </Link>
+          <Link to="/chat/$heroId" params={{ heroId: hero.id }} search={{}}>
+            Смени въпроса
+          </Link>
+        </Button>
       </div>
       {answers.isError ? (
         <ErrorState onRetry={() => void answers.refetch()} />
@@ -137,7 +141,11 @@ function Conversation({
         <TypingIndicator name={hero.name} />
       ) : answer ? (
         <>
-          <ReplyBubble reply={answer.reply} quote={answer.quote} />
+          <ReplyBubble
+            reply={answer.reply}
+            quote={answer.quote}
+            replyClassName="leading-[1.55] wrap-anywhere md:text-[18px]"
+          />
           <div className="mt-2 grid gap-3">
             <Button asChild size="touch">
               <Link to="/share" search={{ q: questionId, hero: hero.id, a: answer.id }}>
@@ -157,6 +165,17 @@ function Conversation({
                   <MessageCirclePlus aria-hidden="true" />
                   Нов въпрос
                 </Link>
+              </Button>
+              <Button
+                asChild
+                size="touch"
+                variant="secondary"
+                className="col-span-2 bg-background shadow-row hover:bg-cream-deep"
+              >
+                <BenchLink>
+                  <ArrowLeft aria-hidden="true" />
+                  Обратно към пейката
+                </BenchLink>
               </Button>
             </div>
           </div>

@@ -18,6 +18,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { readAgeConfirmed, requiresAgeGate } from "../lib/age-gate";
 import { AppShell } from "../components/AppShell";
 import { LoadingSkeleton } from "../components/states";
+import { APP_DESCRIPTION, APP_NAME, STRIP_TEXT } from "../data/texts";
 
 function NotFoundComponent() {
   return (
@@ -36,6 +37,7 @@ function NotFoundComponent() {
             Към началото
           </Link>
         </div>
+        <p className="mt-8 text-sm text-muted-foreground">{STRIP_TEXT}</p>
       </div>
     </div>
   );
@@ -74,6 +76,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Към началото
           </a>
         </div>
+        <p className="mt-8 text-sm text-muted-foreground">{STRIP_TEXT}</p>
       </div>
     </div>
   );
@@ -81,24 +84,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Кой да те изслуша?" },
-      {
-        name: "description",
-        content:
-          "Квартални герои отговарят с хумор и една малка добра стъпка. Развлечение, не терапия.",
-      },
-      { property: "og:title", content: "Кой да те изслуша?" },
-      {
-        property: "og:description",
-        content:
-          "Квартални герои отговарят с хумор и една малка добра стъпка. Развлечение, не терапия.",
-      },
+      { title: APP_NAME },
+      { name: "description", content: APP_DESCRIPTION },
+      { property: "og:title", content: APP_NAME },
+      { property: "og:description", content: APP_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -112,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Lobster&family=Lora:ital,wght@1,500;1,600&family=Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Lora:ital,wght@1,500;1,600&family=Sofia+Sans:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -129,7 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {/* One fixed, blurred picture behind every screen. */}
+        {/* One fixed picture behind every screen. */}
         <div aria-hidden="true" className="app-backdrop" />
         {children}
         <Scripts />
@@ -151,13 +145,14 @@ function RootComponent() {
   );
 }
 
-// Every screen except Welcome and /pomosht needs the 18+ confirmation, which lives on the device
-// and can only be read after hydration.
+// The confirmation lives on the device and can only be read after hydration.
 function AgeGuard({ children }: { children: ReactNode }) {
   const pathname = useLocation({ select: (location) => location.pathname });
+  // An unmatched URL renders the root's NotFoundComponent in the outlet.
+  const notFound = Route.useMatch({ select: (match) => Boolean(match._notFound) });
   const hydrated = useHydrated();
   const navigate = useNavigate();
-  const gated = requiresAgeGate(pathname);
+  const gated = !notFound && requiresAgeGate(pathname);
   const blocked = gated && hydrated && !readAgeConfirmed();
 
   useEffect(() => {

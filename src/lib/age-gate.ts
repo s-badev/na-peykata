@@ -2,12 +2,9 @@
 const AGE_KEY = "kvartal_age_ok";
 let memoryConfirmed = false;
 
-const OPEN_PATHS = ["/", "/pomosht"];
-
-/** Every screen needs the 18+ confirmation except Welcome and the help screen. */
+/** Only the Welcome page is open before the 18+ confirmation. */
 export function requiresAgeGate(pathname: string): boolean {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return !OPEN_PATHS.includes(path === "" ? "/" : path);
+  return pathname.replace(/\/+$/, "") !== "";
 }
 
 export function readAgeConfirmed(): boolean {

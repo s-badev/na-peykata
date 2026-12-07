@@ -18,7 +18,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="rounded-3xl bg-card p-6 text-center shadow-soft" role="alert">
       <WifiOff className="mx-auto size-8 text-primary" aria-hidden="true" />
-      <h2 className="mt-3 font-display text-3xl">Кварталът нещо не отговаря</h2>
+      <h2 className="mt-3 font-display text-3xl font-bold">Кварталът нещо не отговаря</h2>
       <p className="mt-1 text-muted-foreground">
         Не успяхме да заредим въпросите и отговорите. Провери връзката си и опитай пак.
       </p>
@@ -32,7 +32,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-3xl border border-dashed border-border bg-card/60 p-6 text-center">
+    <div className="rounded-3xl border border-dashed border-border bg-card/90 p-6 text-center">
       <SearchX className="mx-auto size-7 text-muted-foreground" aria-hidden="true" />
       <p className="mt-2 font-semibold">{title}</p>
       {children ? <div className="mt-1 text-sm text-muted-foreground">{children}</div> : null}

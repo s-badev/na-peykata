@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Dices, Pin, Users, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
+import { DutyHero } from "@/components/DutyHero";
 import { HelpLine } from "@/components/HelpLine";
 import { BenchCard } from "@/components/HeroCard";
 import { QuestionPicker } from "@/components/QuestionPicker";
@@ -11,8 +12,9 @@ import { ErrorState, LoadingSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { activeCharacters, characters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
+import { getBenchQuestionForPage } from "@/lib/bench-question";
 import { rise } from "@/lib/motion";
-import { questionOfTheDay, rollDice } from "@/lib/pick";
+import { rollDice } from "@/lib/pick";
 import { cn } from "@/lib/utils";
 import { validateQuestionSearch } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
@@ -22,7 +24,7 @@ export const Route = createFileRoute("/home")({
   head: () =>
     pageHead(
       "Какво те мъчи днес?",
-      "Избери въпрос, хвърли зарчето или виж въпроса на деня и чуй квартала.",
+      "Избери въпрос, хвърли зарчето или отвори „Въпрос от пейката“ и чуй квартала.",
     ),
   component: Home,
 });
@@ -38,12 +40,13 @@ function Home() {
   }, [q, navigate]);
 
   return (
-    <div className="home-visual">
-      <AppShell size="wide">
+    <div className="home-visual pt-[env(safe-area-inset-top,0px)]">
+      <AppShell size="wide" header={false}>
         <BrandTitle
           id="bench-title"
-          title="На Пейката"
-          sub="Дванадесет, които винаги имат какво да кажат."
+          kicker="Кой да те изслуша днес?"
+          title="На пейката"
+          sub="Пейката пред блока е пълна. Избери при кого да седнеш."
         />
         <PageTitle
           as="h2"
@@ -65,14 +68,14 @@ function Home() {
             />
           )}
         </div>
-        <HelpLine className="home-readable home-footer mt-8" />
+        <HelpLine className="home-footer mt-8" />
       </AppShell>
     </div>
   );
 }
 
 /**
- * The twelve heroes below the daily question and dice. Phones and tablets get a grid that scrolls with the page
+ * The active heroes appear below the bench question and dice. Phones and tablets get a grid that scrolls with the page
  * (2 columns, 3 from 640 px); from 1024 px it is one row that scrolls sideways.
  */
 function BenchStrip() {
@@ -104,6 +107,7 @@ function BenchStrip() {
       </Button>
       <ul
         ref={strip}
+        data-scroll-restoration-id="home-bench-strip"
         className="hero-scrollbar grid grid-cols-2 gap-4 sm:grid-cols-3 lg:flex lg:snap-x lg:scroll-px-6 lg:gap-6 lg:overflow-x-auto lg:px-6 lg:pb-10 lg:pt-1"
       >
         {activeCharacters.map((hero, index) => (
@@ -142,8 +146,14 @@ function HomeContent({
 }) {
   const navigate = useNavigate();
   const [rolling, setRolling] = useState(false);
-  const daily = questionOfTheDay(questions, new Date());
+  const [benchQuestion, setBenchQuestion] = useState<ReturnType<typeof getBenchQuestionForPage>>(null);
   const selected = questions.find((question) => question.id === selectedId);
+  const benchQuestionSelected = benchQuestion !== null && benchQuestion.id === selectedId;
+
+  // The card reserves its shell. Size it for wrapped text after mount, before the first paint.
+  useLayoutEffect(() => {
+    setBenchQuestion(getBenchQuestionForPage(questions));
+  }, [questions]);
 
   const roll = () => {
     if (rolling) return;
@@ -166,37 +176,39 @@ function HomeContent({
   return (
     <div className="space-y-10">
       <div className="grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10">
-        {daily ? (
+        {questions.length > 0 ? (
           <button
             type="button"
-            onClick={() => onSelect(daily.id)}
-            aria-pressed={daily.id === selectedId}
+            onClick={() => onSelect(benchQuestion?.id)}
+            disabled={!benchQuestion}
+            aria-busy={!benchQuestion}
+            aria-pressed={benchQuestionSelected}
             className={cn(
-              "relative block w-full -rotate-1 rounded-md bg-secondary px-6 pb-5 pt-8 text-left shadow-lift transition-transform duration-300 hover:rotate-0 hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring",
+              "relative block w-full -rotate-1 rounded-md bg-secondary px-6 pb-5 pt-8 text-left shadow-lift transition-transform duration-300 enabled:hover:rotate-0 enabled:hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring",
               // The card's shadow replaces a ring, so the selected state is a real outline.
-              daily.id === selectedId
+              benchQuestionSelected
                 ? "outline-2 outline-offset-2 outline-primary"
                 : "outline-hidden",
             )}
-            data-testid="daily-question"
+            data-testid="bench-question"
           >
             <Pin
               className="absolute left-1/2 top-2 size-6 -translate-x-1/2 rotate-12 fill-primary text-primary"
               aria-hidden="true"
             />
             <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Въпрос на деня
+              Въпрос от пейката
             </span>
-            <span className="mt-2 block font-quote text-3xl italic leading-tight md:text-4xl">
-              {daily.text}
+            <span className="mt-2 block min-h-[1lh] font-quote text-3xl italic leading-tight wrap-anywhere md:text-4xl">
+              {benchQuestion?.text}
             </span>
-            <span className="home-readable mt-3 block text-sm text-muted-foreground">
+            <span className="mt-3 block text-sm text-muted-foreground">
               Виж какво казват трима от квартала
             </span>
           </button>
         ) : null}
 
-        <div className="text-center">
+        <div className="text-center text-on-backdrop">
           <button
             type="button"
             onClick={roll}
@@ -208,14 +220,17 @@ function HomeContent({
               aria-hidden="true"
             />
           </button>
-          <p className="mt-3 font-display text-2xl leading-none">Зарчето</p>
-          <p className="mt-1 font-quote text-base italic text-muted-foreground">
+          <p className="mt-3 text-xl font-bold leading-none">Зарчето</p>
+          <p className="mt-1 font-quote text-base italic">
             Нека кварталът реши.
           </p>
         </div>
       </div>
 
-      <BenchStrip />
+      <div className="space-y-4">
+        <p className="text-center font-quote text-sm italic text-on-backdrop">Всички са тук и слушат.</p>
+        <BenchStrip />
+      </div>
 
       <div>
         <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
@@ -225,6 +240,8 @@ function HomeContent({
           onSelect={(question) => onSelect(question.id)}
         />
       </div>
+
+      <DutyHero question={benchQuestion} />
 
       {selected ? (
         <div

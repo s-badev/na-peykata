@@ -1,12 +1,18 @@
 import {
+  Annoyed,
   Beer,
   Briefcase,
+  Building2,
+  Car,
   CloudSun,
   Coffee,
+  Flame,
   GraduationCap,
   Heart,
   HeartCrack,
   Home,
+  Music,
+  PartyPopper,
   Plane,
   Sparkles,
   Users,
@@ -30,14 +36,28 @@ export const categories = [
   { id: "bashte", label: "Учене и бъдеще", chip: "Бъдеще", icon: GraduationCap, dot: "bg-accent" },
   { id: "dom", label: "Дом и съседи", chip: "Дом", icon: Home, dot: "bg-emerald" },
   { id: "samochuvstvie", label: "Увереност", chip: "Увереност", icon: Sparkles, dot: "bg-primary" },
+  { id: "kupon", label: "Купон и забавления", chip: "Купон", icon: Music, dot: "bg-navy" },
+  { id: "kolata", label: "Колата и пътят", chip: "Колата", icon: Car, dot: "bg-emerald" },
+  { id: "neudobno", label: "Неудобни ситуации", chip: "Неудобно", icon: Annoyed, dot: "bg-rose" },
+  { id: "svalki", label: "Свалки и флирт", chip: "Свалки", icon: Flame, dot: "bg-accent" },
+  { id: "prazdnici", label: "Празници и роднини", chip: "Празници", icon: PartyPopper, dot: "bg-primary" },
+  { id: "susedi", label: "Съседи и входът", chip: "Съседи", icon: Building2, dot: "bg-navy" },
 ] as const;
-
-export function categoryLabel(id: string): string {
-  return categories.find((c) => c.id === id)?.label ?? id;
-}
 
 export function categoryDot(id: string): string {
   return categories.find((c) => c.id === id)?.dot ?? "bg-muted-foreground";
+}
+
+const SEARCH_ALIASES: Partial<Record<string, string>> = { prazdnici: "празник" };
+const CATEGORY_SEARCH_TEXT = new Map<string, string>(
+  categories.map(({ id, label, chip }) => [
+    id,
+    `${label} ${chip} ${SEARCH_ALIASES[id] ?? ""}`.toLocaleLowerCase("bg"),
+  ]),
+);
+
+export function categoryMatchesSearch(id: string, needle: string): boolean {
+  return CATEGORY_SEARCH_TEXT.get(id)?.includes(needle) ?? false;
 }
 
 /** Text-colour twin of a `dot` class, for the icon on a category tile. */

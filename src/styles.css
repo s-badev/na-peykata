@@ -31,10 +31,9 @@
 
 @theme inline {
   --font-sans: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sofia Sans Extra Condensed", "Sofia Sans", ui-sans-serif, sans-serif;
+  --font-display: "Alegreya", "Lora", Georgia, serif;
   --font-quote: "Lora", ui-serif, Georgia, serif;
   /* Decorative, only for the big "На Пейката" name on Home. */
-  --font-brand: "Lobster", "Sofia Sans Extra Condensed", cursive;
   --color-emerald: var(--emerald);
   --color-navy: var(--navy);
   --color-rose: var(--rose);
@@ -43,6 +42,7 @@
   --animate-page-in: page-in 250ms ease-out backwards;
   --animate-rise: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   --animate-reveal: reveal 180ms ease-out backwards;
+  --animate-duty-fade: duty-fade 180ms ease-out backwards;
   --animate-ken-burns: ken-burns 20s ease-in-out infinite alternate;
   --animate-bubble-pop: bubble-pop 380ms cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
   --animate-bubble-bounce: bubble-bounce 380ms ease-out;
@@ -59,6 +59,11 @@
     from {
       opacity: 0;
       transform: translateY(-6px);
+    }
+  }
+  @keyframes duty-fade {
+    from {
+      opacity: 0;
     }
   }
   @keyframes rise {
@@ -179,7 +184,6 @@
   --muted-foreground: oklch(0.476 0.033 346.9);
   --home-secondary: oklch(0.30878776 0.06691344 357.68425739);
   --home-placeholder: oklch(0.44887379 0.04753327 357.48919619);
-  --home-halo: oklch(0.97072302 0.02765249 81.47555061 / 0.8);
   --hero-scroll-track: color-mix(in oklab, var(--background) 55%, transparent);
   /* Gold is decorative only: never use it as a text colour. */
   --accent: oklch(0.751 0.13 79.8);
@@ -208,6 +212,14 @@
   --hero-gospozha-vera: oklch(0.544 0.106 127.7);
   --hero-bay-kolyo: oklch(0.482 0.032 66.9);
   --hero-lelya-vili: oklch(0.489 0.177 350);
+  --hero-desi: oklch(0.42638 0.14468 8.31);
+  --hero-krasi: oklch(0.62635 0.12479 70.45);
+  --hero-sestra-tanya: oklch(0.51094 0.08606 186.39);
+  --hero-gosho: oklch(0.37906 0.13776 265.52);
+  --hero-bay-dancho: oklch(0.55439 0.04072 257.42);
+  --hero-dyado-lyubo: oklch(0.46502 0.14703 24.94);
+  --hero-chefo: oklch(0.39703 0.04438 249);
+  --hero-deni: oklch(0.63315 0.10264 184.85);
   /* Text on a photo, always over the plum scrim. */
   --on-photo: oklch(0.99 0.008 79.1);
   /* One warm shadow for every card; "lift" is its hover step, "row" the faint one under list rows. */
@@ -223,11 +235,6 @@
     transparent 100%
   );
   --fade-cream: linear-gradient(to top, var(--background), transparent);
-  --backdrop-vignette: radial-gradient(
-    ellipse at center,
-    transparent 50%,
-    color-mix(in oklab, var(--foreground) 15%, transparent) 100%
-  );
   /* Faint paper grain, drawn by an inline SVG noise filter. */
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .1 0 0 0 0 .12 .2 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --chart-1: oklch(0.646 0.222 41.116);
@@ -261,7 +268,6 @@
   --muted-foreground: oklch(0.704 0.04 256.788);
   --home-secondary: var(--foreground);
   --home-placeholder: var(--muted-foreground);
-  --home-halo: transparent;
   --accent: oklch(0.279 0.041 260.031);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --destructive: oklch(0.704 0.191 22.216);
@@ -313,6 +319,19 @@
   background-image: var(--scrim-plum);
 }
 
+.chat-banner .scrim-plum {
+  --scrim-plum: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--foreground) 68%, transparent) 36%,
+    color-mix(in oklab, var(--foreground) 90%, transparent) 100%
+  );
+}
+
+.chat-banner .text-on-photo {
+  text-shadow: 0 1px 3px var(--foreground);
+}
+
 @utility fade-cream {
   background-image: var(--fade-cream);
 }
@@ -321,32 +340,31 @@
   text-shadow: var(--shadow-brand);
 }
 
-/* The bench picture as one fixed, blurred layer behind every screen, under a 55% cream veil.
-   It reaches past the viewport so the blur has no pale edges. */
+/* One fixed layer under the app, with warm shading for light text. */
 @utility app-backdrop {
+  --panelka-desktop-image: url("/backgrounds/panelka-desktop.webp");
   position: fixed;
-  inset: -48px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
+  background-color: #302028;
   background-image:
-    var(--backdrop-vignette),
-    linear-gradient(
-      color-mix(in oklab, var(--background) 55%, transparent),
-      color-mix(in oklab, var(--background) 55%, transparent)
-    ),
-    url("/characters/peykata-scene.webp");
+    linear-gradient(rgb(44 23 32 / 67%), rgb(39 22 26 / 70%)),
+    var(--panelka-mobile-image, var(--panelka-desktop-image));
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: blur(10px);
-  transform: scale(1.1);
 }
 
-.home-visual .font-quote.text-muted-foreground,
-.home-visual .home-readable {
-  color: var(--home-secondary);
-  font-weight: 500;
-  text-shadow: 0 1px 2px var(--home-halo);
+@media (max-width: 767px) {
+  .app-backdrop {
+    /* Set --panelka-mobile-image here when a dedicated mobile image is available. */
+    background-position: 22% center;
+  }
+}
+
+@utility text-on-backdrop {
+  color: var(--on-photo);
 }
 
 .home-visual .home-footer {

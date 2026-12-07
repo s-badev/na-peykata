@@ -32,7 +32,7 @@ function Council() {
 
   return (
     <AppShell size="wide">
-      <p className="text-sm font-semibold uppercase tracking-wide text-primary">
+      <p className="text-sm font-semibold uppercase tracking-wide text-on-backdrop">
         Съвет на квартала
       </p>
       {questions.isPending ? (
@@ -45,12 +45,12 @@ function Council() {
         </div>
       ) : q && question ? (
         <>
-          <h1 className="font-display text-[40px] leading-none md:text-[56px]">{question.text}</h1>
+          <h1 className="font-display text-[40px] font-extrabold leading-none text-on-backdrop md:text-[56px]">{question.text}</h1>
           <CouncilAnswers key={q} questionId={q} />
         </>
       ) : (
         <div>
-          <h1 className="mb-4 font-display text-[40px] leading-none md:text-[56px]">
+          <h1 className="mb-4 font-display text-[40px] font-extrabold leading-none text-on-backdrop md:text-[56px]">
             За какво да се събере кварталът?
           </h1>
           <QuestionPicker
@@ -117,7 +117,7 @@ function CouncilAnswers({ questionId }: { questionId: string }) {
                   <Link
                     to="/share"
                     search={{ q: questionId, hero: hero.id, a: answer.id }}
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 md:shrink-0"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-on-backdrop underline underline-offset-4 md:shrink-0"
                   >
                     <Share2 className="size-4" aria-hidden="true" />
                     Сподели отговора на {hero.name}

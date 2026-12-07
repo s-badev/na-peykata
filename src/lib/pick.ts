@@ -1,21 +1,29 @@
+import { categoryMatchesSearch } from "@/data/categories";
+
 // Pure picking rules. Callers pass the data in, so these stay easy to test.
 type Random = () => number;
 
-const DAY_MS = 86_400_000;
-const START = Date.UTC(2026, 0, 1);
-
-/** Whole days from 2026-01-01 to the visitor's local calendar date. */
-export function daysSinceStart(date: Date): number {
-  const today = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-  return Math.round((today - START) / DAY_MS);
+/** "Въпрос от пейката": any active question, skipping the previous one when possible. */
+export function pickBenchQuestion<T extends { id: string }>(
+  activeQuestions: readonly T[],
+  lastId: string | null,
+  random: Random = Math.random,
+): T | null {
+  const eligible =
+    activeQuestions.length > 1
+      ? activeQuestions.filter(({ id }) => id !== lastId)
+      : activeQuestions;
+  return pickRandom(eligible, random);
 }
 
-/** "Въпрос на деня": (days since 2026-01-01) % number of active questions, in their set order. */
-export function questionOfTheDay<T>(activeQuestions: readonly T[], date: Date): T | null {
-  const count = activeQuestions.length;
-  if (count === 0) return null;
-  const index = ((daysSinceStart(date) % count) + count) % count;
-  return activeQuestions[index] ?? null;
+/** Uniform among the eligible heroes, skipping the previous one whenever possible. */
+export function pickDutyHero<T extends string>(
+  pool: readonly T[],
+  lastId: string | null,
+  random: Random = Math.random,
+): T | null {
+  const eligible = pool.length > 1 ? pool.filter((id) => id !== lastId) : pool;
+  return pickRandom(eligible, random);
 }
 
 export function pickRandom<T>(items: readonly T[], random: Random = Math.random): T | null {
@@ -66,8 +74,8 @@ export function rollDice<Q, H extends { active: boolean }>(
 }
 
 /**
- * Which questions the picker lists. Nothing until the visitor acts: text in the search box lists
- * the matches from every category (the open chip is ignored); otherwise only the open category.
+ * The picker searches question text and category names across the whole list. With no search,
+ * it shows the open category, or nothing if no category is open.
  */
 export function visibleQuestions<T extends { category: string; text: string }>(
   questions: readonly T[],
@@ -75,7 +83,13 @@ export function visibleQuestions<T extends { category: string; text: string }>(
   search: string,
 ): T[] {
   const needle = search.trim().toLocaleLowerCase("bg");
-  if (needle !== "") return questions.filter((q) => q.text.toLocaleLowerCase("bg").includes(needle));
+  if (needle !== "") {
+    return questions.filter(
+      (q) =>
+        q.text.toLocaleLowerCase("bg").includes(needle) ||
+        categoryMatchesSearch(q.category, needle),
+    );
+  }
   if (category === null) return [];
   return questions.filter((q) => q.category === category);
 }
