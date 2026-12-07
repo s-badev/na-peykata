@@ -50,9 +50,9 @@ use the editor.
 - Use `font-display` (Alegreya) for headings and hero names, `font-quote` (Lora italic) for quotes and sublines, and `font-sans` (Sofia Sans) for UI text. `BenchGrid` renders below the bench question and dice.
 - The sticky inner navigation and the answer action share `BenchLink`; it returns to the earlier Home history entry when there is one. TanStack Router restores the page scroll.
 - Which questions the picker lists is `visibleQuestions()` in `src/lib/pick.ts` (closed by default, one open category, search across all when enabled). `SHOW_SEARCH` lives in `src/data/settings.ts`. Category chips come only from `src/data/categories.ts`, with no "all" chip.
-- The Home hero grid scrolls with the page and matches the width of the category grid. It uses one column of horizontal cards on phones, four columns of portrait cards from 768 px, and five from 1280 px.
+- The Home hero grid scrolls with the page and matches the width of the category grid. It uses one column of horizontal cards on phones, three columns of portrait cards from 768 px, and five from 1280 px.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
 - The welcome text, footer and share card mark live in `src/data/texts.ts`. `HelpLine` renders the shared footer.
 - The 18 category tiles in `QuestionPicker` use a grid (3 / 4 from 640 px / 6 from 1024 px). Use `chip` and `icon` from `src/data/categories.ts`, and keep `chip` on one line at 375 px. Question rows show the question text and category dot. The opened list enters with a single `animate-reveal` on the list, as the owner asked for a 150-200 ms reveal.
-- Scope Home readability overrides to `.home-visual` and Home hero card styles to `BenchCard`.
+- Scope Home readability overrides to `.home-visual`. Home and `/heroes` share `HeroCard` and `Character.caption`. The Home layout uses a horizontal card on phones and a 4:3 portrait above the text from 768 px. The hero picker keeps square portraits.
 - ReplyBubble stretching is opt-in for council columns at the existing three-column breakpoint; default chat and mobile bubbles keep their natural height.

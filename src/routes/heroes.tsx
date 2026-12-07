@@ -7,6 +7,7 @@ import { Leaderboard } from "@/components/Leaderboard";
 import { PageTitle, SectionTitle } from "@/components/SectionTitle";
 import { activeCharacters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
+import { useHeroRowSize } from "@/hooks/use-hero-row";
 import { rise } from "@/lib/motion";
 import { carriedQuestion, validateQuestionSearch } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
@@ -24,6 +25,7 @@ const half = "w-[calc((100%-1rem)/2)]";
 
 function Heroes() {
   const { q } = Route.useSearch();
+  const firstRowSize = useHeroRowSize("selection");
   // Hero cards carry the question only while this note about it is on screen.
   const carried = carriedQuestion(q, useQuestions().data);
   return (
@@ -52,7 +54,7 @@ function Heroes() {
         <ul className={row}>
           {activeCharacters.map((hero, index) => (
             <li key={hero.id} {...rise(index, `flex ${half} sm:max-[1099px]:w-[calc((100%-3rem)/3)] min-[1100px]:w-[calc((100%-4.5rem)/4)]`)}>
-              <HeroCard hero={hero} carried={carried} eager={index < 4} />
+              <HeroCard hero={hero} carried={carried} eager={index < firstRowSize} />
             </li>
           ))}
         </ul>
