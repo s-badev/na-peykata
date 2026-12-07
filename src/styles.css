@@ -184,7 +184,6 @@
   --muted-foreground: oklch(0.476 0.033 346.9);
   --home-secondary: oklch(0.30878776 0.06691344 357.68425739);
   --home-placeholder: oklch(0.44887379 0.04753327 357.48919619);
-  --hero-scroll-track: color-mix(in oklab, var(--background) 55%, transparent);
   /* Gold is decorative only: never use it as a text colour. */
   --accent: oklch(0.751 0.13 79.8);
   --accent-foreground: oklch(0.242 0.028 0.2);
@@ -374,41 +373,6 @@
 .home-visual input[type="search"]::placeholder {
   color: var(--home-placeholder);
   opacity: 1;
-}
-
-@media (min-width: 1024px) {
-  .hero-scrollbar {
-    scroll-behavior: smooth;
-    scrollbar-color: var(--primary) var(--hero-scroll-track);
-    scrollbar-width: thin;
-  }
-
-  @supports selector(::-webkit-scrollbar) {
-    .hero-scrollbar {
-      scrollbar-width: auto;
-      scrollbar-color: auto;
-    }
-
-    .hero-scrollbar::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .hero-scrollbar::-webkit-scrollbar-track {
-      background: var(--hero-scroll-track);
-      border-radius: 999px;
-    }
-
-    .hero-scrollbar::-webkit-scrollbar-thumb {
-      background: var(--primary);
-      border-radius: 999px;
-    }
-
-    .hero-scrollbar::-webkit-scrollbar-button {
-      display: none;
-      width: 0;
-      height: 0;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
