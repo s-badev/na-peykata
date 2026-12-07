@@ -1,3 +1,5 @@
+import { categoryMatchesSearch } from "@/data/categories";
+
 // Pure picking rules. Callers pass the data in, so these stay easy to test.
 type Random = () => number;
 
@@ -75,8 +77,8 @@ export function rollDice<Q, H extends { active: boolean }>(
 }
 
 /**
- * Which questions the picker lists. Nothing until the visitor acts: text in the search box lists
- * the matches from every category (the open chip is ignored); otherwise only the open category.
+ * The picker searches question text and category names across the whole list. With no search,
+ * it shows the open category, or nothing if no category is open.
  */
 export function visibleQuestions<T extends { category: string; text: string }>(
   questions: readonly T[],
@@ -84,7 +86,11 @@ export function visibleQuestions<T extends { category: string; text: string }>(
   search: string,
 ): T[] {
   const needle = search.trim().toLocaleLowerCase("bg");
-  if (needle !== "") return questions.filter((q) => q.text.toLocaleLowerCase("bg").includes(needle));
+  if (needle !== "") {
+    return questions.filter(
+      (q) => q.text.toLocaleLowerCase("bg").includes(needle) || categoryMatchesSearch(q.category, needle),
+    );
+  }
   if (category === null) return [];
   return questions.filter((q) => q.category === category);
 }

@@ -2,6 +2,7 @@ import {
   Annoyed,
   Beer,
   Briefcase,
+  Building2,
   Car,
   CloudSun,
   Coffee,
@@ -10,6 +11,7 @@ import {
   Heart,
   HeartCrack,
   Home,
+  PartyPopper,
   Plane,
   Smartphone,
   Sparkles,
@@ -38,6 +40,8 @@ export const categories = [
   { id: "kolata", label: "Колата и пътят", chip: "Колата", icon: Car, dot: "bg-emerald" },
   { id: "neudobno", label: "Неудобни ситуации", chip: "Неудобно", icon: Annoyed, dot: "bg-rose" },
   { id: "svalki", label: "Свалки и флирт", chip: "Свалки", icon: Flame, dot: "bg-accent" },
+  { id: "prazdnici", label: "Празници и роднини", chip: "Празници", icon: PartyPopper, dot: "bg-primary" },
+  { id: "susedi", label: "Съседи и входът", chip: "Съседи", icon: Building2, dot: "bg-navy" },
 ] as const;
 
 export function categoryLabel(id: string): string {
@@ -46,6 +50,18 @@ export function categoryLabel(id: string): string {
 
 export function categoryDot(id: string): string {
   return categories.find((c) => c.id === id)?.dot ?? "bg-muted-foreground";
+}
+
+const SEARCH_ALIASES: Partial<Record<string, string>> = { prazdnici: "празник" };
+const CATEGORY_SEARCH_TEXT = new Map<string, string>(
+  categories.map(({ id, label, chip }) => [
+    id,
+    `${label} ${chip} ${SEARCH_ALIASES[id] ?? ""}`.toLocaleLowerCase("bg"),
+  ]),
+);
+
+export function categoryMatchesSearch(id: string, needle: string): boolean {
+  return CATEGORY_SEARCH_TEXT.get(id)?.includes(needle) ?? false;
 }
 
 /** Text-colour twin of a `dot` class, for the icon on a category tile. */

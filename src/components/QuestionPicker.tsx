@@ -11,7 +11,7 @@ import { EmptyState } from "./states";
 
 /**
  * Closed by default: only the search box and the grid of category tiles show. A tile opens its category (one at a
- * time, a second tap closes it); text in the search box lists matches from every category.
+ * time, a second tap closes it); search matches question text and category names across the list.
  * The search text lives only in this component: it filters the loaded list and goes nowhere else.
  */
 export function QuestionPicker({
@@ -47,7 +47,7 @@ export function QuestionPicker({
         />
       </div>
 
-      <div role="group" aria-label="Категории" className="flex flex-wrap justify-center gap-2">
+      <div role="group" aria-label="Категории" className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
         {categories.map(({ id, chip, icon: Icon, dot }) => {
           const active = category === id;
           return (
@@ -57,7 +57,7 @@ export function QuestionPicker({
               aria-pressed={active}
               onClick={() => setCategory(active ? null : id)}
               className={cn(
-                "flex h-[76px] w-[calc((100%-1rem)/3)] min-w-0 shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 outline-hidden transition-[transform,box-shadow,background-color] duration-200 focus-visible:ring-3 focus-visible:ring-ring/40 sm:w-[calc((100%-1.5rem)/4)] lg:w-[calc((100%-2.5rem)/6)]",
+                "flex h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 outline-hidden transition-[transform,box-shadow,background-color] duration-200 focus-visible:ring-3 focus-visible:ring-ring/40",
                 active
                   ? "border-primary bg-primary text-primary-foreground shadow-soft"
                   : "border-border bg-background text-foreground hover:-translate-y-0.5 hover:bg-cream-deep hover:shadow-row active:-translate-y-0.5 active:bg-cream-deep",
@@ -97,7 +97,7 @@ export function QuestionPicker({
                     "grid h-full min-h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-4 py-2 text-left text-base outline-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-soft focus-visible:ring-3 focus-visible:ring-ring/40",
                     selected
                       ? "border-primary bg-primary text-primary-foreground shadow-soft"
-                      : "border-border bg-card/72 text-foreground shadow-row",
+                      : "border-border bg-card/90 text-foreground shadow-row",
                   )}
                 >
                   <span
