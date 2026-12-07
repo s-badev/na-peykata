@@ -15,7 +15,7 @@ const questions = categories.flatMap((category) =>
 );
 
 describe("Категории", () => {
-  it("are eighteen, with the six new categories after samochuvstvie and no „Всички“", () => {
+  it("are eighteen, in the intended order and without a „Всички“ tile", () => {
     expect(categories.map((c) => c.id)).toEqual([
       "rabota",
       "vrazki",
@@ -29,7 +29,7 @@ describe("Категории", () => {
       "bashte",
       "dom",
       "samochuvstvie",
-      "telefon",
+      "kupon",
       "kolata",
       "neudobno",
       "svalki",
@@ -41,7 +41,7 @@ describe("Категории", () => {
       ["Учене и бъдеще", "Бъдеще"],
       ["Дом и съседи", "Дом"],
       ["Увереност", "Увереност"],
-      ["Телефон и мрежи", "Телефон"],
+      ["Купон и забавления", "Купон"],
       ["Колата и пътят", "Колата"],
       ["Неудобни ситуации", "Неудобно"],
       ["Свалки и флирт", "Свалки"],
@@ -65,7 +65,7 @@ describe("Категории", () => {
       "Бъдеще",
       "Дом",
       "Увереност",
-      "Телефон",
+      "Купон",
       "Колата",
       "Неудобно",
       "Свалки",
@@ -85,7 +85,7 @@ describe("Категории", () => {
       "GraduationCap",
       "House",
       "Sparkles",
-      "Smartphone",
+      "Music",
       "Car",
       "Annoyed",
       "Flame",
@@ -131,14 +131,14 @@ describe("Избор на въпрос", () => {
   });
 
   it("lists only the six questions of the open category", () => {
-    const shown = visibleQuestions(questions, "telefon", "");
+    const shown = visibleQuestions(questions, "kupon", "");
     expect(shown.map((q) => q.id)).toEqual([
-      "telefon-1",
-      "telefon-2",
-      "telefon-3",
-      "telefon-4",
-      "telefon-5",
-      "telefon-6",
+      "kupon-1",
+      "kupon-2",
+      "kupon-3",
+      "kupon-4",
+      "kupon-5",
+      "kupon-6",
     ]);
   });
 
