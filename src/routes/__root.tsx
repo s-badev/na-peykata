@@ -145,13 +145,14 @@ function RootComponent() {
   );
 }
 
-// Every screen except Welcome and /pomosht needs the 18+ confirmation, which lives on the device
-// and can only be read after hydration.
+// The confirmation lives on the device and can only be read after hydration.
 function AgeGuard({ children }: { children: ReactNode }) {
   const pathname = useLocation({ select: (location) => location.pathname });
+  // An unmatched URL renders the root's NotFoundComponent in the outlet.
+  const notFound = Route.useMatch({ select: (match) => Boolean(match._notFound) });
   const hydrated = useHydrated();
   const navigate = useNavigate();
-  const gated = requiresAgeGate(pathname);
+  const gated = !notFound && requiresAgeGate(pathname);
   const blocked = gated && hydrated && !readAgeConfirmed();
 
   useEffect(() => {

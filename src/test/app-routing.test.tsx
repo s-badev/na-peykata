@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("sends unmatched URLs to the root's not-found outlet", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/missing-page")).toMatchObject([
+      { routeId: rootRouteId, _notFound: true },
+    ]);
+  });
 });

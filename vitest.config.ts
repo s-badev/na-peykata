@@ -1,9 +1,11 @@
 import { defineConfig } from "vitest/config";
+import { tanstackRouterGenerator } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 
 export default defineConfig({
-  plugins: [react()],
+  // Match dev/build by regenerating the local route tree before importing it in tests.
+  plugins: [tanstackRouterGenerator(), react()],
   test: {
     environment: "jsdom",
     globals: true,
