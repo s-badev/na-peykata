@@ -26,7 +26,7 @@ export function DutyHero({ question }: { question: Question | null }) {
   const quote = duty && pickVariant(answers.data ?? [], duty.hero.id, () => duty.quoteRoll)?.quote;
 
   return (
-    <section aria-labelledby="duty-hero-title">
+    <section aria-labelledby="duty-hero-title" className="xl:-mx-12">
       <SectionTitle
         id="duty-hero-title"
         title="Дежурният на пейката"
@@ -35,9 +35,9 @@ export function DutyHero({ question }: { question: Question | null }) {
       />
       <div
         aria-busy={!hero}
-        className="grid overflow-hidden rounded-3xl bg-secondary shadow-soft md:min-h-72 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+        className="grid overflow-hidden rounded-3xl bg-secondary shadow-soft md:grid-cols-[42%_minmax(0,1fr)]"
       >
-        <div className="relative aspect-[4/3] bg-cream-deep md:aspect-auto">
+        <div className="relative aspect-square self-start bg-cream-deep">
           {hero ? (
             <img
               src={hero.portrait}
@@ -45,8 +45,7 @@ export function DutyHero({ question }: { question: Question | null }) {
               width={PORTRAIT_SIZE}
               height={PORTRAIT_SIZE}
               loading="lazy"
-              className="absolute inset-0 size-full animate-duty-fade object-cover"
-              style={{ objectPosition: `${hero.focusX ?? 50}% 18%` }}
+              className="absolute inset-0 size-full animate-duty-fade object-cover object-top"
             />
           ) : null}
         </div>

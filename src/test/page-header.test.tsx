@@ -9,8 +9,10 @@ import {
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { activeCharacters } from "@/data/characters";
+import { activeCharacters, getCharacter } from "@/data/characters";
 import { APP_NAME } from "@/data/texts";
+import type { Answer } from "@/lib/content";
+import * as dutyHero from "@/lib/duty-hero";
 import { validateQuestionSearch } from "@/lib/search";
 import { Route as ChatRoute } from "@/routes/chat.$heroId";
 import { Route as HeroesRoute } from "@/routes/heroes";
@@ -23,9 +25,12 @@ const question = {
   sort: 1,
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
-async function renderPage(path: string) {
+async function renderPage(path: string, answers: Answer[] = []) {
   const Home = HomeRoute.options.component;
   const Chat = ChatRoute.options.component;
   const Heroes = HeroesRoute.options.component;
@@ -44,7 +49,7 @@ async function renderPage(path: string) {
   ]);
   const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
   queryClient.setQueryData(["questions"], [question]);
-  queryClient.setQueryData(["answers", question.id], []);
+  queryClient.setQueryData(["answers", question.id], answers);
   queryClient.setQueryData(["leaderboard"], []);
   const router = createRouter({
     routeTree,
@@ -130,5 +135,39 @@ describe("Hero cards", () => {
       expect(links[index]?.querySelector("blockquote")).toHaveTextContent(`„${hero.caption}“`);
     }
     expect(section.querySelectorAll('img[loading="eager"]')).toHaveLength(4);
+  });
+});
+
+describe("Duty hero card", () => {
+  it("reserves the full square portrait and shows the hero's details and question link", async () => {
+    const hero = getCharacter("bay-stoyan");
+    if (!hero) throw new Error("Missing duty hero fixture");
+    const quote = "Спокойно, има начин.";
+    vi.spyOn(dutyHero, "getDutyHeroForPage").mockReturnValue({ hero, quoteRoll: 0 });
+
+    await renderPage("/home", [
+      {
+        id: 1,
+        questionId: question.id,
+        heroId: hero.id,
+        variant: 1,
+        reply: "Първо виж откъде идва шумът.",
+        quote,
+      },
+    ]);
+
+    const section = await screen.findByRole("region", { name: "Дежурният на пейката" });
+    const portrait = within(section).getByRole("img", { name: hero.alt });
+    expect(portrait.parentElement).toHaveClass("aspect-square", "self-start");
+    expect(portrait).toHaveAttribute("width", "900");
+    expect(portrait).toHaveAttribute("height", "900");
+    expect(portrait).toHaveClass("object-cover", "object-top");
+    expect(within(section).getByRole("heading", { level: 3, name: hero.name })).toBeVisible();
+    expect(within(section).getByText(hero.role)).toBeVisible();
+    expect(within(section).getByText(`„${quote}“`)).toBeVisible();
+    expect(within(section).getByRole("link", { name: `Попитай ${hero.name}` })).toHaveAttribute(
+      "href",
+      `/chat/${hero.id}?q=${question.id}`,
+    );
   });
 });
