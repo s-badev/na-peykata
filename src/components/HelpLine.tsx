@@ -6,5 +6,5 @@ import { cn } from "@/lib/utils";
  * screen here (`/pomosht` still exists and opens by address).
  */
 export function HelpLine({ className }: { className?: string }) {
-  return <p className={cn("text-center text-sm text-muted-foreground", className)}>{STRIP_TEXT}</p>;
+  return <p className={cn("text-center text-sm text-on-backdrop", className)}>{STRIP_TEXT}</p>;
 }

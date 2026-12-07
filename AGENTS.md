@@ -45,14 +45,14 @@ use the editor.
 - The owner's art is served from `public/characters/` under fixed file names (hero id + `.webp`, `peykata-scene.webp`), because the owner chose that location; per-hero image path, alt text, caption and bench lines live in `src/data/characters.ts`.
 - The 20 active heroes are defined in `src/data/characters.ts`. Hero lists, dice and council use that roster. Keep the roster expectations in `src/test/characters.test.ts` and `src/test/pick.test.ts` in sync when it changes.
 - Animations are `--animate-*` tokens with their keyframes in `src/styles.css`; one global `prefers-reduced-motion` rule there switches all of them off, so never animate with inline styles or JS timers that ignore it.
-- Text on a photo always sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge; gradients are limited to `scrim-plum`, `fade-cream` and the owner's fixed-backdrop vignette to keep sections calm.
-- The page background is the single fixed `app-backdrop` element in `RootShell` (`src/routes/__root.tsx`): blurred bench picture under a cream veil. Never give sections their own picture background, because the owner wants one cheap layer on phones.
+- Text on a portrait sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge. Gradients are used for that scrim, `fade-cream` and the fixed backdrop overlay.
+- The page background is the single fixed `app-backdrop` element in `RootShell` (`src/routes/__root.tsx`), using the panelka picture with a warm dark overlay. Use `text-on-backdrop` for text directly over it and the regular text colours on cream cards.
 - `font-brand` (Lobster) is for Home's `BrandTitle` and duty hero heading. `BenchStrip` renders below the daily question and dice.
 - Which questions the picker lists is `visibleQuestions()` in `src/lib/pick.ts` (closed by default, one open category, search across all); category chips come only from `src/data/categories.ts`, with no "all" chip.
 - Hero lists never scroll sideways below 1024 px (grid: 2 columns, 3 from 640 px); only the Home strip becomes one sideways-scrolling row from 1024 px.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.
-- User-facing fixed texts (disclaimer, strip, share mark) live in `src/data/texts.ts`; crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
+- The welcome text, footer and share card mark live in `src/data/texts.ts`. Crisis text in `src/data/crisis.ts` is the owner's wording, verbatim.
 - `HelpLine` is the strip text only on every screen, with no link to `/pomosht`, because the owner removed it; the `/pomosht` route stays and opens by address.
-- Category tiles in `QuestionPicker` wrap in equal-width rows (3 / 4 from 640 px / 6 from 1024 px), with incomplete rows centered. Use `chip` and `icon` from `src/data/categories.ts`, and keep `chip` on one line at 375 px. Question rows show the category label and dot. The opened list enters with a single `animate-reveal` on the list, as the owner asked for a 150-200 ms reveal.
+- The 18 category tiles in `QuestionPicker` use a grid (3 / 4 from 640 px / 6 from 1024 px). Use `chip` and `icon` from `src/data/categories.ts`, and keep `chip` on one line at 375 px. Question rows show the category label and dot. The opened list enters with a single `animate-reveal` on the list, as the owner asked for a 150-200 ms reveal.
 - Scope Home readability overrides to `.home-visual` and desktop strip styles to a media query; shared components and mobile hero layout must remain unaffected.
 - ReplyBubble stretching is opt-in for council columns at the existing three-column breakpoint; default chat and mobile bubbles keep their natural height.

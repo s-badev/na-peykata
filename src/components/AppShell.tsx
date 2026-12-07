@@ -28,10 +28,10 @@ export function AppShell({
     <div className="min-h-screen text-foreground">
       <div className={cn("mx-auto w-full px-4 pb-12 pt-4", widths[size])}>
         {header ? (
-          <nav className="mb-6 border-b border-border pb-2" aria-label="Основна навигация">
+          <nav className="mb-6 border-b border-on-photo/35 pb-2" aria-label="Основна навигация">
             <Link
               to="/home"
-              className="inline-flex min-h-11 items-center rounded-md font-display text-2xl text-primary outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+              className="inline-flex min-h-11 items-center rounded-md font-display text-2xl text-on-backdrop outline-hidden focus-visible:ring-3 focus-visible:ring-on-photo"
             >
               {APP_NAME}
             </Link>

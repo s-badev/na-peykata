@@ -41,7 +41,7 @@ export function Leaderboard() {
           </div>
         </div>
       ) : (
-        <ol className="space-y-4">
+        <ol className="space-y-4 rounded-3xl bg-background p-5 shadow-soft">
           {rows.map(({ hero, total }, index) => (
             <li key={hero.id} className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3">
               <span className="w-6 text-center font-display text-3xl text-muted-foreground">{index + 1}</span>

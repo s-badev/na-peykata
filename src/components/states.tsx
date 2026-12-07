@@ -32,7 +32,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-3xl border border-dashed border-border bg-card/60 p-6 text-center">
+    <div className="rounded-3xl border border-dashed border-border bg-card/90 p-6 text-center">
       <SearchX className="mx-auto size-7 text-muted-foreground" aria-hidden="true" />
       <p className="mt-2 font-semibold">{title}</p>
       {children ? <div className="mt-1 text-sm text-muted-foreground">{children}</div> : null}

@@ -8,8 +8,8 @@ import { crisis } from "@/data/crisis";
 export function CrisisScreen() {
   return (
     <div className="pt-4">
-      <h1 className="font-display text-5xl leading-none">{crisis.title}</h1>
-      <p className="mt-3 text-lg leading-relaxed">{crisis.text}</p>
+      <h1 className="font-display text-5xl leading-none text-on-backdrop">{crisis.title}</h1>
+      <p className="mt-3 text-lg leading-relaxed text-on-backdrop">{crisis.text}</p>
 
       <ul className="mt-6 space-y-3">
         {crisis.rows.map((row) => (
@@ -41,7 +41,7 @@ export function CrisisScreen() {
       <p className="mt-3 text-center">
         <Link
           to="/home"
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-on-backdrop underline underline-offset-4"
         >
           {crisis.backLabel}
         </Link>

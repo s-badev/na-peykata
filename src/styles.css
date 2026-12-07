@@ -179,7 +179,6 @@
   --muted-foreground: oklch(0.476 0.033 346.9);
   --home-secondary: oklch(0.30878776 0.06691344 357.68425739);
   --home-placeholder: oklch(0.44887379 0.04753327 357.48919619);
-  --home-halo: oklch(0.97072302 0.02765249 81.47555061 / 0.8);
   --hero-scroll-track: color-mix(in oklab, var(--background) 55%, transparent);
   /* Gold is decorative only: never use it as a text colour. */
   --accent: oklch(0.751 0.13 79.8);
@@ -231,11 +230,6 @@
     transparent 100%
   );
   --fade-cream: linear-gradient(to top, var(--background), transparent);
-  --backdrop-vignette: radial-gradient(
-    ellipse at center,
-    transparent 50%,
-    color-mix(in oklab, var(--foreground) 15%, transparent) 100%
-  );
   /* Faint paper grain, drawn by an inline SVG noise filter. */
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .1 0 0 0 0 .12 .2 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --chart-1: oklch(0.646 0.222 41.116);
@@ -269,7 +263,6 @@
   --muted-foreground: oklch(0.704 0.04 256.788);
   --home-secondary: var(--foreground);
   --home-placeholder: var(--muted-foreground);
-  --home-halo: transparent;
   --accent: oklch(0.279 0.041 260.031);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --destructive: oklch(0.704 0.191 22.216);
@@ -342,32 +335,31 @@
   text-shadow: var(--shadow-brand);
 }
 
-/* The bench picture as one fixed, blurred layer behind every screen, under a 55% cream veil.
-   It reaches past the viewport so the blur has no pale edges. */
+/* One fixed layer under the app, with warm shading for light text. */
 @utility app-backdrop {
+  --panelka-desktop-image: url("/backgrounds/panelka-desktop.webp");
   position: fixed;
-  inset: -48px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
+  background-color: #302028;
   background-image:
-    var(--backdrop-vignette),
-    linear-gradient(
-      color-mix(in oklab, var(--background) 55%, transparent),
-      color-mix(in oklab, var(--background) 55%, transparent)
-    ),
-    url("/characters/peykata-scene.webp");
+    linear-gradient(rgb(44 23 32 / 67%), rgb(39 22 26 / 70%)),
+    var(--panelka-mobile-image, var(--panelka-desktop-image));
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: blur(10px);
-  transform: scale(1.1);
 }
 
-.home-visual .font-quote.text-muted-foreground,
-.home-visual .home-readable {
-  color: var(--home-secondary);
-  font-weight: 500;
-  text-shadow: 0 1px 2px var(--home-halo);
+@media (max-width: 767px) {
+  .app-backdrop {
+    /* Set --panelka-mobile-image here when a dedicated mobile image is available. */
+    background-position: 22% center;
+  }
+}
+
+@utility text-on-backdrop {
+  color: var(--on-photo);
 }
 
 .home-visual .home-footer {

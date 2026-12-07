@@ -13,9 +13,9 @@ export function PageTitle({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={className}>
+    <div className={cn("text-on-backdrop", className)}>
       <Heading className="font-display text-[40px] leading-none md:text-[56px]">{title}</Heading>
-      {sub ? <p className="mt-2 font-quote text-base italic text-muted-foreground">{sub}</p> : null}
+      {sub ? <p className="mt-2 font-quote text-base italic">{sub}</p> : null}
     </div>
   );
 }
@@ -35,17 +35,17 @@ export function SectionTitle({
   brand?: boolean;
 }) {
   return (
-    <div className={cn("mb-4", className)}>
+    <div className={cn("mb-4 text-on-backdrop", className)}>
       <h2
         id={id}
         className={cn(
           "text-[32px] md:text-[40px]",
-          brand ? "brand-shadow font-brand font-normal leading-tight text-primary" : "font-display leading-none",
+          brand ? "brand-shadow font-brand font-normal leading-tight" : "font-display leading-none",
         )}
       >
         {title}
       </h2>
-      {sub ? <p className="mt-1 font-quote text-[15px] italic text-muted-foreground">{sub}</p> : null}
+      {sub ? <p className="mt-1 font-quote text-[15px] italic">{sub}</p> : null}
     </div>
   );
 }
@@ -53,11 +53,11 @@ export function SectionTitle({
 /** The big decorative name at the top of Home. */
 export function BrandTitle({ title, sub, id }: { title: string; sub?: string; id?: string }) {
   return (
-    <div className="mb-6 text-center">
-      <h1 id={id} className="font-brand text-[56px] font-normal leading-[1.15] text-primary brand-shadow md:text-[88px]">
+    <div className="mb-6 text-center text-on-backdrop">
+      <h1 id={id} className="font-brand text-[56px] font-normal leading-[1.15] brand-shadow md:text-[88px]">
         {title}
       </h1>
-      {sub ? <p className="mt-1 font-quote text-base italic text-muted-foreground">{sub}</p> : null}
+      {sub ? <p className="mt-1 font-quote text-base italic">{sub}</p> : null}
     </div>
   );
 }

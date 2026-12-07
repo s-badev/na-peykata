@@ -66,7 +66,7 @@ function Home() {
             />
           )}
         </div>
-        <HelpLine className="home-readable home-footer mt-8" />
+        <HelpLine className="home-footer mt-8" />
       </AppShell>
     </div>
   );
@@ -200,13 +200,13 @@ function HomeContent({
             <span className="mt-2 block font-quote text-3xl italic leading-tight md:text-4xl">
               {daily.text}
             </span>
-            <span className="home-readable mt-3 block text-sm text-muted-foreground">
+            <span className="mt-3 block text-sm text-muted-foreground">
               Виж какво казват трима от квартала
             </span>
           </button>
         ) : null}
 
-        <div className="text-center">
+        <div className="text-center text-on-backdrop">
           <button
             type="button"
             onClick={roll}
@@ -219,7 +219,7 @@ function HomeContent({
             />
           </button>
           <p className="mt-3 font-display text-2xl leading-none">Зарчето</p>
-          <p className="mt-1 font-quote text-base italic text-muted-foreground">
+          <p className="mt-1 font-quote text-base italic">
             Нека кварталът реши.
           </p>
         </div>

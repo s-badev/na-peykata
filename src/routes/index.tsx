@@ -7,7 +7,7 @@ import { BenchScene } from "@/components/BenchScene";
 import { HelpLine } from "@/components/HelpLine";
 import { Button } from "@/components/ui/button";
 import { BENCH_SCENE, type Character } from "@/data/characters";
-import { APP_NAME, DISCLAIMER } from "@/data/texts";
+import { APP_DESCRIPTION, APP_NAME, WELCOME_TEXT } from "@/data/texts";
 import { confirmAge, readAgeConfirmed } from "@/lib/age-gate";
 import { pageHead } from "@/lib/seo";
 
@@ -15,10 +15,7 @@ import { pageHead } from "@/lib/seo";
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   head: () => ({
-    ...pageHead(
-      APP_NAME,
-      "Пейката пред блока е пълна. Избери въпрос и чуй какво ще ти каже кварталът: Баба Гица, Леля Пенка, Бате Жоро, Бай Митко, Ники, Професора, Мими, Бай Стоян, Дядо Ради, Госпожа Вера, Бай Коля и Леля Вили. Развлечение, не терапия.",
-    ),
+    ...pageHead(APP_NAME, APP_DESCRIPTION),
     links: [{ rel: "preload", as: "image", href: BENCH_SCENE.src, fetchPriority: "high" }],
   }),
   component: Welcome,
@@ -54,9 +51,9 @@ function Welcome() {
     <AppShell header={false} size="wide">
       <BenchScene onPick={pickHero} />
 
-      <div className="mt-6 text-center">
+      <div className="mt-6 text-center text-on-backdrop">
         <h1 className="font-display text-[40px] leading-none md:text-[56px]">{APP_NAME}</h1>
-        <p className="mt-2 font-quote text-base italic text-muted-foreground md:text-lg">
+        <p className="mt-2 font-quote text-base italic md:text-lg">
           Пейката пред блока е пълна. Сядай.
         </p>
       </div>
@@ -65,7 +62,7 @@ function Welcome() {
         ref={gate}
         className="mt-6 rounded-3xl bg-card p-7 shadow-soft md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] md:items-center md:gap-10"
       >
-        <p className="text-[17px] leading-[1.6]">{DISCLAIMER}</p>
+        <p className="text-[17px] leading-[1.6]">{WELCOME_TEXT}</p>
         <div className="mt-6 border-t border-border pt-4 md:mt-0 md:border-l md:border-t-0 md:pl-10 md:pt-0">
           {confirmed ? (
             <Button size="touch" className="w-full" onClick={() => void navigate({ to: "/home" })}>
