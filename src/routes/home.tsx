@@ -5,13 +5,14 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { DutyHero } from "@/components/DutyHero";
 import { HelpLine } from "@/components/HelpLine";
-import { BenchCard } from "@/components/HeroCard";
+import { HeroCard } from "@/components/HeroCard";
 import { QuestionPicker } from "@/components/QuestionPicker";
 import { BrandTitle, PageTitle, SectionTitle } from "@/components/SectionTitle";
 import { ErrorState, LoadingSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { activeCharacters, characters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
+import { useHeroRowSize } from "@/hooks/use-hero-row";
 import { getBenchQuestionForPage } from "@/lib/bench-question";
 import { rise } from "@/lib/motion";
 import { rollDice } from "@/lib/pick";
@@ -75,15 +76,16 @@ function Home() {
 }
 
 function BenchGrid() {
+  const firstRowSize = useHeroRowSize("home");
   return (
     <section aria-labelledby="home-heroes-label" className="space-y-4">
       <p id="home-heroes-label" className="text-center font-quote text-sm italic text-on-backdrop">
         Всички са тук и слушат.
       </p>
-      <ul className="grid grid-cols-1 gap-3 md:grid-cols-4 md:gap-4 xl:grid-cols-5">
+      <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-5">
         {activeCharacters.map((hero, index) => (
           <li key={hero.id} {...rise(index)}>
-            <BenchCard hero={hero} eager={index < 5} />
+            <HeroCard hero={hero} layout="home" eager={index < firstRowSize} />
           </li>
         ))}
       </ul>
@@ -183,15 +185,17 @@ function HomeContent({
         </div>
       </div>
 
-      <BenchGrid />
+      <div className="space-y-10 xl:-mx-36">
+        <BenchGrid />
 
-      <div>
-        <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
-        <QuestionPicker
-          questions={questions}
-          selectedId={selectedId}
-          onSelect={(question) => onSelect(question.id)}
-        />
+        <div>
+          <SectionTitle title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
+          <QuestionPicker
+            questions={questions}
+            selectedId={selectedId}
+            onSelect={(question) => onSelect(question.id)}
+          />
+        </div>
       </div>
 
       <DutyHero question={benchQuestion} />

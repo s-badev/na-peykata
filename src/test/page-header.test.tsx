@@ -7,25 +7,45 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { activeCharacters } from "@/data/characters";
 import { APP_NAME } from "@/data/texts";
+import { validateQuestionSearch } from "@/lib/search";
 import { Route as ChatRoute } from "@/routes/chat.$heroId";
+import { Route as HeroesRoute } from "@/routes/heroes";
 import { Route as HomeRoute } from "@/routes/home";
+
+const question = {
+  id: "dom-susedite-shumyat",
+  category: "dom",
+  text: "Съседите вдигат шум",
+  sort: 1,
+};
+
+afterEach(() => vi.unstubAllGlobals());
 
 async function renderPage(path: string) {
   const Home = HomeRoute.options.component;
   const Chat = ChatRoute.options.component;
-  if (!Home || !Chat) throw new Error("Expected Home and Chat to have route components");
+  const Heroes = HeroesRoute.options.component;
+  if (!Home || !Chat || !Heroes) throw new Error("Expected the routes to have components");
 
   const root = createRootRoute();
   const routeTree = root.addChildren([
     createRoute({ getParentRoute: () => root, path: "/home", component: Home }),
     createRoute({ getParentRoute: () => root, path: "/chat/$heroId", component: Chat }),
+    createRoute({
+      getParentRoute: () => root,
+      path: "/heroes",
+      component: Heroes,
+      validateSearch: validateQuestionSearch,
+    }),
   ]);
-  const queryClient = new QueryClient();
-  queryClient.setQueryData(["questions"], []);
+  const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
+  queryClient.setQueryData(["questions"], [question]);
+  queryClient.setQueryData(["answers", question.id], []);
+  queryClient.setQueryData(["leaderboard"], []);
   const router = createRouter({
     routeTree,
     history: createMemoryHistory({ initialEntries: [path] }),
@@ -65,8 +85,9 @@ describe("Page headers", () => {
   });
 });
 
-describe("Home hero grid", () => {
-  it("renders all twenty heroes as ordered chat links without carousel controls or overflow", async () => {
+describe("Hero cards", () => {
+  it("renders twenty quoted Home cards as ordered chat links without a carousel", async () => {
+    vi.stubGlobal("innerWidth", 390);
     await renderPage("/home");
 
     const section = await screen.findByRole("region", { name: "Всички са тук и слушат." });
@@ -79,14 +100,35 @@ describe("Home hero grid", () => {
     expect(links.map((link) => within(link).getByRole("heading").textContent)).toEqual(
       activeCharacters.map(({ name }) => name),
     );
-    expect(grid).toHaveClass("grid-cols-1", "md:grid-cols-4", "xl:grid-cols-5");
+    expect(grid).toHaveClass("grid-cols-1", "md:grid-cols-3", "xl:grid-cols-5");
+    for (const [index, hero] of activeCharacters.entries()) {
+      expect(links[index]).toHaveAccessibleName(`${hero.name}, ${hero.role}`);
+      const quote = within(grid).getByText(`„${hero.caption}“`);
+      expect(quote.closest("blockquote")).toBeInTheDocument();
+      expect(quote).toHaveClass("line-clamp-2", "md:line-clamp-3");
+    }
     expect(within(section).queryByRole("button")).not.toBeInTheDocument();
     expect(within(section).queryByRole("progressbar")).not.toBeInTheDocument();
     expect(
       section.querySelector('[aria-roledescription="carousel"], [class*="overflow-x-"]'),
     ).toBeNull();
     expect(grid).not.toHaveAttribute("data-scroll-restoration-id");
-    expect(Array.from(grid.querySelectorAll('img[loading="eager"]'))).toHaveLength(5);
-    expect(Array.from(grid.querySelectorAll('img[loading="lazy"]'))).toHaveLength(15);
+    expect(grid.querySelectorAll('img[loading="eager"]')).toHaveLength(1);
+    expect(grid.querySelectorAll('img[loading="lazy"]')).toHaveLength(19);
+  });
+
+  it("shows the same quotes in the hero picker and carries the chosen question into chat", async () => {
+    vi.stubGlobal("innerWidth", 1280);
+    await renderPage(`/heroes?q=${question.id}`);
+
+    const section = await screen.findByRole("region", { name: "На пейката" });
+    expect(screen.getByTestId("carried-question")).toHaveTextContent(question.text);
+    const links = within(section).getAllByRole("link");
+    expect(links).toHaveLength(20);
+    for (const [index, hero] of activeCharacters.entries()) {
+      expect(links[index]).toHaveAttribute("href", `/chat/${hero.id}?q=${question.id}`);
+      expect(links[index]?.querySelector("blockquote")).toHaveTextContent(`„${hero.caption}“`);
+    }
+    expect(section.querySelectorAll('img[loading="eager"]')).toHaveLength(4);
   });
 });
