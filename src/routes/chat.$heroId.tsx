@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { MessageCirclePlus, Share2, Users } from "lucide-react";
+import { ArrowLeft, MessageCirclePlus, Share2, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
@@ -44,6 +44,7 @@ function Chat() {
             Избери друг герой
           </Link>
         </EmptyState>
+        <HelpLine className="mt-8" />
       </AppShell>
     );
   }
@@ -126,7 +127,7 @@ function Conversation({
           to="/chat/$heroId"
           params={{ heroId: hero.id }}
           search={{}}
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-on-backdrop underline underline-offset-4"
         >
           Смени въпроса
         </Link>
@@ -156,6 +157,17 @@ function Conversation({
                 <Link to="/chat/$heroId" params={{ heroId: hero.id }} search={{}}>
                   <MessageCirclePlus aria-hidden="true" />
                   Нов въпрос
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="touch"
+                variant="secondary"
+                className="col-span-2 bg-background shadow-row hover:bg-cream-deep"
+              >
+                <Link to="/home" search={{}}>
+                  <ArrowLeft aria-hidden="true" />
+                  Обратно към пейката
                 </Link>
               </Button>
             </div>

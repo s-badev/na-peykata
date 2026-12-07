@@ -17,7 +17,7 @@ describe("ChatHeader", () => {
     expect(banner).toHaveClass("aspect-[10/9]");
     expect(portrait).toHaveClass("object-cover", "object-[var(--focus-x)_0%]");
     expect(portrait).toHaveStyle({ "--focus-x": `${hero.focusX}%` });
-    expect(scrim).toHaveClass("bottom-0", "h-[26%]");
+    expect(scrim).toHaveClass("bottom-0", "h-1/4");
     expect(screen.getByRole("heading", { name: hero.name, level: compact ? 2 : 1 })).toBeVisible();
     expect(screen.getByText(hero.role)).toBeVisible();
   });

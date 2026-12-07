@@ -22,7 +22,7 @@ export function ChatHeader({ hero, compact = false }: { hero: Character; compact
         className="absolute inset-0 size-full object-cover object-[var(--focus-x)_0%]"
         style={{ "--focus-x": `${hero.focusX ?? 50}%` } as CSSProperties}
       />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[26%] scrim-plum" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 scrim-plum" />
       <div className="absolute inset-x-0 bottom-0 px-4 pb-3 text-on-photo">
         <AccentLine hero={hero} className="mb-1.5" />
         <Title className={cn("font-display leading-none", compact ? "text-2xl" : "text-[30px]")}>
