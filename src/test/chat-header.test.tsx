@@ -18,6 +18,13 @@ describe("ChatHeader", () => {
     expect(portrait).toHaveClass("object-cover", "object-[var(--focus-x)_0%]");
     expect(portrait).toHaveStyle({ "--focus-x": `${hero.focusX}%` });
     expect(scrim).toHaveClass("bottom-0", "h-1/4");
+    if (compact) {
+      expect(portrait).not.toHaveClass("lg:object-contain");
+    } else {
+      expect(banner).toHaveClass("lg:h-[min(420px,52vh)]");
+      expect(portrait).toHaveClass("lg:object-contain", "lg:object-center");
+      expect(banner.querySelector(".blur-xl")).toHaveStyle({ backgroundImage: `url("${hero.portrait}")` });
+    }
     expect(screen.getByRole("heading", { name: hero.name, level: compact ? 2 : 1 })).toBeVisible();
     expect(screen.getByText(hero.role)).toBeVisible();
   });

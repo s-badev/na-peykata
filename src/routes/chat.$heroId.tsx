@@ -3,6 +3,7 @@ import { ArrowLeft, MessageCirclePlus, Share2, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
+import { BenchLink } from "@/components/BenchLink";
 import { ChatHeader, PhraseBubble, QuestionBubble, ReplyBubble, TypingIndicator } from "@/components/chat";
 import { HelpLine } from "@/components/HelpLine";
 import { QuestionPicker } from "@/components/QuestionPicker";
@@ -67,9 +68,10 @@ function Chat() {
         ) : (
           <>
             <PhraseBubble text={hero.phrase} />
-            <SectionTitle className="mt-10" title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
+            <SectionTitle className="mt-10 lg:mt-5" title="Избери въпрос" sub="Каквото и да те мъчи, все някой го е питал." />
             <QuestionPicker
               questions={questions.data}
+              resultsAboveCategories
               onSelect={(question) =>
                 void navigate({ to: "/chat/$heroId", params: { heroId: hero.id }, search: { q: question.id } })
               }
@@ -165,10 +167,10 @@ function Conversation({
                 variant="secondary"
                 className="col-span-2 bg-background shadow-row hover:bg-cream-deep"
               >
-                <Link to="/home" search={{}}>
+                <BenchLink>
                   <ArrowLeft aria-hidden="true" />
                   Обратно към пейката
-                </Link>
+                </BenchLink>
               </Button>
             </div>
           </div>

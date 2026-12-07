@@ -17,10 +17,12 @@ import { EmptyState } from "./states";
 export function QuestionPicker({
   questions,
   selectedId,
+  resultsAboveCategories = false,
   onSelect,
 }: {
   questions: Question[];
   selectedId?: string | undefined;
+  resultsAboveCategories?: boolean;
   onSelect: (question: Question) => void;
 }) {
   const [category, setCategory] = useState<string | null>(null);
@@ -30,7 +32,7 @@ export function QuestionPicker({
   const searching = search.trim() !== "";
 
   return (
-    <section aria-label="Избор на въпрос" className="space-y-4">
+    <section aria-label="Избор на въпрос" className="flex flex-col gap-4">
       <div className="relative">
         <Search
           className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
@@ -47,7 +49,14 @@ export function QuestionPicker({
         />
       </div>
 
-      <div role="group" aria-label="Категории" className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+      <div
+        role="group"
+        aria-label="Категории"
+        className={cn(
+          "grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6",
+          resultsAboveCategories && "lg:order-last",
+        )}
+      >
         {categories.map(({ id, chip, icon: Icon, dot }) => {
           const active = category === id;
           return (

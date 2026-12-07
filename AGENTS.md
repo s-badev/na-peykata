@@ -47,7 +47,8 @@ use the editor.
 - Animations are `--animate-*` tokens with their keyframes in `src/styles.css`; one global `prefers-reduced-motion` rule there switches all of them off, so never animate with inline styles or JS timers that ignore it.
 - Text on a portrait sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge. Gradients are used for that scrim, `fade-cream` and the fixed backdrop overlay.
 - The page background is the single fixed `app-backdrop` element in `RootShell` (`src/routes/__root.tsx`), using the panelka picture with a warm dark overlay. Use `text-on-backdrop` for text directly over it and the regular text colours on cream cards.
-- `font-brand` (Lobster) is for Home's `BrandTitle` and duty hero heading. `BenchStrip` renders below the daily question and dice.
+- Use `font-display` (Alegreya) for headings and hero names, `font-quote` (Lora italic) for quotes and sublines, and `font-sans` (Sofia Sans) for UI text. `BenchStrip` renders below the daily question and dice.
+- The sticky inner navigation and the answer action share `BenchLink`; it returns to the earlier Home history entry when there is one. TanStack Router restores the page scroll and the element marked `home-bench-strip`.
 - Which questions the picker lists is `visibleQuestions()` in `src/lib/pick.ts` (closed by default, one open category, search across all); category chips come only from `src/data/categories.ts`, with no "all" chip.
 - Hero lists never scroll sideways below 1024 px (grid: 2 columns, 3 from 640 px); only the Home strip becomes one sideways-scrolling row from 1024 px.
 - An entrance animation goes on a wrapper, never on the element that scales on hover: the animation's transform would cancel the hover.

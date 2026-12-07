@@ -6,26 +6,41 @@ import { cn } from "@/lib/utils";
 import { AccentLine } from "./HeroPortrait";
 
 /**
- * The top-aligned portrait keeps the whole head in frame. The plum scrim sits behind the name
- * and role at the bottom, below the face.
+ * The top-aligned crop keeps the head in frame on small screens. In a wide chat the entire
+ * portrait sits over a blurred copy, with the name and role on the lower scrim.
  */
 export function ChatHeader({ hero, compact = false }: { hero: Character; compact?: boolean }) {
   const Title = compact ? "h2" : "h1";
   return (
-    <header className="chat-banner relative mx-auto aspect-[10/9] w-full overflow-hidden rounded-3xl bg-secondary shadow-soft md:max-w-[560px]">
+    <header
+      className={cn(
+        "chat-banner relative mx-auto aspect-[10/9] w-full overflow-hidden rounded-3xl bg-secondary shadow-soft md:max-w-[560px]",
+        !compact && "lg:aspect-auto lg:h-[min(420px,52vh)] lg:max-w-none",
+      )}
+    >
+      {!compact ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden scale-110 bg-cover bg-center blur-xl lg:block"
+          style={{ backgroundImage: `url("${hero.portrait}")` }}
+        />
+      ) : null}
       <img
         src={hero.portrait}
         alt={hero.alt}
         width={PORTRAIT_SIZE}
         height={PORTRAIT_SIZE}
         fetchPriority={compact ? "auto" : "high"}
-        className="absolute inset-0 size-full object-cover object-[var(--focus-x)_0%]"
+        className={cn(
+          "absolute inset-0 size-full object-cover object-[var(--focus-x)_0%]",
+          !compact && "lg:object-contain lg:object-center",
+        )}
         style={{ "--focus-x": `${hero.focusX ?? 50}%` } as CSSProperties}
       />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 scrim-plum" />
       <div className="absolute inset-x-0 bottom-0 px-4 pb-3 text-on-photo">
         <AccentLine hero={hero} className="mb-1.5" />
-        <Title className={cn("font-display leading-none", compact ? "text-2xl" : "text-[30px]")}>
+        <Title className={cn("font-display font-bold leading-none", compact ? "text-2xl" : "text-[30px]")}>
           {hero.name}
         </Title>
         <p className="mt-1 text-[11px] font-semibold uppercase leading-[1.3] tracking-wider">
