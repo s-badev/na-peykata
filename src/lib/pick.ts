@@ -12,21 +12,12 @@ export function daysSinceStart(date: Date): number {
   return Math.round((today - START) / DAY_MS);
 }
 
-function pickByDate<T>(items: readonly T[], date: Date): T | null {
-  const count = items.length;
-  if (count === 0) return null;
-  const index = ((daysSinceStart(date) % count) + count) % count;
-  return items[index] ?? null;
-}
-
 /** "Въпрос на деня": (days since 2026-01-01) % number of active questions, in their set order. */
 export function questionOfTheDay<T>(activeQuestions: readonly T[], date: Date): T | null {
-  return pickByDate(activeQuestions, date);
-}
-
-/** One active hero per local calendar day, in roster order. */
-export function dutyHeroOfTheDay<T>(activeHeroes: readonly T[], date: Date): T | null {
-  return pickByDate(activeHeroes, date);
+  const count = activeQuestions.length;
+  if (count === 0) return null;
+  const index = ((daysSinceStart(date) % count) + count) % count;
+  return activeQuestions[index] ?? null;
 }
 
 /** Uniform among the eligible heroes, skipping the previous one whenever possible. */

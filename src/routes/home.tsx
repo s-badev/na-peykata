@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { activeCharacters, characters } from "@/data/characters";
 import { useQuestions } from "@/hooks/use-content";
 import { rise } from "@/lib/motion";
-import { dutyHeroOfTheDay, questionOfTheDay, rollDice } from "@/lib/pick";
+import { questionOfTheDay, rollDice } from "@/lib/pick";
 import { cn } from "@/lib/utils";
 import { validateQuestionSearch } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
@@ -147,7 +147,6 @@ function HomeContent({
   const [rolling, setRolling] = useState(false);
   const [today, setToday] = useState(() => new Date());
   const daily = questionOfTheDay(questions, today);
-  const dutyHero = dutyHeroOfTheDay(activeCharacters, today);
   const selected = questions.find((question) => question.id === selectedId);
 
   useEffect(() => {
@@ -241,7 +240,7 @@ function HomeContent({
         />
       </div>
 
-      {dutyHero ? <DutyHero hero={dutyHero} question={daily} /> : null}
+      <DutyHero question={daily} />
 
       {selected ? (
         <div

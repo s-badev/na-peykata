@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import { activeCharacters, characters } from "@/data/characters";
-import { daysSinceStart, dutyHeroOfTheDay, pickHeroes, pickVariant, questionOfTheDay, rollDice } from "@/lib/pick";
+import { DUTY_HERO_POOL } from "@/data/settings";
+import {
+  daysSinceStart,
+  pickDutyHero,
+  pickHeroes,
+  pickVariant,
+  questionOfTheDay,
+  rollDice,
+} from "@/lib/pick";
 
 const questions = Array.from({ length: 12 }, (_, i) => `q${i}`);
 
@@ -22,21 +30,60 @@ describe("Въпрос на деня", () => {
 });
 
 describe("Дежурният на пейката", () => {
-  it("keeps the same hero throughout the local calendar day", () => {
-    const morning = dutyHeroOfTheDay(activeCharacters, new Date(2026, 11, 31, 0, 1));
-    const evening = dutyHeroOfTheDay(activeCharacters, new Date(2026, 11, 31, 23, 59));
-    expect(morning).not.toBeNull();
-    expect(evening).toBe(morning);
+  it("has exactly the ten requested ids and none of the excluded heroes", () => {
+    expect(DUTY_HERO_POOL).toEqual([
+      "baba-gica",
+      "lelya-penka",
+      "bay-mitko",
+      "profesora",
+      "bay-stoyan",
+      "dyado-radi",
+      "bay-kolyo",
+      "dyado-lyubo",
+      "bay-dancho",
+      "gosho",
+    ]);
+    expect(new Set(DUTY_HERO_POOL).size).toBe(10);
+    const excluded = [
+      "bate-zhoro",
+      "niki",
+      "mimi",
+      "gospozha-vera",
+      "lelya-vili",
+      "desi",
+      "krasi",
+      "sestra-tanya",
+      "chefo",
+      "deni",
+    ];
+    for (const id of excluded) expect(DUTY_HERO_POOL).not.toContain(id);
   });
 
-  it("cycles through the active roster, including across New Year", () => {
-    const roster = [...activeCharacters, { ...activeCharacters[0], id: "next-hero" }];
-    const rotation = Array.from({ length: roster.length }, (_, index) =>
-      dutyHeroOfTheDay(roster, new Date(2026, 11, 25 + index)),
-    );
-    expect(new Set(rotation)).toEqual(new Set(roster));
-    expect(dutyHeroOfTheDay(roster, new Date(2026, 11, 25 + roster.length))).toBe(rotation[0]);
-    expect(dutyHeroOfTheDay([], new Date(2026, 11, 25))).toBeNull();
+  it("contains only active characters in the roster", () => {
+    for (const id of DUTY_HERO_POOL)
+      expect(activeCharacters.some((hero) => hero.id === id)).toBe(true);
+  });
+
+  it("uses the entire pool when there is no previous hero", () => {
+    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0)).toBe("baba-gica");
+    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0.5)).toBe("dyado-radi");
+    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0.999)).toBe("gosho");
+    expect(pickDutyHero(DUTY_HERO_POOL, "deni", () => 0)).toBe("baba-gica");
+  });
+
+  it("gives each remaining hero a slot and excludes the previous one", () => {
+    for (const lastId of DUTY_HERO_POOL) {
+      const eligible = DUTY_HERO_POOL.filter((id) => id !== lastId);
+      const picked = eligible.map((_, index) =>
+        pickDutyHero(DUTY_HERO_POOL, lastId, () => (index + 0.5) / eligible.length),
+      );
+      expect(picked).toEqual(eligible);
+    }
+  });
+
+  it("handles an empty pool and permits the only hero in a one-member pool", () => {
+    expect(pickDutyHero([], null)).toBeNull();
+    expect(pickDutyHero(["gosho"], "gosho")).toBe("gosho");
   });
 });
 

@@ -36,7 +36,7 @@ use the editor.
 - The 18+ gate is central: `AgeGuard` in `src/routes/__root.tsx` uses `requiresAgeGate()` from `src/lib/age-gate.ts`. The router can show its 404 before age confirmation.
 - Only question, hero and answer ids go in URL search params (`src/lib/search.ts`); text a visitor types stays in component state.
 - Hero grid and strip links open the chat picker unless `/heroes` carries `q` and shows its "Питаш" note (`carriedQuestion`, `heroChatSearch()` in `src/lib/search.ts`). Home keeps its selection in component state and strips `q` from its own address. The dice and the duty hero's "Попитай" action open a specific question in chat.
-- Picking rules (question and duty hero of the day, dice, council heroes, variants) are pure functions in `src/lib/pick.ts` with tests in `src/test/pick.test.ts`. Home uses the same local date for the question and duty hero.
+- Picking rules (question of the day, duty hero, dice, council heroes, variants) are pure functions in `src/lib/pick.ts`. The daily question uses the local date. The duty hero uses `DUTY_HERO_POOL` in `src/data/settings.ts` and keeps the hero and quote roll in `src/lib/duty-hero.ts` across client navigation.
 - The share image is drawn on a canvas in `src/lib/share-image.ts`; no image library, because new dependencies are not allowed.
 - Hero accent colours are `--hero-<id>` tokens in `src/styles.css`, used only for the thin accent line and vote bars, never for shadows or borders, because the owner wants one calm look; `frameColor` hex in `src/data/characters.ts` mirrors them for the canvas only.
 - Every card uses the one `shadow-soft` (hover step `shadow-lift`, list rows `shadow-row`); hover on cream surfaces is `bg-cream-deep`, never white.
