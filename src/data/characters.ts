@@ -15,6 +15,8 @@ export interface Character {
   active: boolean;
   /** Horizontal centre of the face in the portrait (percent), for cards narrower than the square; 50 when absent. */
   focusX?: number;
+  /** Vertical object position for cropped hero cards (percent); 18 when absent. */
+  focusY?: number;
   /** Where the hero's head is in the bench scene (percent from the left) and what they call out there; absent for heroes who are not in that picture. */
   bench?: { x: number; lines: string[] };
 }
@@ -25,7 +27,7 @@ export const BENCH_SCENE = {
   src: "/characters/peykata-scene.webp",
   width: 1600,
   height: 900,
-  alt: "Петимата герои на пейката пред блока по залез: Баба Гица, Леля Пенка, Бате Жоро, Бай Митко и Ники",
+  alt: "Герои на пейката пред блока по залез: Баба Гица, Леля Пенка, Бате Жоро, Бай Митко и още един приятел",
 };
 
 export const characters: Character[] = [
@@ -84,17 +86,18 @@ export const characters: Character[] = [
     bench: { x: 72, lines: ["Знаеш ли кого возих вчера?", "Съсипаха я тая държава."] },
   },
   {
-    id: "niki",
-    name: "Ники",
-    role: "Приятелят",
-    age: 30,
-    frameColor: "#24406B",
-    portrait: "/characters/niki.webp",
-    alt: "Ники, приятелят, със слушалки на врата и чаша кафе",
-    phrase: "Айде бе, кажи какво стана.",
-    caption: "Винаги има време за една бира.",
+    id: "bobi",
+    name: "Боби",
+    role: "Женкарят",
+    age: 37,
+    frameColor: "#8C2946",
+    portrait: "/characters/bobi.webp",
+    alt: "Боби, женкарят, с руса коса, лека брада и усмивка, в черна риза на кожен диван в бар, с чаша до себе си",
+    phrase: "Химията или я има, или я няма.",
+    caption: "Разбира от жените. Поне така твърди.",
+    focusX: 40,
+    focusY: 0,
     active: true,
-    bench: { x: 88, lines: ["Айде бе, брат.", "Излизаме на по бира."] },
   },
   {
     id: "profesora",
@@ -105,7 +108,7 @@ export const characters: Character[] = [
     portrait: "/characters/profesora.webp",
     alt: "Професора, философът от кръчмата, с вдигнат пръст и книга в ръка",
     phrase: "Хм. Въпросът е друг.",
-    caption: "Решава проблемите на света до третата маса.",
+    caption: "Решава проблемите на света до третата чашка.",
     active: true,
   },
   {
@@ -141,7 +144,7 @@ export const characters: Character[] = [
     portrait: "/characters/dyado-radi.webp",
     alt: "Дядо Ради, дядото с ракията, с каскет и шарена жилетка под асмата, с чашка в ръка и кученце до него",
     phrase: "Седни, чедо, налей си.",
-    caption: "Лекува с асма и ракия.",
+    caption: "Лекува с луканка и ракия.",
     active: true,
   },
   {
@@ -196,29 +199,31 @@ export const characters: Character[] = [
     active: true,
   },
   {
-    id: "krasi",
-    name: "Краси",
-    role: "Романтикът с китарата",
-    age: 38,
-    frameColor: "#B7791F",
-    portrait: "/characters/krasi.webp",
-    alt: "Краси с шал, тефтер и роза, до китара на пейката",
-    phrase: "Чакай, за това имам една песен.",
-    caption: "Има акорд и за разбити сърца.",
-    focusX: 46,
+    id: "yavor",
+    name: "Явор",
+    role: "Писателят",
+    age: 46,
+    frameColor: "#41476D",
+    portrait: "/characters/yavor.webp",
+    alt: "Явор, писателят, с къдрава сива коса и брада, с писалка и тефтер, в кабинет с книги и пишеща машина",
+    phrase: "Ако това беше мой роман…",
+    caption: "Всеки човек е недописана история.",
+    focusX: 47,
+    focusY: 0,
     active: true,
   },
   {
-    id: "sestra-tanya",
-    name: "Сестра Таня",
-    role: "Сестрата от поликлиниката",
-    age: 49,
-    frameColor: "#0F766E",
-    portrait: "/characters/sestra-tanya.webp",
-    alt: "Сестра Таня със зелени очила, стетоскоп и папка в поликлиниката",
-    phrase: "Седни и ми кажи как си.",
-    caption: "Помни имената и без картона.",
-    focusX: 50,
+    id: "mito",
+    name: "Мито",
+    role: "Левскарят",
+    age: 41,
+    frameColor: "#0055B8",
+    portrait: "/characters/mito.webp",
+    alt: "Мито, левскарят, със синьо-бял шал и анцуг на пейка пред блок, при топла есенна светлина",
+    phrase: "Само Левски! А сега кажи проблема.",
+    caption: "Отборът е един. Другото е подробности.",
+    focusX: 43,
+    focusY: 0,
     active: true,
   },
   {
@@ -256,7 +261,7 @@ export const characters: Character[] = [
     portrait: "/characters/dyado-lyubo.webp",
     alt: "Дядо Любо с очила и стара черно-бяла снимка в ръка",
     phrase: "Я да ти покажа една снимка.",
-    caption: "Помни кой стои зад апарата.",
+    caption: "Помни всичко преди 1989.",
     focusX: 47,
     active: true,
   },

@@ -35,7 +35,7 @@ describe("device id", () => {
 
 describe("18+ gate", () => {
   it("covers the content routes and leaves Welcome open", () => {
-    for (const path of ["/home", "/heroes", "/chat/niki", "/council", "/share", "/home/"]) {
+    for (const path of ["/home", "/heroes", "/chat/bobi", "/council", "/share", "/home/"]) {
       expect(requiresAgeGate(path)).toBe(true);
     }
     expect(requiresAgeGate("/")).toBe(false);
