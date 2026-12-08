@@ -105,7 +105,7 @@ export const characters: Character[] = [
     portrait: "/characters/profesora.webp",
     alt: "Професора, философът от кръчмата, с вдигнат пръст и книга в ръка",
     phrase: "Хм. Въпросът е друг.",
-    caption: "Решава проблемите на света до третата маса.",
+    caption: "Решава проблемите на света до третата чашка.",
     active: true,
   },
   {
@@ -141,7 +141,7 @@ export const characters: Character[] = [
     portrait: "/characters/dyado-radi.webp",
     alt: "Дядо Ради, дядото с ракията, с каскет и шарена жилетка под асмата, с чашка в ръка и кученце до него",
     phrase: "Седни, чедо, налей си.",
-    caption: "Лекува с асма и ракия.",
+    caption: "Лекува с луканка и ракия.",
     active: true,
   },
   {
@@ -256,7 +256,7 @@ export const characters: Character[] = [
     portrait: "/characters/dyado-lyubo.webp",
     alt: "Дядо Любо с очила и стара черно-бяла снимка в ръка",
     phrase: "Я да ти покажа една снимка.",
-    caption: "Помни кой стои зад апарата.",
+    caption: "Помни всичко преди 1989.",
     focusX: 47,
     active: true,
   },
