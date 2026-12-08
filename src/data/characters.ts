@@ -130,6 +130,7 @@ export const characters: Character[] = [
     phrase: "Дай ми пет минути.",
     caption: "Оправя всичко с една отвертка.",
     active: true,
+    bench: { lines: ["Дай ми пет минути.", "Ключът не е този, подай другия."] },
   },
   {
     id: "dyado-radi",
@@ -169,6 +170,7 @@ export const characters: Character[] = [
     caption: "Всичко в блока минава през бележника му.",
     focusX: 42,
     active: true,
+    bench: { lines: ["Записвам си.", "Таксата за входа не се плаща сама."] },
   },
   {
     id: "lelya-vili",
@@ -238,6 +240,7 @@ export const characters: Character[] = [
     caption: "Има оферта дори за лош ден.",
     focusX: 47,
     active: true,
+    bench: { lines: ["Ела, ще се разберем.", "За теб — специална цена."] },
   },
   {
     id: "bay-dancho",
@@ -265,6 +268,7 @@ export const characters: Character[] = [
     caption: "Помни всичко преди 1989.",
     focusX: 47,
     active: true,
+    bench: { lines: ["Я да ти покажа една снимка.", "Тогава беше друго, чедо."] },
   },
   {
     id: "chefo",
