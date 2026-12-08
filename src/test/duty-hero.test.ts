@@ -7,9 +7,10 @@ import { pickDutyThought, pickVariant } from "@/lib/pick";
 describe("Duty thoughts", () => {
   it("provides three unique, complete thoughts for each duty hero", () => {
     expect(Object.keys(DUTY_THOUGHTS).sort()).toEqual([...DUTY_HERO_POOL].sort());
+    for (const heroId of DUTY_HERO_POOL) expect(DUTY_THOUGHTS[heroId]).toHaveLength(3);
     const allThoughts = Object.values(DUTY_THOUGHTS).flat();
-    expect(allThoughts).toHaveLength(30);
-    expect(new Set(allThoughts).size).toBe(30);
+    expect(allThoughts).toHaveLength(60);
+    expect(new Set(allThoughts).size).toBe(60);
     for (const thought of allThoughts) {
       expect(thought.length).toBeGreaterThanOrEqual(100);
       expect(thought.length).toBeLessThanOrEqual(180);
@@ -72,7 +73,7 @@ describe("Duty hero for the life of a page", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.999);
     const { getDutyHeroForPage } = await import("@/lib/duty-hero");
     const first = getDutyHeroForPage();
-    expect(first?.hero.id).toBe("gosho");
+    expect(first?.hero.id).toBe("deni");
     expect(getDutyHeroForPage()).toBe(first);
   });
 

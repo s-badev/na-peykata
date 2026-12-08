@@ -42,7 +42,7 @@ describe("Въпрос към пейката", () => {
 });
 
 describe("Дежурният на пейката", () => {
-  it("has exactly the ten requested ids and none of the excluded heroes", () => {
+  it("has the twenty duty heroes in the requested order", () => {
     expect(DUTY_HERO_POOL).toEqual([
       "baba-gica",
       "lelya-penka",
@@ -54,9 +54,6 @@ describe("Дежурният на пейката", () => {
       "dyado-lyubo",
       "bay-dancho",
       "gosho",
-    ]);
-    expect(new Set(DUTY_HERO_POOL).size).toBe(10);
-    const excluded = [
       "bate-zhoro",
       "bobi",
       "mimi",
@@ -67,19 +64,21 @@ describe("Дежурният на пейката", () => {
       "mito",
       "chefo",
       "deni",
-    ];
-    for (const id of excluded) expect(DUTY_HERO_POOL).not.toContain(id);
+    ]);
+    expect(new Set(DUTY_HERO_POOL).size).toBe(20);
+    for (const retiredId of ["niki", "krasi", "sestra-tanya"]) {
+      expect(DUTY_HERO_POOL).not.toContain(retiredId);
+    }
   });
 
-  it("contains only active characters in the roster", () => {
-    for (const id of DUTY_HERO_POOL)
-      expect(activeCharacters.some((hero) => hero.id === id)).toBe(true);
+  it("contains every active character and no other character", () => {
+    expect(new Set(DUTY_HERO_POOL)).toEqual(new Set(activeCharacters.map(({ id }) => id)));
   });
 
   it("uses the entire pool when there is no previous hero", () => {
     expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0)).toBe("baba-gica");
-    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0.5)).toBe("dyado-radi");
-    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0.999)).toBe("gosho");
+    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0.5)).toBe("bate-zhoro");
+    expect(pickDutyHero(DUTY_HERO_POOL, null, () => 0.999)).toBe("deni");
     expect(pickDutyHero(DUTY_HERO_POOL, "deni", () => 0)).toBe("baba-gica");
   });
 
