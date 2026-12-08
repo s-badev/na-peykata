@@ -81,6 +81,54 @@ export const benchScenes = [
       { id: "baba-gica", x: 83.1 },
     ],
   },
+  {
+    id: "bench-7",
+    src: "/scenes/bench-7.webp",
+    width: 1600,
+    height: 900,
+    heroes: [
+      { id: "bay-mitko", x: 15.8 },
+      { id: "mito", x: 34.8 },
+      { id: "gosho", x: 56.6 },
+      { id: "bay-stoyan", x: 80.5 },
+    ],
+  },
+  {
+    id: "bench-8",
+    src: "/scenes/bench-8.webp",
+    width: 1600,
+    height: 900,
+    heroes: [
+      { id: "dyado-lyubo", x: 13.8 },
+      { id: "bay-kolyo", x: 35.0 },
+      { id: "lelya-penka", x: 60.8 },
+      { id: "baba-gica", x: 83.0 },
+    ],
+  },
+  {
+    id: "bench-9",
+    src: "/scenes/bench-9.webp",
+    width: 1600,
+    height: 900,
+    heroes: [
+      { id: "gosho", x: 13.6 },
+      { id: "dyado-lyubo", x: 35.4 },
+      { id: "lelya-penka", x: 62.0 },
+      { id: "baba-gica", x: 83.5 },
+    ],
+  },
+  {
+    id: "bench-10",
+    src: "/scenes/bench-10.webp",
+    width: 1600,
+    height: 900,
+    heroes: [
+      { id: "bobi", x: 16.2 },
+      { id: "mimi", x: 37.5 },
+      { id: "gospozha-vera", x: 59.0 },
+      { id: "deni", x: 81.3 },
+    ],
+  },
 ] as const satisfies readonly BenchSceneData[];
 
 const formatNames = new Intl.ListFormat("bg", { type: "conjunction" });

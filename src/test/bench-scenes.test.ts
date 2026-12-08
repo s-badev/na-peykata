@@ -22,10 +22,9 @@ function webpDimensions(bytes: Buffer): [number, number] {
 }
 
 describe("Welcome bench scenes", () => {
-  it("has six distinct 1600×900 WebP illustrations", () => {
-    expect(benchScenes.map(({ id }) => id)).toEqual([
-      "bench-1", "bench-2", "bench-3", "bench-4", "bench-5", "bench-6",
-    ]);
+  it("has ten distinct 1600×900 WebP illustrations", () => {
+    const expectedIds = Array.from({ length: 10 }, (_, index) => `bench-${index + 1}`);
+    expect(benchScenes.map(({ id }) => id)).toEqual(expectedIds);
     for (const scene of benchScenes) {
       expect(scene.src).toBe(`/scenes/${scene.id}.webp`);
       expect([scene.width, scene.height]).toEqual([1600, 900]);
@@ -65,19 +64,20 @@ describe("Welcome bench scenes", () => {
   it("skips the preceding scene across 200 consecutive random draws", () => {
     let last = 0;
     for (let i = 0; i < 200; i++) {
-      const next = pickBenchScene(6, last);
+      const next = pickBenchScene(benchScenes.length, last);
       expect(next).not.toBe(last);
       expect(next).toBeGreaterThanOrEqual(0);
-      expect(next).toBeLessThan(6);
+      expect(next).toBeLessThan(benchScenes.length);
       last = next!;
     }
   });
 
   it("gives every eligible index a slot and handles empty or single-scene lists", () => {
-    expect([0, 1, 2, 3, 4].map((i) => pickBenchScene(6, 2, () => (i + 0.5) / 5))).toEqual([
-      0, 1, 3, 4, 5,
-    ]);
-    expect(pickBenchScene(6, 9, () => 0.999)).toBe(5);
+    const count = benchScenes.length;
+    const eligible = [0, 1, 3, 4, 5, 6, 7, 8, 9];
+    expect(eligible.map((_, i) => pickBenchScene(count, 2, () => (i + 0.5) / eligible.length)))
+      .toEqual(eligible);
+    expect(pickBenchScene(count, count, () => 0.999)).toBe(9);
     expect(pickBenchScene(1, 0)).toBe(0);
     expect(pickBenchScene(0, null)).toBeNull();
   });
@@ -94,17 +94,18 @@ describe("Bench scene for the life of a page", () => {
     vi.unstubAllGlobals();
   });
 
-  it("keeps the selection across mounts and reads the last index on reload", async () => {
-    const random = vi.spyOn(Math, "random").mockReturnValue(0);
+  it("keeps the selection across mounts and reads both original and new scene indices", async () => {
+    localStorage.setItem("kvartal_last_bench_scene", "5");
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.999);
     const { getBenchSceneForPage } = await import("@/lib/bench-scene");
     const scene = getBenchSceneForPage();
-    expect(scene?.id).toBe("bench-1");
+    expect(scene?.id).toBe("bench-10");
     expect(getBenchSceneForPage()).toBe(scene);
     expect(random).toHaveBeenCalledTimes(1);
 
     vi.resetModules();
     const reloaded = await import("@/lib/bench-scene");
-    expect(reloaded.getBenchSceneForPage()?.id).toBe("bench-2");
+    expect(reloaded.getBenchSceneForPage()?.id).toBe("bench-9");
   });
 
   it("draws once and keeps the scene without access to local storage", async () => {
