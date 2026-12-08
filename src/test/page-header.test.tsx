@@ -6,14 +6,15 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { activeCharacters, getCharacter } from "@/data/characters";
 import { APP_NAME } from "@/data/texts";
+import * as content from "@/lib/content";
 import type { Answer } from "@/lib/content";
 import * as dutyHero from "@/lib/duty-hero";
-import { validateQuestionSearch } from "@/lib/search";
+import { validateChatSearch, validateQuestionSearch } from "@/lib/search";
 import { Route as ChatRoute } from "@/routes/chat.$heroId";
 import { Route as HeroesRoute } from "@/routes/heroes";
 import { Route as HomeRoute } from "@/routes/home";
@@ -30,7 +31,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderPage(path: string, answers: Answer[] = []) {
+async function renderPage(path: string, answers: Answer[] | null = []) {
   const Home = HomeRoute.options.component;
   const Chat = ChatRoute.options.component;
   const Heroes = HeroesRoute.options.component;
@@ -39,7 +40,7 @@ async function renderPage(path: string, answers: Answer[] = []) {
   const root = createRootRoute();
   const routeTree = root.addChildren([
     createRoute({ getParentRoute: () => root, path: "/home", component: Home }),
-    createRoute({ getParentRoute: () => root, path: "/chat/$heroId", component: Chat }),
+    createRoute({ getParentRoute: () => root, path: "/chat/$heroId", component: Chat, validateSearch: validateChatSearch }),
     createRoute({
       getParentRoute: () => root,
       path: "/heroes",
@@ -47,9 +48,9 @@ async function renderPage(path: string, answers: Answer[] = []) {
       validateSearch: validateQuestionSearch,
     }),
   ]);
-  const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
+  const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
   queryClient.setQueryData(["questions"], [question]);
-  queryClient.setQueryData(["answers", question.id], answers);
+  if (answers) queryClient.setQueryData(["answers", question.id], answers);
   queryClient.setQueryData(["leaderboard"], []);
   const router = createRouter({
     routeTree,
@@ -100,7 +101,7 @@ describe("Hero cards", () => {
     const links = within(grid).getAllByRole("link");
     expect(links).toHaveLength(20);
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
-      activeCharacters.map(({ id }) => `/chat/${id}`),
+      activeCharacters.map(({ id }) => `/chat/${id}?q=${question.id}`),
     );
     expect(links.map((link) => within(link).getByRole("heading").textContent)).toEqual(
       activeCharacters.map(({ name }) => name),
@@ -135,6 +136,101 @@ describe("Hero cards", () => {
       expect(links[index]?.querySelector("blockquote")).toHaveTextContent(`„${hero.caption}“`);
     }
     expect(section.querySelectorAll('img[loading="eager"]')).toHaveLength(4);
+  });
+});
+
+describe("Bench question trio", () => {
+  const candidates = activeCharacters.slice(0, 7);
+  const answers: Answer[] = candidates.map(({ id, name }, index) => ({
+    id: index + 1,
+    questionId: question.id,
+    heroId: id,
+    variant: 1,
+    reply: `Отговор от ${name}.`,
+    quote: `Реплика от ${name}.`,
+  }));
+  const panel = () => screen.getByRole("region", { name: "Три отговора от квартала" });
+  const trigger = () => screen.getByRole("button", { name: /Виж какво казват трима от квартала/ });
+  const names = () => within(panel()).getAllByRole("heading", { level: 3 }).map((node) => node.textContent);
+
+  it("draws a new trio on open and refresh, and closes or restores focus from the panel", async () => {
+    await renderPage("/home", answers);
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+    trigger().focus();
+    fireEvent.click(trigger());
+    expect(trigger()).toHaveFocus();
+    expect(trigger()).toHaveAttribute("aria-controls", panel().id);
+    expect(trigger()).toHaveAttribute("aria-expanded", "true");
+    expect(panel()).toHaveAttribute("aria-live", "polite");
+
+    const first = names();
+    expect(new Set(first).size).toBe(3);
+    for (const card of within(panel()).getAllByRole("article")) {
+      const name = within(card).getByRole("heading").textContent;
+      const answer = answers.find((item) => item.reply === `Отговор от ${name}.`);
+      expect(within(card).getByTestId("reply")).toHaveTextContent(answer!.reply);
+      expect(within(card).getByRole("link", { name: `Питай ${name}` })).toHaveAttribute(
+        "href", `/chat/${answer!.heroId}?q=${question.id}&a=${answer!.id}`,
+      );
+    }
+
+    fireEvent.click(within(panel()).getByRole("button", { name: "Нови трима" }));
+    const second = names();
+    expect(second).toHaveLength(3);
+    expect(second.every((name) => !first.includes(name))).toBe(true);
+
+    const close = within(panel()).getByRole("button", { name: "Затвори" });
+    close.focus();
+    fireEvent.click(close);
+    expect(trigger()).toHaveFocus();
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(trigger());
+    expect(names().every((name) => !second.includes(name))).toBe(true);
+    fireEvent.keyDown(within(panel()).getAllByRole("link")[0]!, { key: "Escape" });
+    expect(trigger()).toHaveFocus();
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(trigger());
+    fireEvent.click(trigger());
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("shows only the active heroes who answered, even when there are fewer than three", async () => {
+    await renderPage("/home", [
+      ...answers.slice(0, 2),
+      { ...answers[0]!, id: 100, heroId: "retired-hero" },
+    ]);
+    fireEvent.click(trigger());
+    expect(names()).toHaveLength(2);
+    expect(names()).toEqual(expect.arrayContaining(candidates.slice(0, 2).map(({ name }) => name)));
+  });
+
+  it("shows loading, handles a failed answer request and retries", async () => {
+    let rejectRequest: (error: Error) => void = () => undefined;
+    vi.spyOn(content, "getAnswers")
+      .mockReturnValueOnce(new Promise((_, reject) => { rejectRequest = reject; }))
+      .mockResolvedValue(answers);
+    await renderPage("/home", null);
+    fireEvent.click(trigger());
+    expect(within(panel()).getByRole("status", { name: "Зареждане" })).toBeVisible();
+    await act(async () => rejectRequest(new Error("Connection failed")));
+    expect(await within(panel()).findByRole("alert")).toBeVisible();
+    fireEvent.click(within(panel()).getByRole("button", { name: "Опитай пак" }));
+    expect(await within(panel()).findAllByRole("article")).toHaveLength(3);
+  });
+
+  it("shows an empty state when no active heroes have answered", async () => {
+    await renderPage("/home");
+    fireEvent.click(trigger());
+    expect(within(panel()).getByText("За този въпрос още няма отговори от квартала.")).toBeVisible();
+  });
+
+  it("keeps the explicit answer variant when a trio link opens chat", async () => {
+    const first = answers[0]!;
+    const second = { ...first, id: 100, variant: 2, reply: "Вторият вариант на отговора." };
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    await renderPage(`/chat/${first.heroId}?q=${question.id}&a=${second.id}`, [first, second]);
+    expect(await screen.findByTestId("reply", undefined, { timeout: 2500 })).toHaveTextContent(second.reply);
   });
 });
 

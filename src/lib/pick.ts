@@ -61,6 +61,19 @@ export function pickHeroes<T extends { active: boolean }>(
   return picked;
 }
 
+/** Pick up to three active heroes, repeating the smallest possible number from the last trio. */
+export function pickTrio<T extends { id: string; active: boolean }>(
+  candidates: readonly T[],
+  previousIds: readonly string[],
+  random: Random = Math.random,
+): T[] {
+  const active = [...new Map(candidates.filter(({ active }) => active).map((hero) => [hero.id, hero])).values()];
+  const previous = new Set(previousIds);
+  const fresh = pickHeroes(active.filter(({ id }) => !previous.has(id)), 3, random);
+  if (fresh.length === 3) return fresh;
+  return [...fresh, ...pickHeroes(active.filter(({ id }) => previous.has(id)), 3 - fresh.length, random)];
+}
+
 /** One of the hero's answers; a random one when several variants exist. */
 export function pickVariant<T extends { heroId: string }>(
   answers: readonly T[],
