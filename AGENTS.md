@@ -42,7 +42,7 @@ use the editor.
 - Every card uses the one `shadow-soft` (hover step `shadow-lift`, list rows `shadow-row`); hover on cream surfaces is `bg-cream-deep`, never white.
 - List entrances use `rise(index)` from `src/lib/motion.ts` (60 ms stagger, first 8 items only) on the wrapper element.
 - Titles go through `PageTitle` / `SectionTitle` in `src/components/SectionTitle.tsx` so sizes and the Lora subline stay the same on every screen.
-- The owner's art is served from `public/characters/` under fixed file names (hero id + `.webp`, `peykata-scene.webp`), because the owner chose that location; per-hero image path, alt text, caption and bench lines live in `src/data/characters.ts`.
+- Hero portraits are served from `public/characters/` under fixed file names (hero id + `.webp`), with each hero's image path, alt text, caption and bench lines in `src/data/characters.ts`. The welcome illustrations live in `public/scenes/`, with their casts and head positions in `src/data/bench-scenes.ts`. The scene selection survives client navigation via `src/lib/bench-scene.ts`.
 - The 20 active heroes are defined in `src/data/characters.ts`. Hero lists, dice and council use that roster. Keep the roster expectations in `src/test/characters.test.ts` and `src/test/pick.test.ts` in sync when it changes.
 - Animations are `--animate-*` tokens with their keyframes in `src/styles.css`; one global `prefers-reduced-motion` rule there switches all of them off, so never animate with inline styles or JS timers that ignore it.
 - Text on a portrait sits on the `scrim-plum` utility with `text-on-photo`, covering only the bottom edge. Gradients are used for that scrim, `fade-cream` and the fixed backdrop overlay.

@@ -39,6 +39,20 @@ export function pickDutyThought(
   );
 }
 
+/** Give each scene except the last one an equal chance to appear on reload. */
+export function pickBenchScene(
+  count: number,
+  lastIndex: number | null,
+  random: Random = Math.random,
+): number | null {
+  if (count < 1) return null;
+  if (count === 1) return 0;
+  const skipLast =
+    lastIndex !== null && Number.isInteger(lastIndex) && lastIndex >= 0 && lastIndex < count;
+  const index = Math.floor(random() * (skipLast ? count - 1 : count));
+  return skipLast && index >= lastIndex ? index + 1 : index;
+}
+
 export function pickRandom<T>(items: readonly T[], random: Random = Math.random): T | null {
   if (items.length === 0) return null;
   return items[Math.min(items.length - 1, Math.floor(random() * items.length))] ?? null;

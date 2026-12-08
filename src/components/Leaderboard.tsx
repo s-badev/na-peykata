@@ -1,10 +1,13 @@
-import { BENCH_SCENE, getCharacter } from "@/data/characters";
+import { benchScenes } from "@/data/bench-scenes";
+import { getCharacter } from "@/data/characters";
 import { LEADERBOARD_MIN_VOTES } from "@/data/settings";
 import { useLeaderboard } from "@/hooks/use-content";
 
 import { HeroPortrait } from "./HeroPortrait";
 import { SectionTitle } from "./SectionTitle";
 import { ErrorState, LoadingSkeleton } from "./states";
+
+const [emptyIllustration] = benchScenes;
 
 export function Leaderboard() {
   const board = useLeaderboard();
@@ -27,10 +30,10 @@ export function Leaderboard() {
       ) : rows.length === 0 ? (
         <div className="relative overflow-hidden rounded-3xl bg-card shadow-soft">
           <img
-            src={BENCH_SCENE.src}
+            src={emptyIllustration.src}
             alt=""
-            width={BENCH_SCENE.width}
-            height={BENCH_SCENE.height}
+            width={emptyIllustration.width}
+            height={emptyIllustration.height}
             loading="lazy"
             className="absolute inset-0 size-full object-cover opacity-20"
           />
