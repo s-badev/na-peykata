@@ -26,6 +26,19 @@ export function pickDutyHero<T extends string>(
   return pickRandom(eligible, random);
 }
 
+/** Index of a random thought, skipping the last index when another is available. */
+export function pickDutyThought(
+  thoughts: readonly string[],
+  lastIndex: number | null,
+  random: Random = Math.random,
+): number | null {
+  const indexes = thoughts.map((_, index) => index);
+  return pickRandom(
+    indexes.length > 1 ? indexes.filter((index) => index !== lastIndex) : indexes,
+    random,
+  );
+}
+
 export function pickRandom<T>(items: readonly T[], random: Random = Math.random): T | null {
   if (items.length === 0) return null;
   return items[Math.min(items.length - 1, Math.floor(random() * items.length))] ?? null;

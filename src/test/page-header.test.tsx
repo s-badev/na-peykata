@@ -10,6 +10,7 @@ import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { activeCharacters, getCharacter } from "@/data/characters";
+import { DUTY_THOUGHTS } from "@/data/duty-thoughts";
 import { APP_NAME } from "@/data/texts";
 import type { Answer } from "@/lib/content";
 import * as dutyHero from "@/lib/duty-hero";
@@ -139,11 +140,27 @@ describe("Hero cards", () => {
 });
 
 describe("Duty hero card", () => {
+  it("shows the chosen thought verbatim when there is no answer quote", async () => {
+    const hero = getCharacter("bay-stoyan");
+    if (!hero) throw new Error("Missing duty hero fixture");
+    const thought = DUTY_THOUGHTS["bay-stoyan"][1];
+    vi.spyOn(dutyHero, "getDutyHeroForPage").mockReturnValue({ hero, thought, quoteRoll: 0 });
+
+    await renderPage("/home");
+
+    const section = await screen.findByRole("region", { name: "Дежурният на пейката" });
+    expect(section.querySelector("blockquote")?.textContent).toBe(thought);
+    expect(within(section).getByRole("link", { name: `Попитай ${hero.name}` })).toHaveAttribute(
+      "href",
+      `/chat/${hero.id}?q=${question.id}`,
+    );
+  });
+
   it("reserves the full square portrait and shows the hero's details and question link", async () => {
     const hero = getCharacter("bay-stoyan");
     if (!hero) throw new Error("Missing duty hero fixture");
     const quote = "Спокойно, има начин.";
-    vi.spyOn(dutyHero, "getDutyHeroForPage").mockReturnValue({ hero, quoteRoll: 0 });
+    vi.spyOn(dutyHero, "getDutyHeroForPage").mockReturnValue({ hero, thought: null, quoteRoll: 0 });
 
     await renderPage("/home", [
       {

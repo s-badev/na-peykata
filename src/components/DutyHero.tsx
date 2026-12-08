@@ -16,14 +16,17 @@ import { Skeleton } from "./ui/skeleton";
 
 export function DutyHero({ question }: { question: Question | null }) {
   const [duty, setDuty] = useState<ReturnType<typeof getDutyHeroForPage>>(null);
-  const answers = useAnswers(question?.id);
+  const needsQuote = duty && !duty.thought;
+  const answers = useAnswers(needsQuote ? question?.id : undefined);
 
   useEffect(() => {
     setDuty(getDutyHeroForPage());
   }, []);
 
   const hero = duty?.hero;
-  const quote = duty && pickVariant(answers.data ?? [], duty.hero.id, () => duty.quoteRoll)?.quote;
+  const quote =
+    needsQuote && pickVariant(answers.data ?? [], duty.hero.id, () => duty.quoteRoll)?.quote;
+  const message = duty?.thought ?? (quote && !answers.isError ? `„${quote}“` : null);
 
   return (
     <section aria-labelledby="duty-hero-title" className="xl:-mx-12">
@@ -50,23 +53,23 @@ export function DutyHero({ question }: { question: Question | null }) {
           ) : null}
         </div>
         {hero ? (
-          <div className="flex min-h-68 min-w-0 animate-duty-fade flex-col justify-center p-5 md:min-h-0 md:p-8">
+          <div className="flex min-h-68 min-w-0 animate-duty-fade flex-col justify-center p-5 md:min-h-0 md:p-6 lg:p-8">
             <AccentLine hero={hero} className="mb-2" />
             <h3 className="font-display text-4xl font-bold leading-none text-primary">
               {hero.name}
             </h3>
             <p className="mt-1 text-sm font-semibold text-(color:--home-secondary)">{hero.role}</p>
             <div className="mt-5 text-foreground [&_[role=alert]>p]:text-foreground">
-              {!question ? (
+              {message ? (
+                <blockquote className="border-l-4 border-accent pl-4 font-quote text-lg italic leading-snug wrap-anywhere lg:text-xl">
+                  {message}
+                </blockquote>
+              ) : !question ? (
                 <p className="text-sm">В момента няма въпрос от пейката.</p>
               ) : answers.isPending ? (
                 <LoadingSkeleton rows={1} />
               ) : answers.isError ? (
                 <ErrorState onRetry={() => void answers.refetch()} />
-              ) : quote ? (
-                <blockquote className="border-l-4 border-accent pl-4 font-quote text-xl italic leading-snug">
-                  „{quote}“
-                </blockquote>
               ) : (
                 <p className="text-sm">За този въпрос няма цитат от героя.</p>
               )}
@@ -83,7 +86,7 @@ export function DutyHero({ question }: { question: Question | null }) {
           </div>
         ) : (
           <div
-            className="flex min-h-68 flex-col justify-center gap-4 p-5 md:min-h-0 md:p-8"
+            className="flex min-h-68 flex-col justify-center gap-4 p-5 md:min-h-0 md:p-6 lg:p-8"
             aria-hidden="true"
           >
             <Skeleton className="h-9 w-2/3 max-w-48" />
