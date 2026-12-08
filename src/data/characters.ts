@@ -17,18 +17,11 @@ export interface Character {
   focusX?: number;
   /** Vertical object position for cropped hero cards (percent); 18 when absent. */
   focusY?: number;
-  /** Where the hero's head is in the bench scene (percent from the left) and what they call out there; absent for heroes who are not in that picture. */
-  bench?: { x: number; lines: string[] };
+  /** Speech bubble lines shared across the scenes this hero appears in. */
+  bench?: { lines: string[] };
 }
 
 export const PORTRAIT_SIZE = 900;
-
-export const BENCH_SCENE = {
-  src: "/characters/peykata-scene.webp",
-  width: 1600,
-  height: 900,
-  alt: "Герои на пейката пред блока по залез: Баба Гица, Леля Пенка, Бате Жоро, Бай Митко и още един приятел",
-};
 
 export const characters: Character[] = [
   {
@@ -42,7 +35,7 @@ export const characters: Character[] = [
     phrase: "Ела седни, чедо.",
     caption: "Знае всичко от петия етаж.",
     active: true,
-    bench: { x: 12, lines: ["Ела седни, чедо.", "Семки има."] },
+    bench: { lines: ["Ела седни, чедо.", "Семки има."] },
   },
   {
     id: "lelya-penka",
@@ -55,7 +48,7 @@ export const characters: Character[] = [
     phrase: "Ох, мило, чух, че…",
     caption: "Новините идват при нея първо.",
     active: true,
-    bench: { x: 39, lines: ["Ох, мило, чух, че…", "Ама не си го чул от мен."] },
+    bench: { lines: ["Ох, мило, чух, че…", "Ама не си го чул от мен."] },
   },
   {
     id: "bate-zhoro",
@@ -69,7 +62,7 @@ export const characters: Character[] = [
     caption: "Лекува с клякания.",
     focusX: 42,
     active: true,
-    bench: { x: 54, lines: ["Слушай сега, брато.", "Двайсет клякания, и после ми говориш."] },
+    bench: { lines: ["Слушай сега, брато.", "Двайсет клякания, и после ми говориш."] },
   },
   {
     id: "bay-mitko",
@@ -83,7 +76,7 @@ export const characters: Character[] = [
     caption: "Три милиона курса, всеки с история.",
     focusX: 30,
     active: true,
-    bench: { x: 72, lines: ["Знаеш ли кого возих вчера?", "Съсипаха я тая държава."] },
+    bench: { lines: ["Знаеш ли кого возих вчера?", "Съсипаха я тая държава."] },
   },
   {
     id: "bobi",
@@ -98,6 +91,7 @@ export const characters: Character[] = [
     focusX: 40,
     focusY: 0,
     active: true,
+    bench: { lines: ["Първо разсмей, после мисли.", "Химията или я има, или я няма."] },
   },
   {
     id: "profesora",
@@ -110,6 +104,7 @@ export const characters: Character[] = [
     phrase: "Хм. Въпросът е друг.",
     caption: "Решава проблемите на света до третата чашка.",
     active: true,
+    bench: { lines: ["Хм. Въпросът е друг.", "Първо да определим понятията."] },
   },
   {
     id: "mimi",
@@ -122,6 +117,7 @@ export const characters: Character[] = [
     phrase: "Сега без филтър.",
     caption: "Има съвет за всичко. И филтър.",
     active: true,
+    bench: { lines: ["Сега без филтър.", "Има съвет и за това."] },
   },
   {
     id: "bay-stoyan",
@@ -159,6 +155,7 @@ export const characters: Character[] = [
     caption: "Всичко е въпрос на стил.",
     focusX: 40,
     active: true,
+    bench: { lines: ["Мило, нека е с вкус.", "Всичко е въпрос на стил."] },
   },
   {
     id: "bay-kolyo",
@@ -184,6 +181,7 @@ export const characters: Character[] = [
     phrase: "Седни, мило, разказвай.",
     caption: "Всичко се казва на стола.",
     active: true,
+    bench: { lines: ["Седни, мило, разказвай.", "На стола всичко се казва."] },
   },
   {
     id: "desi",
@@ -197,6 +195,7 @@ export const characters: Character[] = [
     caption: "Кафето е късо, съветът е директен.",
     focusX: 50,
     active: true,
+    bench: { lines: ["Сядай, кафето е от мен.", "Късо, ясно, директно."] },
   },
   {
     id: "yavor",
@@ -225,6 +224,7 @@ export const characters: Character[] = [
     focusX: 43,
     focusY: 0,
     active: true,
+    bench: { lines: ["Само Левски!", "Мачът свършва, когато съдията свири."] },
   },
   {
     id: "gosho",
@@ -251,6 +251,7 @@ export const characters: Character[] = [
     caption: "И кафето му е виновно.",
     focusX: 53,
     active: true,
+    bench: { lines: ["Ех, аз какво ти казах?", "Не лъжа, и кафето е виновно."] },
   },
   {
     id: "dyado-lyubo",
@@ -277,6 +278,7 @@ export const characters: Character[] = [
     caption: "Първо логика, после емоции.",
     focusX: 53,
     active: true,
+    bench: { lines: ["Хайде малко логика.", "Първо логика, после емоции."] },
   },
   {
     id: "deni",
@@ -290,6 +292,7 @@ export const characters: Character[] = [
     caption: "Всичко ще оправим, после на концерт.",
     focusX: 47,
     active: true,
+    bench: { lines: ["Чакай да направим таблица!", "Всичко ще оправим."] },
   },
 ];
 

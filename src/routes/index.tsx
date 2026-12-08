@@ -1,23 +1,22 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 
 import { AppShell } from "@/components/AppShell";
 import { BenchScene } from "@/components/BenchScene";
 import { HelpLine } from "@/components/HelpLine";
 import { Button } from "@/components/ui/button";
-import { BENCH_SCENE, type Character } from "@/data/characters";
+import type { Character } from "@/data/characters";
 import { APP_DESCRIPTION, APP_NAME, WELCOME_TEXT } from "@/data/texts";
 import { confirmAge, readAgeConfirmed } from "@/lib/age-gate";
+import { getBenchSceneForPage } from "@/lib/bench-scene";
 import { pageHead } from "@/lib/seo";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead(APP_NAME, APP_DESCRIPTION),
-    links: [{ rel: "preload", as: "image", href: BENCH_SCENE.src, fetchPriority: "high" }],
-  }),
+  head: () => pageHead(APP_NAME, APP_DESCRIPTION),
   component: Welcome,
 });
 
@@ -27,11 +26,15 @@ function Welcome() {
   // The 18+ confirmation lives on the device, so it is known only after the page is in the browser.
   const [confirmed, setConfirmed] = useState(false);
   const [waiting, setWaiting] = useState<Character | null>(null);
+  const [scene, setScene] = useState<ReturnType<typeof getBenchSceneForPage>>(null);
   const gate = useRef<HTMLDivElement | null>(null);
   const checkbox = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setConfirmed(readAgeConfirmed());
+    const selected = getBenchSceneForPage();
+    if (selected) preload(selected.src, { as: "image", fetchPriority: "high" });
+    setScene(selected);
   }, []);
 
   const openChat = (hero: Character) => navigate({ to: "/chat/$heroId", params: { heroId: hero.id }, search: {} });
@@ -49,7 +52,7 @@ function Welcome() {
 
   return (
     <AppShell header={false} size="wide">
-      <BenchScene onPick={pickHero} />
+      <BenchScene scene={scene} onPick={pickHero} />
 
       <div className="mt-6 text-center text-on-backdrop">
         <h1 className="font-display text-[40px] font-extrabold leading-none md:text-[56px]">{APP_NAME}</h1>
