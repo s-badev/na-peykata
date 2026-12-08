@@ -58,13 +58,13 @@ describe("Дежурният на пейката", () => {
     expect(new Set(DUTY_HERO_POOL).size).toBe(10);
     const excluded = [
       "bate-zhoro",
-      "niki",
+      "bobi",
       "mimi",
       "gospozha-vera",
       "lelya-vili",
       "desi",
-      "krasi",
-      "sestra-tanya",
+      "yavor",
+      "mito",
       "chefo",
       "deni",
     ];
@@ -133,14 +133,14 @@ describe("Зарчето", () => {
 
 describe("answer variants", () => {
   const answers = [
-    { id: 1, heroId: "niki" },
-    { id: 2, heroId: "niki" },
+    { id: 1, heroId: "bobi" },
+    { id: 2, heroId: "bobi" },
     { id: 3, heroId: "baba-gica" },
   ];
 
   it("picks at random among that hero's variants only", () => {
-    expect(pickVariant(answers, "niki", () => 0)?.id).toBe(1);
-    expect(pickVariant(answers, "niki", () => 0.99)?.id).toBe(2);
+    expect(pickVariant(answers, "bobi", () => 0)?.id).toBe(1);
+    expect(pickVariant(answers, "bobi", () => 0.99)?.id).toBe(2);
     expect(pickVariant(answers, "baba-gica", () => 0.99)?.id).toBe(3);
   });
 

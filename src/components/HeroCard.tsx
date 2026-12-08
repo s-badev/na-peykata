@@ -48,7 +48,7 @@ export function HeroCard({
           height={PORTRAIT_SIZE}
           loading={eager ? "eager" : "lazy"}
           className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          style={{ objectPosition: `${hero.focusX ?? 50}% 18%` }}
+          style={{ objectPosition: `${hero.focusX ?? 50}% ${hero.focusY ?? 18}%` }}
         />
       </div>
       <div

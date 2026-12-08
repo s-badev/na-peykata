@@ -25,7 +25,7 @@ describe("Класация", () => {
   it("renders no section at 19 votes across heroes", () => {
     renderLeaderboard([
       { heroId: "desi", total: 10 },
-      { heroId: "krasi", total: 9 },
+      { heroId: "yavor", total: 9 },
     ]);
     expect(screen.queryByRole("heading", { name: "Класация" })).not.toBeInTheDocument();
     expect(screen.queryByText("Кой събира най-много гласове в квартала.")).not.toBeInTheDocument();
@@ -34,11 +34,11 @@ describe("Класация", () => {
   it.each([20, 21])("renders the rankings at %i votes across heroes", (total) => {
     renderLeaderboard([
       { heroId: "desi", total: 12 },
-      { heroId: "krasi", total: total - 12 },
+      { heroId: "yavor", total: total - 12 },
     ]);
     const leaderboard = screen.getByRole("region", { name: "Класация" });
     expect(within(leaderboard).getAllByRole("listitem")).toHaveLength(2);
     expect(within(leaderboard).getByText("Деси")).toBeInTheDocument();
-    expect(within(leaderboard).getByText("Краси")).toBeInTheDocument();
+    expect(within(leaderboard).getByText("Явор")).toBeInTheDocument();
   });
 });
