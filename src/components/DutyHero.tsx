@@ -65,7 +65,7 @@ export function DutyHero({ question }: { question: Question | null }) {
                   {message}
                 </blockquote>
               ) : !question ? (
-                <p className="text-sm">В момента няма въпрос от пейката.</p>
+                <p className="text-sm">В момента няма въпрос към пейката.</p>
               ) : answers.isPending ? (
                 <LoadingSkeleton rows={1} />
               ) : answers.isError ? (

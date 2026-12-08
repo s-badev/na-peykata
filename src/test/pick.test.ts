@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { categories } from "@/data/categories";
 import { activeCharacters, characters } from "@/data/characters";
 import { DUTY_HERO_POOL } from "@/data/settings";
-import { pickBenchQuestion, pickDutyHero, pickHeroes, pickVariant, rollDice } from "@/lib/pick";
+import { pickBenchQuestion, pickDutyHero, pickHeroes, pickTrio, pickVariant, rollDice } from "@/lib/pick";
 
 const questions = Array.from({ length: 12 }, (_, i) => `q${i}`);
 
-describe("Въпрос от пейката", () => {
+describe("Въпрос към пейката", () => {
   const activeQuestions = categories.map(({ id }) => ({ id: `${id}-1`, category: id }));
 
   it("can pick a question from every category in the active list", () => {
@@ -107,6 +107,38 @@ describe("Съвет на квартала", () => {
       expect(new Set(picked.map((h) => h.id)).size).toBe(3);
       expect(picked[0]).toBe(hero);
     }
+  });
+});
+
+describe("Трима от квартала", () => {
+  const candidates = activeCharacters.slice(0, 7);
+
+  it("draws three distinct candidates with no overlap for 200 consecutive redraws", () => {
+    let previous: string[] = [];
+    for (let draw = 0; draw < 200; draw++) {
+      const trio = pickTrio(candidates, previous);
+      expect(trio).toHaveLength(3);
+      expect(new Set(trio).size).toBe(3);
+      for (const hero of trio) {
+        expect(candidates).toContain(hero);
+        expect(previous).not.toContain(hero.id);
+      }
+      previous = trio.map(({ id }) => id);
+    }
+  });
+
+  it("reuses only the minimum when there are fewer than six heroes", () => {
+    const previous = candidates.slice(0, 3).map(({ id }) => id);
+    const trio = pickTrio(candidates.slice(0, 5), previous, () => 0);
+    expect(trio.slice(0, 2)).toEqual(candidates.slice(3, 5));
+    expect(trio.filter(({ id }) => previous.includes(id))).toHaveLength(1);
+  });
+
+  it("skips inactive heroes and gives every available hero a slot when fewer than three can answer", () => {
+    const two = candidates.slice(0, 2);
+    const inactive = { id: "inactive", active: false };
+    expect(pickTrio([inactive, ...two, ...two], [], () => 0)).toEqual(two);
+    expect(pickTrio([], [])).toEqual([]);
   });
 });
 
