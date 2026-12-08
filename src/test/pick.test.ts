@@ -7,7 +7,7 @@ import { pickBenchQuestion, pickDutyHero, pickHeroes, pickTrio, pickVariant, rol
 
 const questions = Array.from({ length: 12 }, (_, i) => `q${i}`);
 
-describe("Въпрос от пейката", () => {
+describe("Въпрос към пейката", () => {
   const activeQuestions = categories.map(({ id }) => ({ id: `${id}-1`, category: id }));
 
   it("can pick a question from every category in the active list", () => {

@@ -26,7 +26,7 @@ export const Route = createFileRoute("/home")({
   head: () =>
     pageHead(
       "Какво те мъчи днес?",
-      "Избери въпрос, хвърли зарчето или отвори „Въпрос от пейката“ и чуй квартала.",
+      "Избери въпрос, хвърли зарчето или отвори „Въпрос към пейката“ и чуй квартала.",
     ),
   component: Home,
 });
@@ -185,13 +185,13 @@ function HomeContent({
                 aria-hidden="true"
               />
               <span className="block text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                Въпрос от пейката
+                Въпрос към пейката
               </span>
               <span className="mt-2 block min-h-[1lh] font-quote text-3xl italic leading-tight wrap-anywhere md:text-4xl">
                 {displayedQuestion?.text}
               </span>
               <span className="mt-3 block text-sm text-muted-foreground">
-                Виж какво казват трима от квартала
+                Питай пейката: виж какво казват трима от квартала
               </span>
             </button>
           ) : null}
@@ -217,10 +217,11 @@ function HomeContent({
         <section
           id="question-trio"
           hidden={!trioOpen}
-          aria-label="Три отговора от квартала"
+          aria-labelledby="question-trio-title"
           aria-live="polite"
           className="mt-8 min-w-0"
         >
+          <SectionTitle id="question-trio-title" title="Пейката отговаря" />
           <QuestionTrio
             questionId={displayedQuestion?.id}
             open={trioOpen}

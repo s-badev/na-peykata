@@ -149,9 +149,19 @@ describe("Bench question trio", () => {
     reply: `Отговор от ${name}.`,
     quote: `Реплика от ${name}.`,
   }));
-  const panel = () => screen.getByRole("region", { name: "Три отговора от квартала" });
-  const trigger = () => screen.getByRole("button", { name: /Виж какво казват трима от квартала/ });
+  const panel = () => screen.getByRole("region", { name: "Пейката отговаря" });
+  const trigger = () => screen.getByRole("button", { name: /Питай пейката: виж какво казват трима от квартала/ });
   const names = () => within(panel()).getAllByRole("heading", { level: 3 }).map((node) => node.textContent);
+
+  it("labels the question as addressed to the bench and gives the open trio a visible title", async () => {
+    await renderPage("/home", answers);
+    expect(within(trigger()).getByText("Въпрос към пейката", { exact: true })).toBeVisible();
+    expect(within(trigger()).getByText("Питай пейката: виж какво казват трима от квартала", { exact: true })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Пейката отговаря" })).not.toBeInTheDocument();
+
+    fireEvent.click(trigger());
+    expect(within(panel()).getByRole("heading", { level: 2, name: "Пейката отговаря" })).toBeVisible();
+  });
 
   it("draws a new trio on open and refresh, and closes or restores focus from the panel", async () => {
     await renderPage("/home", answers);

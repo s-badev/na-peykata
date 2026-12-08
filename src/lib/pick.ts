@@ -3,7 +3,7 @@ import { categoryMatchesSearch } from "@/data/categories";
 // Pure picking rules. Callers pass the data in, so these stay easy to test.
 type Random = () => number;
 
-/** "Въпрос от пейката": any active question, skipping the previous one when possible. */
+/** "Въпрос към пейката": any active question, skipping the previous one when possible. */
 export function pickBenchQuestion<T extends { id: string }>(
   activeQuestions: readonly T[],
   lastId: string | null,

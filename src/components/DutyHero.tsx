@@ -58,7 +58,7 @@ export function DutyHero({ question }: { question: Question | null }) {
             <p className="mt-1 text-sm font-semibold text-(color:--home-secondary)">{hero.role}</p>
             <div className="mt-5 text-foreground [&_[role=alert]>p]:text-foreground">
               {!question ? (
-                <p className="text-sm">В момента няма въпрос от пейката.</p>
+                <p className="text-sm">В момента няма въпрос към пейката.</p>
               ) : answers.isPending ? (
                 <LoadingSkeleton rows={1} />
               ) : answers.isError ? (
