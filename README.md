@@ -24,10 +24,9 @@
 | --- | --- |
 | ![Начален екран с илюстрираните герои на кварталната пейка](docs/screenshots/welcome-desktop.webp) | ![Портрети на героите в каталога](docs/screenshots/heroes-desktop.webp) |
 
-<p align="center">
-  <img src="docs/screenshots/home-mobile.webp" alt="Мобилен изглед с „Въпрос към пейката“ и зарчето" width="260" /><br />
-  <sub>„Въпрос към пейката“ на телефон</sub>
-</p>
+### Мобилни изгледи
+
+![Мобилни изгледи на началната сцена, въпрос от пейката и каталога с герои](docs/screenshots/mobile-gallery.webp)
 
 ---
 
